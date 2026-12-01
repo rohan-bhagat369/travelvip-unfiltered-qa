@@ -1,6 +1,6 @@
 import path from 'path';
-import { spawnNode, mergeRowsFromReport } from '../../../../../shared/regression/spawnProbe.js';
-import { row, errCode, brief } from '../../../../../shared/regression/report.js';
+import { spawnNode, mergeRowsFromReport } from '#shared/regression/spawnProbe.js';
+import { row, errCode, brief } from '#shared/regression/report.js';
 import { noteCall } from '../session.js';
 import {
   analyzeFlightOptions,

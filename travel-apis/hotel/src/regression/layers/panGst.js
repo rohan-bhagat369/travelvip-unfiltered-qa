@@ -1,5 +1,5 @@
 import { INVALID_PAN, PAN_ROHAN, PAN_ATUL } from '../fixtures.js';
-import { row, errCode, brief } from '../../../../../shared/regression/report.js';
+import { row, errCode, brief } from '#shared/regression/report.js';
 import {
   hilltopSearchDetails,
   noteCall,

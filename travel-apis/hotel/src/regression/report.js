@@ -1,4 +1,4 @@
-/** @deprecated Import from `shared/regression/report.js` — kept as a thin re-export. */
+/** Compatibility re-export — prefer `import { … } from '#shared/regression'`. */
 export {
   tally,
   row,
@@ -6,4 +6,4 @@ export {
   brief,
   printTables,
   writeJson,
-} from '../../../../shared/regression/report.js';
+} from '#shared/regression';

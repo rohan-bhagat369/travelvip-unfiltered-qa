@@ -11,6 +11,7 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 | Task | Product | What I did | Result | Evidence / notes |
 |------|---------|------------|--------|------------------|
+| Framework | Other | Reframed regression harness: `#shared/regression` barrel, `createSuiteRunner`, product CORR labels, shared README | Pass | Hotel/flight smoke OK via new suite shell |
 | Cleanup | Other | Removed remaining temp: `_unsorted` (134), dump/once/monkey scripts, `other/_scratch`, byufuel `_tmp` + `.tmp-pw` | Pass | No `_tmp`/`_unsorted`/`_scratch` left |
 | Cleanup | Other | Removed byufuel report screenshots + videos (~251 MB; left APK extract assets) | Pass | `disagree-retest` / `parity-growexponential` media gone |
 | Cleanup | Other | Safe junk purge + shared regression harness (`shared/regression`); suiteArgs/session/deepClone; package.json drift | Pass (wiring) | Hotel/flight smoke ran via new harness; staging SMOKE search/airports BUGs pre-existing; `reports/*-regression-staging-2026-12-01.*` |

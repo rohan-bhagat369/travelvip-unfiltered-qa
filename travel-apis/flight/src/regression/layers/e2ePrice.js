@@ -1,5 +1,5 @@
 import path from 'path';
-import { row, errCode, brief, writeJson } from '../../../../../shared/regression/report.js';
+import { row, errCode, brief, writeJson } from '#shared/regression/report.js';
 import { noteCall, uniqueEmail, findRiyaHits } from '../session.js';
 import {
   analyzeFlightOptions,

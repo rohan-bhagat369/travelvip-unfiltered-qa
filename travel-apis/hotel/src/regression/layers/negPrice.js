@@ -1,6 +1,6 @@
 import path from 'path';
-import { spawnNode, mergeRowsFromReport } from '../../../../../shared/regression/spawnProbe.js';
-import { row } from '../../../../../shared/regression/report.js';
+import { spawnNode, mergeRowsFromReport } from '#shared/regression/spawnProbe.js';
+import { row } from '#shared/regression/report.js';
 
 /** No negative baseFare / taxes / totalAmount / breakup on search + details. No book. */
 export async function runNegPrice(cwd) {

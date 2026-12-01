@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "description": "Unfiltered TravelVIP API QA — raw reports, payloads, BRs. Manual to automation. Hotel, Flight, Cab, Lounge, FastTrack & more.",
   "type": "module",
+  "imports": {
+    "#shared/*": "./shared/*",
+    "#shared/regression": "./shared/regression/index.js",
+    "#shared/regression/*": "./shared/regression/*"
+  },
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
     "test:auth": "npm test -- tests/auth",

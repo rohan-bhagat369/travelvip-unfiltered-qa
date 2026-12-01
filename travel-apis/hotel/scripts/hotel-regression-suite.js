@@ -10,17 +10,17 @@
  * Reschedule is permanently out of this pack (hotel and flight).
  *
  *   npm run hotel:regression:smoke
- *   node scripts/hotel-regression-suite.js --tags LISTING,VALIDATE
- *   node scripts/hotel-regression-suite.js --tags NEGPRICE
- *   node scripts/hotel-regression-suite.js --tags E2E,PRICE,CANCEL
+ *   node travel-apis/hotel/scripts/hotel-regression-suite.js --tags LISTING,VALIDATE
  */
-import path from 'path';
-import { config } from '../../../shared/config/env.js';
-import { parseTags, want, envLabel, ensureSuiteEnv, hasFailFast } from '../../../shared/regression/suiteArgs.js';
-import { tally, printTables } from '../../../shared/regression/report.js';
-import { writeRegressionReports } from '../../../shared/regression/writeReports.js';
-import { runAuth } from '../../../shared/regression/layers/auth.js';
-import { scoreCorrelation } from '../../../shared/regression/layers/corr.js';
+import {
+  parseTags,
+  want,
+  ensureSuiteEnv,
+  hasFailFast,
+  createSuiteRunner,
+  runAuth,
+  scoreCorrelation,
+} from '#shared/regression';
 import { openHotelSession } from '../src/regression/session.js';
 import { runSmoke } from '../src/regression/layers/smoke.js';
 import { runListing } from '../src/regression/layers/listing.js';
@@ -42,10 +42,6 @@ const DEFAULT_TAGS = [
   'PAN', 'GST', 'E2E', 'PRICE', 'CANCEL',
 ];
 
-function stamp() {
-  return new Date().toISOString().slice(0, 10);
-}
-
 async function main() {
   ensureSuiteEnv({ partnerPid: 'vgm' });
 
@@ -59,148 +55,67 @@ async function main() {
     tags.add('SMOKE');
   }
 
-  console.log('Hotel regression');
-  console.log('Base:', config.baseUrl);
-  console.log('Tier:', process.env.TIER_ID);
-  console.log('Corr:', process.env.CORRELATION_ID);
-  console.log('Tags:', [...tags].join(','));
-
-  const rows = [];
-  const started = Date.now();
-  let ctx = { calls: [], corrId: process.env.CORRELATION_ID };
-
-  const out = path.join(
-    'reports',
-    `hotel-regression-${envLabel(config.baseUrl)}-${stamp()}.json`,
-  );
-
-  const finish = (stoppedOn = null) => {
-    const score = tally(rows);
-    const report = {
-      ranAt: new Date().toISOString(),
-      elapsedMs: Date.now() - started,
-      baseUrl: config.baseUrl,
-      tags: [...tags],
-      correlationId: process.env.CORRELATION_ID,
-      suite: 'Hotel B2B regression',
-      bookingRefId: ctx.bookingRefId || null,
-      bookingStatus: ctx.bookingStatus || null,
-      stoppedOn,
-      score,
-      hops: ctx.calls || [],
-      rows,
-    };
-    const paths = writeRegressionReports(report, out);
-    printTables(rows);
-    console.log('\n========== SCORE ==========');
-    console.log(score);
-    console.log('JSON:  ', paths.jsonPath);
-    console.log('MD:    ', paths.mdPath);
-    console.log('HTML:  ', paths.htmlPath);
-    console.log('Excel: ', paths.xlsxPath);
-    console.log('Latest:', paths.latest.md);
-    if (score.BUG > 0) process.exitCode = 1;
-    return score;
-  };
-
-  const stopIfFailFast = (layer) => {
-    if (failFast && tally(rows).BUG > 0) {
-      finish(layer);
-      process.exit(1);
-    }
-  };
+  const runner = createSuiteRunner({
+    title: 'Hotel regression',
+    suite: 'Hotel B2B regression',
+    reportSlug: 'hotel-regression',
+    tags,
+    failFast,
+  });
+  runner.printBanner();
 
   if (want(tags, 'LISTING')) {
-    console.log('\n----- LISTING pack -----');
-    rows.push(...await runListing(CWD));
-    stopIfFailFast('LISTING');
+    await runner.runLayer('LISTING pack', 'LISTING', () => runListing(CWD));
   }
-
   if (want(tags, 'STARBOOK')) {
-    console.log('\n----- STARBOOK filter/sort -----');
-    rows.push(...await runStarBook(CWD));
-    stopIfFailFast('STARBOOK');
+    await runner.runLayer('STARBOOK filter/sort', 'STARBOOK', () => runStarBook(CWD));
   }
-
   if (want(tags, 'UNAVAIL')) {
-    console.log('\n----- UNAVAIL no-availability SRP + details -----');
-    rows.push(...await runUnavail(CWD));
-    stopIfFailFast('UNAVAIL');
+    await runner.runLayer('UNAVAIL no-availability SRP + details', 'UNAVAIL', () => runUnavail(CWD));
   }
-
   if (want(tags, 'STARSRP')) {
-    console.log('\n----- STARSRP star filter vs details -----');
-    rows.push(...await runStarSrp(CWD));
-    stopIfFailFast('STARSRP');
+    await runner.runLayer('STARSRP star filter vs details', 'STARSRP', () => runStarSrp(CWD));
   }
-
   if (want(tags, 'CHAINBRAND')) {
-    console.log('\n----- CHAINBRAND Chain/Brand filters + regression -----');
-    rows.push(...await runChainBrand(CWD));
-    stopIfFailFast('CHAINBRAND');
+    await runner.runLayer('CHAINBRAND Chain/Brand filters + regression', 'CHAINBRAND', () => runChainBrand(CWD));
   }
-
   if (want(tags, 'CHAINBRANDVAL')) {
-    console.log('\n----- CHAINBRANDVAL Chain/Brand name spot-checks -----');
-    rows.push(...await runChainBrandValue(CWD));
-    stopIfFailFast('CHAINBRANDVAL');
+    await runner.runLayer('CHAINBRANDVAL Chain/Brand name spot-checks', 'CHAINBRANDVAL', () => runChainBrandValue(CWD));
   }
-
   if (want(tags, 'NEGPRICE')) {
-    console.log('\n----- NEGPRICE no negative baseFare / breakup -----');
-    rows.push(...await runNegPrice(CWD));
-    stopIfFailFast('NEGPRICE');
+    await runner.runLayer('NEGPRICE no negative baseFare / breakup', 'NEGPRICE', () => runNegPrice(CWD));
   }
-
   if (want(tags, 'AUTH')) {
-    console.log('\n----- AUTH token / refresh / user session -----');
-    rows.push(...await runAuth(CWD));
-    stopIfFailFast('AUTH');
+    await runner.runLayer('AUTH token / refresh / user session', 'AUTH', () => runAuth(CWD));
   }
-
   if (want(tags, 'VALIDATE')) {
-    console.log('\n----- VALIDATE payload -----');
-    rows.push(...await runValidate(CWD));
-    stopIfFailFast('VALIDATE');
+    await runner.runLayer('VALIDATE payload', 'VALIDATE', () => runValidate(CWD));
   }
 
   const needLive = want(tags, 'SMOKE', 'ENCRYPT', 'CORR', 'PAN', 'GST', 'E2E', 'PRICE', 'CANCEL', 'TWONAME', 'RIYA');
-  if (needLive) {
-    ctx = await openHotelSession();
-  }
+  if (needLive) runner.setCtx(await openHotelSession());
 
   if (want(tags, 'SMOKE')) {
-    console.log('\n----- SMOKE -----');
-    rows.push(...await runSmoke(ctx));
-    stopIfFailFast('SMOKE');
+    await runner.runLayer('SMOKE', 'SMOKE', () => runSmoke(runner.getCtx()));
   }
-
   if (want(tags, 'ENCRYPT')) {
-    console.log('\n----- ENCRYPT -----');
-    rows.push(...await runEncrypt(ctx, { scanAllRiya: tags.has('RIYA') }));
-    stopIfFailFast('ENCRYPT');
+    await runner.runLayer('ENCRYPT', 'ENCRYPT', () => runEncrypt(runner.getCtx(), { scanAllRiya: tags.has('RIYA') }));
   }
-
   if (want(tags, 'PAN', 'GST', 'TWONAME')) {
-    console.log('\n----- PAN / GST -----');
-    rows.push(...await runPanGst(ctx, { twoName: tags.has('TWONAME') }));
-    stopIfFailFast('PAN');
+    await runner.runLayer('PAN / GST', 'PAN', () => runPanGst(runner.getCtx(), { twoName: tags.has('TWONAME') }));
   }
-
   if (want(tags, 'E2E', 'PRICE', 'CANCEL')) {
-    console.log('\n----- E2E / PRICE / CANCEL -----');
-    rows.push(...await runE2e(ctx, {
+    await runner.runLayer('E2E / PRICE / CANCEL', 'E2E', () => runE2e(runner.getCtx(), {
       cancel: tags.has('CANCEL'),
       checkPrice: tags.has('PRICE') || tags.has('E2E'),
     }));
-    stopIfFailFast('E2E');
   }
 
   if (want(tags, 'CORR')) {
-    rows.push(...scoreCorrelation(ctx));
+    runner.rows.push(...scoreCorrelation(runner.getCtx(), { product: 'hotel' }));
   }
 
-  finish();
+  runner.finish();
 }
 
 main().catch((err) => {

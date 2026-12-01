@@ -6,8 +6,8 @@ import {
   isPrebookSuccess,
   isTerminalHotelStatus,
 } from '../helpers.js';
-import { sleep } from '../../../../shared/lib/testUtils.js';
-import { openProductSession, noteCallBase } from '../../../../shared/regression/session.js';
+import { sleep } from '#shared/lib/testUtils.js';
+import { openProductSession, noteCallBase } from '#shared/regression/session.js';
 import {
   GST,
   HILLTOP,

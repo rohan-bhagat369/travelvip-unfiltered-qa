@@ -5,7 +5,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { writeRegressionReports } from '../../../shared/regression/writeReports.js';
+import { writeRegressionReports } from '#shared/regression/writeReports.js';
 
 const src = process.argv[2] || path.join('reports', 'hotel-regression', 'latest.json');
 if (!fs.existsSync(src)) {

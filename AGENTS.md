@@ -5,7 +5,7 @@
 - Repo: **travelvip-unfiltered-qa** · https://github.com/rohan-bhagat369/travelvip-unfiltered-qa
 - Staging: `https://api-staging.travelvip.ai` · partner `vgm` · `TIER_ID=10546901` · secrets in `.env` (never commit)
 - Shared clients: `shared/lib` (auth, TravelVipClient, signature) · `shared/config`
-- Shared regression harness: `shared/regression` (report / writeReports / spawnProbe / suiteArgs / session · AUTH + CORR layers)
+- Shared regression harness: import from `#shared/regression` (`createSuiteRunner`, report writers, spawnProbe, suiteArgs, session, AUTH + CORR). See [`shared/README.md`](shared/README.md).
 - Date memory last synced: **2026-10-08**
 
 Unfiltered on purpose: raw reports live **next to each product**. If it is not under a domain `reports/`, we did not keep the receipt.

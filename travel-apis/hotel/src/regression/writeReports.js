@@ -1,8 +1,8 @@
-/** @deprecated Import from `shared/regression/writeReports.js` — kept as a thin re-export. */
+/** Compatibility re-export — prefer `import { … } from '#shared/regression'`. */
 export {
   enrichReport,
   toMarkdown,
   toHtml,
   writeExcel,
   writeRegressionReports,
-} from '../../../../shared/regression/writeReports.js';
+} from '#shared/regression';

@@ -1,6 +1,6 @@
 import path from 'path';
-import { spawnNode, mergeRowsFromReport } from '../../../../../shared/regression/spawnProbe.js';
-import { row } from '../../../../../shared/regression/report.js';
+import { spawnNode, mergeRowsFromReport } from '#shared/regression/spawnProbe.js';
+import { row } from '#shared/regression/report.js';
 
 /** Chain + Brand filters + star/GST/free-cancel regression. Search only — no book. */
 export async function runChainBrand(cwd) {

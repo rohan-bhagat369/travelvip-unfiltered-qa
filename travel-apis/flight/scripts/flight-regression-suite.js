@@ -7,13 +7,16 @@
  *
  * Tags: SMOKE,SEARCH,AUTH,VALIDATE,CORR,E2E,PRICE,CANCEL
  */
-import path from 'path';
-import { config } from '../../../shared/config/env.js';
-import { parseTags, want, envLabel, ensureSuiteEnv, hasFailFast } from '../../../shared/regression/suiteArgs.js';
-import { tally, printTables, row } from '../../../shared/regression/report.js';
-import { writeRegressionReports } from '../../../shared/regression/writeReports.js';
-import { runAuth } from '../../../shared/regression/layers/auth.js';
-import { scoreCorrelation } from '../../../shared/regression/layers/corr.js';
+import {
+  parseTags,
+  want,
+  ensureSuiteEnv,
+  hasFailFast,
+  createSuiteRunner,
+  runAuth,
+  scoreCorrelation,
+  row,
+} from '#shared/regression';
 import { openFlightSession, scoreRiyaLeak } from '../src/regression/session.js';
 import { runSmoke } from '../src/regression/layers/smoke.js';
 import { runSearch } from '../src/regression/layers/search.js';
@@ -35,117 +38,55 @@ async function main() {
   if (want(tags, 'VALIDATE')) tags.add('AUTH');
   if (tags.has('CORR') && !want(tags, 'SMOKE', 'SEARCH', 'E2E', 'CANCEL')) tags.add('SMOKE');
 
-  console.log('Flight regression');
-  console.log('Base:', config.baseUrl);
-  console.log('Tier:', process.env.TIER_ID);
-  console.log('Corr:', process.env.CORRELATION_ID);
-  console.log('Tags:', [...tags].join(','));
-
-  const rows = [];
-  const started = Date.now();
-  let ctx = { calls: [], corrId: process.env.CORRELATION_ID };
-
-  const out = path.join('reports', `flight-regression-${envLabel(config.baseUrl)}-${new Date().toISOString().slice(0, 10)}.json`);
-
-  const finish = (stoppedOn = null) => {
-    const score = tally(rows);
-    const report = {
-      suite: 'Flight B2B regression',
-      ranAt: new Date().toISOString(),
-      elapsedMs: Date.now() - started,
-      baseUrl: config.baseUrl,
-      tags: [...tags],
-      correlationId: process.env.CORRELATION_ID,
-      bookingRefId: ctx.bookingRefId || null,
-      bookingStatus: ctx.bookingStatus || null,
-      e2eBooks: ctx.e2eBooks || [],
-      stoppedOn,
-      score,
-      hops: ctx.calls || [],
-      rows,
-    };
-    const paths = writeRegressionReports(report, out, { latestFolder: 'flight-regression' });
-    printTables(rows);
-    console.log('\n========== SCORE ==========');
-    console.log(score);
-    console.log('JSON:  ', paths.jsonPath);
-    console.log('MD:    ', paths.mdPath);
-    console.log('HTML:  ', paths.htmlPath);
-    console.log('Excel: ', paths.xlsxPath);
-    console.log('Latest:', paths.latest.md);
-    if (score.BUG > 0) process.exitCode = 1;
-    return score;
-  };
-
-  const stopIfFailFast = (layer) => {
-    if (failFast && tally(rows).BUG > 0) {
-      finish(layer);
-      process.exit(1);
-    }
-  };
+  const runner = createSuiteRunner({
+    title: 'Flight regression',
+    suite: 'Flight B2B regression',
+    reportSlug: 'flight-regression',
+    tags,
+    failFast,
+    buildExtras: (ctx) => ({ e2eBooks: ctx.e2eBooks || [] }),
+  });
+  runner.printBanner();
 
   if (want(tags, 'AUTH')) {
-    console.log('\n----- AUTH token / refresh / user session -----');
-    rows.push(...await runAuth(CWD));
-    stopIfFailFast('AUTH');
+    await runner.runLayer('AUTH token / refresh / user session', 'AUTH', () => runAuth(CWD));
   }
-
   if (want(tags, 'VALIDATE')) {
-    console.log('\n----- VALIDATE issue-ticket -----');
-    rows.push(...await runValidate(CWD));
-    stopIfFailFast('VALIDATE');
+    await runner.runLayer('VALIDATE issue-ticket', 'VALIDATE', () => runValidate(CWD));
   }
 
   const needLive = want(tags, 'SMOKE', 'SEARCH', 'CORR', 'E2E', 'PRICE', 'CANCEL', 'AUTH');
-  if (needLive) ctx = await openFlightSession();
+  if (needLive) runner.setCtx(await openFlightSession());
 
-  if (want(tags, 'AUTH') && ctx.client) {
-    console.log('\n----- AUTH product APIs -----');
-    rows.push(...await runProductAuth(ctx));
-    stopIfFailFast('AUTH');
+  if (want(tags, 'AUTH') && runner.getCtx().client) {
+    await runner.runLayer('AUTH product APIs', 'AUTH', () => runProductAuth(runner.getCtx()));
   }
-
   if (want(tags, 'SMOKE')) {
-    console.log('\n----- SMOKE -----');
-    rows.push(...await runSmoke(ctx));
-    stopIfFailFast('SMOKE');
+    await runner.runLayer('SMOKE', 'SMOKE', () => runSmoke(runner.getCtx()));
   }
-
   if (want(tags, 'SEARCH')) {
-    console.log('\n----- SEARCH / dates / RT O&D -----');
-    rows.push(...await runSearch(ctx, CWD));
-    stopIfFailFast('SEARCH');
+    await runner.runLayer('SEARCH / dates / RT O&D', 'SEARCH', () => runSearch(runner.getCtx(), CWD));
   }
-
   if (want(tags, 'E2E', 'PRICE', 'CANCEL')) {
-    console.log('\n----- E2E / PRICE -----');
-    rows.push(...await runE2e(ctx, {
+    await runner.runLayer('E2E / PRICE', 'E2E', () => runE2e(runner.getCtx(), {
       cancel: tags.has('CANCEL'),
       checkPrice: tags.has('PRICE') || tags.has('E2E'),
     }));
-    stopIfFailFast('E2E');
   }
-
   if (want(tags, 'CANCEL')) {
-    console.log('\n----- CANCEL -----');
-    rows.push(...await runCancel(ctx));
-    stopIfFailFast('CANCEL');
+    await runner.runLayer('CANCEL', 'CANCEL', () => runCancel(runner.getCtx()));
   }
 
   if (needLive) {
-    const leak = scoreRiyaLeak(ctx);
-    rows.push(row(leak.tag, leak.section, leak.id, leak.rule, leak.how, leak.expected, leak.actual, leak.status));
+    const leak = scoreRiyaLeak(runner.getCtx());
+    runner.rows.push(row(leak.tag, leak.section, leak.id, leak.rule, leak.how, leak.expected, leak.actual, leak.status));
   }
 
   if (want(tags, 'CORR')) {
-    rows.push(...scoreCorrelation(ctx).map((r) => ({
-      ...r,
-      tag: 'CORR',
-      rule: String(r.rule || '').replace('hotel hops', 'flight hops'),
-    })));
+    runner.rows.push(...scoreCorrelation(runner.getCtx(), { product: 'flight' }));
   }
 
-  finish();
+  runner.finish();
 }
 
 main().catch((err) => {

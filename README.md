@@ -15,7 +15,7 @@ If it is not next to the product under `reports/`, we did not keep the receipt.
 | [`byufuel/`](byufuel/) | Byufuel / UCO QA (Tracker QA-19) |
 | [`mcp/`](mcp/) | Playwright MCP / UI session dumps |
 | [`other/`](other/) | eSIM, Entertainer, Zenith, Tracker tooling |
-| [`shared/`](shared/) | Auth, signing, HTTP client, config, CLI |
+| [`shared/`](shared/) | Auth, signing, HTTP client, config, CLI, **regression harness** (`#shared/regression`) |
 | [`postman/`](postman/) | Postman collections + envs (secrets not in git) |
 
 Excel / CSV / PDF live under each domain as `sheets/` or `docs/` (cab contracts, lounge Dragonpass, GlobalTix dump, hotel QA suite, wallet guide) — root stays clean.

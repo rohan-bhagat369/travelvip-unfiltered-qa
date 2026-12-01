@@ -1,5 +1,5 @@
 import { FlightService } from '../service.js';
-import { openProductSession, noteCallBase } from '../../../../shared/regression/session.js';
+import { openProductSession, noteCallBase } from '#shared/regression/session.js';
 
 export async function openFlightSession() {
   const base = await openProductSession({ ensurePartnerPid: 'vgm' });

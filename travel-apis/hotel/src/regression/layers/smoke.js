@@ -1,5 +1,5 @@
 import { CITY_MUMBAI, HILLTOP } from '../fixtures.js';
-import { row, errCode, brief } from '../../../../../shared/regression/report.js';
+import { row, errCode, brief } from '#shared/regression/report.js';
 import { noteCall } from '../session.js';
 
 export async function runSmoke(ctx) {

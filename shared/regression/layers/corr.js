@@ -1,11 +1,18 @@
 import { row } from '../report.js';
 
-export function scoreCorrelation(ctx) {
+/**
+ * Score pinned X-Correlation-ID across recorded hops.
+ * @param {object} ctx session context with corrId + calls[]
+ * @param {{ product?: string }} [opts] product label for rule text (hotel|flight|api)
+ */
+export function scoreCorrelation(ctx, { product = 'api' } = {}) {
   const hops = ctx.calls || [];
+  const label = `${product} hops`;
+
   if (!hops.length) {
     return [row(
-      'CORR', 'corr', 1, 'Pinned X-Correlation-ID on hotel hops',
-      'send header on autocomplete/search/details/prebook/finalize/status/detail/history/cancel',
+      'CORR', 'corr', 1, `Pinned X-Correlation-ID on ${label}`,
+      'send header on live product hops this run',
       'same UUID sent',
       'no hops recorded',
       'NOT TESTED',
@@ -19,7 +26,7 @@ export function scoreCorrelation(ctx) {
 
   return [
     row(
-      'CORR', 'corr', 1, 'Pin one UUID on hotel hops',
+      'CORR', 'corr', 1, `Pin one UUID on ${label}`,
       hops.map((h) => h.step).join(', '),
       'request header sent (same UUID)',
       `hops=${hops.length} sentPinned=${hops.filter((h) => h.sentPinned).length} corr=${ctx.corrId}`,

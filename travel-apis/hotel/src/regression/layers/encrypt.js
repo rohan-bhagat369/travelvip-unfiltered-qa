@@ -1,5 +1,5 @@
 import { HILLTOP, RIYA_HOTELS, vendorLeak } from '../fixtures.js';
-import { row, brief } from '../../../../../shared/regression/report.js';
+import { row, brief } from '#shared/regression/report.js';
 import { leakScan, hilltopSearchDetails, noteCall, prebookRoom } from '../session.js';
 import { isPrebookSuccess } from '../../helpers.js';
 
