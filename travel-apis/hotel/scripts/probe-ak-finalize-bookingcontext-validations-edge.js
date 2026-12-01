@@ -20,6 +20,7 @@ import {
   extractBookingContext,
 } from '../src/helpers.js';
 import { GST as GST_FIXTURE } from '../src/regression/fixtures.js';
+import { deepClone as clone } from '../../../shared/lib/testUtils.js';
 
 const OUT = path.join(
   'travel-apis',
@@ -45,10 +46,6 @@ function detailsArr(r) {
   if (d == null) return [];
   return [String(d)];
 }
-function clone(o) {
-  return JSON.parse(JSON.stringify(o));
-}
-
 function adultGuest(overrides = {}) {
   return {
     title: 'Mr',

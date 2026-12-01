@@ -15,7 +15,7 @@ import {
   extractFirstSearchId,
   isSearchProgressComplete,
 } from '../src/helpers.js';
-import { sleep } from '../../../shared/lib/testUtils.js';
+import { sleep, deepClone as clone } from '../../../shared/lib/testUtils.js';
 
 const OUT = path.join('reports', process.env.FLIGHT_SEARCH_HOP_VAL_OUT || 'flight-search-hop-validations.json');
 
@@ -30,9 +30,6 @@ function detailsArr(r) {
 }
 function brief(d, n = 400) {
   try { return JSON.stringify(d).slice(0, n); } catch { return String(d); }
-}
-function clone(o) {
-  return JSON.parse(JSON.stringify(o));
 }
 
 function scoreReject(res) {

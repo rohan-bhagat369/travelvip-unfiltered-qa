@@ -1,5 +1,3 @@
-import { randomUUID } from 'crypto';
-import { authenticate, clearSession } from '../../../../shared/lib/authService.js';
 import { HotelService } from '../service.js';
 import {
   buildSearchBody,
@@ -9,6 +7,7 @@ import {
   isTerminalHotelStatus,
 } from '../helpers.js';
 import { sleep } from '../../../../shared/lib/testUtils.js';
+import { openProductSession, noteCallBase } from '../../../../shared/regression/session.js';
 import {
   GST,
   HILLTOP,
@@ -18,38 +17,15 @@ import {
 } from './fixtures.js';
 
 export async function openHotelSession() {
-  if (!process.env.TIER_ID) process.env.TIER_ID = '10546901';
-  if (String(process.env.TIER_ID).trim() === '') process.env.TIER_ID = '10546901';
-  if (!process.env.CORRELATION_ID) process.env.CORRELATION_ID = randomUUID();
-
-  clearSession();
-  const session = await authenticate(true);
-  session.client.setCorrelationId(process.env.CORRELATION_ID);
-  if (session.accessToken) session.client.setPartnerKey(session.accessToken);
+  const base = await openProductSession({ ensurePartnerPid: process.env.HOTEL_PID || 'vgm' });
   return {
-    client: session.client,
-    hotel: new HotelService(session.client),
-    corrId: process.env.CORRELATION_ID,
-    calls: [],
+    ...base,
+    hotel: new HotelService(base.client),
   };
 }
 
 export function noteCall(ctx, step, path, res) {
-  const rec = {
-    step,
-    path,
-    http: res?.status ?? null,
-    ok: Boolean(res?.ok),
-    sentCorrelationId: res?.sentCorrelationId || ctx.corrId,
-    responseCorrelationId: res?.data?._meta?.correlation_id || null,
-  };
-  rec.sentPinned = rec.sentCorrelationId === ctx.corrId;
-  rec.responseMatchesPinned = rec.responseCorrelationId
-    ? rec.responseCorrelationId === ctx.corrId
-    : null;
-  rec.errorCode = res?.data?.error?.code || null;
-  ctx.calls.push(rec);
-  return rec;
+  return noteCallBase(ctx, step, path, res);
 }
 
 export function availableRooms(details) {

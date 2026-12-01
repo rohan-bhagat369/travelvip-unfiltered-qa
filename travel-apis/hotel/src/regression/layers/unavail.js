@@ -1,6 +1,6 @@
 import path from 'path';
-import { spawnNode, mergeRowsFromReport } from '../spawnProbe.js';
-import { row } from '../report.js';
+import { spawnNode, mergeRowsFromReport } from '../../../../../shared/regression/spawnProbe.js';
+import { row } from '../../../../../shared/regression/report.js';
 
 /** No-availability SRP reshape + available hotels through details. Search/details only — no book. */
 export async function runUnavail(cwd) {

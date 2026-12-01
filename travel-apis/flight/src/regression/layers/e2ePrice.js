@@ -1,5 +1,5 @@
 import path from 'path';
-import { row, errCode, brief, writeJson } from '../../../hotel/regression/report.js';
+import { row, errCode, brief, writeJson } from '../../../../../shared/regression/report.js';
 import { noteCall, uniqueEmail, findRiyaHits } from '../session.js';
 import {
   analyzeFlightOptions,
@@ -13,7 +13,7 @@ import {
 import { isInternationalRoute, pollRoundTripSearch } from '../../searchPicker.js';
 import { buildPassengers, uniqueTag } from '../../passengerBuilder.js';
 import { sleep } from '../../../../../shared/lib/testUtils.js';
-import { GST, money, moneyEq } from '../../../hotel/regression/fixtures.js';
+import { GST, money, moneyEq } from '../../../../hotel/src/regression/fixtures.js';
 
 function optionCount(data) {
   return (data?.results || []).reduce((n, b) => n + (b.options?.length || 0), 0);

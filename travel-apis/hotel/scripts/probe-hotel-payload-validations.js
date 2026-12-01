@@ -17,7 +17,7 @@ import {
   extractBookingCodes,
   extractBookingContext,
 } from '../src/helpers.js';
-import { futureDate } from '../../../shared/lib/testUtils.js';
+import { futureDate, deepClone as clone } from '../../../shared/lib/testUtils.js';
 import { GST as GST_FIXTURE } from '../src/regression/fixtures.js';
 
 const OUT = path.join(
@@ -51,10 +51,6 @@ function titledRule(section, rule) {
 
 const rows = [];
 const bugs = [];
-
-function clone(o) {
-  return JSON.parse(JSON.stringify(o));
-}
 
 function errCode(res) {
   return res?.data?.error?.code || null;

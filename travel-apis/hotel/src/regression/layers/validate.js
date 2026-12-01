@@ -1,6 +1,6 @@
 import path from 'path';
-import { spawnNode, mergeRowsFromReport } from '../spawnProbe.js';
-import { row } from '../report.js';
+import { spawnNode, mergeRowsFromReport } from '../../../../../shared/regression/spawnProbe.js';
+import { row } from '../../../../../shared/regression/report.js';
 
 export async function runValidate(cwd) {
   const outName = process.env.HOTEL_VAL_OUT || 'hotel-regression-validations.json';

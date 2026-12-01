@@ -20,6 +20,7 @@ import {
   buildOneWaySearchBody,
   extractFirstSearchId,
 } from '../src/helpers.js';
+import { deepClone as clone } from '../../../shared/lib/testUtils.js';
 
 const OUT = path.join('travel-apis', 'flight', 'reports', 'ak-flight-issue-field-validations-edge.json');
 const ISSUE_PATH = '/api/v2/flights/booking/issue-ticket';
@@ -43,10 +44,6 @@ function detailsArr(r) {
   if (d == null) return [];
   return [String(d)];
 }
-function clone(o) {
-  return JSON.parse(JSON.stringify(o));
-}
-
 function scoreReject(id, rule, field, mutation, res, hintRe) {
   const http = res?.status ?? 0;
   const code = errCode(res);

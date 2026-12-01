@@ -7,10 +7,12 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ## 2026-12-01
 
-**Summary:** ENG-944 prod Nexus dashboard read-only Pass; Byufuel triage ENG-997 earlier.
+**Summary:** Safe cleanup + shared regression harness; ENG-944 Nexus Pass; Byufuel ENG-997 earlier.
 
 | Task | Product | What I did | Result | Evidence / notes |
 |------|---------|------------|--------|------------------|
+| Cleanup | Other | Removed byufuel report screenshots + videos (~251 MB; left APK extract assets) | Pass | `disagree-retest` / `parity-growexponential` media gone |
+| Cleanup | Other | Safe junk purge + shared regression harness (`shared/regression`); suiteArgs/session/deepClone; package.json drift | Pass (wiring) | Hotel/flight smoke ran via new harness; staging SMOKE search/airports BUGs pre-existing; `reports/*-regression-staging-2026-12-01.*` |
 | [ENG-944](https://tracker.travelvip.ai/tasks/ENG-944) | Other (Nexus) | Prod read-only dashboard recheck — list/filters, Atul Booked detail, My bookings PNR + WA draft | Pass | BR1796108023357284 PNR LCTN4G; `PROD-READONLY-2026-12-01.md` |
 | [ENG-997](https://tracker.travelvip.ai/tasks/ENG-997) | Byufuel | Filed ByuFuel triage: driver History reports show in Azure app, missing in Credible after itinerary complete; assigned Rohan + Mayur | Logged | ByuFuel project · Triage · High; canceled wrong Byufuel-partner ENG-12 |
 

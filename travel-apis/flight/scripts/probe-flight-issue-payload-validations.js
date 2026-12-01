@@ -16,6 +16,7 @@ import {
   buildOneWaySearchBody,
   extractFirstSearchId,
 } from '../src/helpers.js';
+import { deepClone } from '../../../shared/lib/testUtils.js';
 
 const OUT = path.join('reports', process.env.FLIGHT_ISSUE_VAL_OUT || 'flight-issue-payload-validations-dev.json');
 const SKIP_RESCHEDULE = String(process.env.SKIP_RESCHEDULE || '1') !== '0';
@@ -38,10 +39,6 @@ function detailsArr(r) {
 }
 function detailsText(r) {
   return detailsArr(r).join(' | ') + ' | ' + String(r?.data?.error?.message || r?.data?.message || '');
-}
-
-function deepClone(o) {
-  return JSON.parse(JSON.stringify(o));
 }
 
 function setPath(obj, dotted, value) {

@@ -1,5 +1,5 @@
 import { HILLTOP, money, moneyEq, totalOf, vendorLeak } from '../fixtures.js';
-import { row, errCode, brief } from '../report.js';
+import { row, errCode, brief } from '../../../../../shared/regression/report.js';
 import {
   hilltopSearchDetails,
   noteCall,

@@ -1,4 +1,4 @@
-import { row, errCode, brief } from '../../../hotel/regression/report.js';
+import { row, errCode, brief } from '../../../../../shared/regression/report.js';
 import { noteCall } from '../session.js';
 import { sleep } from '../../../../../shared/lib/testUtils.js';
 import { config } from '../../../../../shared/config/env.js';

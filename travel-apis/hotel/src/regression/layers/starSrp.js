@@ -1,6 +1,6 @@
 import path from 'path';
-import { spawnNode, mergeRowsFromReport } from '../spawnProbe.js';
-import { row } from '../report.js';
+import { spawnNode, mergeRowsFromReport } from '../../../../../shared/regression/spawnProbe.js';
+import { row } from '../../../../../shared/regression/report.js';
 
 /** SRP star filter (3/4/5★) must match Hotel Details starRating. Search/details only — no book. */
 export async function runStarSrp(cwd) {

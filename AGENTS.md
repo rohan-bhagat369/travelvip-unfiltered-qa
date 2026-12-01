@@ -5,6 +5,7 @@
 - Repo: **travelvip-unfiltered-qa** · https://github.com/rohan-bhagat369/travelvip-unfiltered-qa
 - Staging: `https://api-staging.travelvip.ai` · partner `vgm` · `TIER_ID=10546901` · secrets in `.env` (never commit)
 - Shared clients: `shared/lib` (auth, TravelVipClient, signature) · `shared/config`
+- Shared regression harness: `shared/regression` (report / writeReports / spawnProbe / suiteArgs / session · AUTH + CORR layers)
 - Date memory last synced: **2026-10-08**
 
 Unfiltered on purpose: raw reports live **next to each product**. If it is not under a domain `reports/`, we did not keep the receipt.
@@ -18,7 +19,7 @@ Unfiltered on purpose: raw reports live **next to each product**. If it is not u
 | Byufuel | [byufuel/](byufuel/) | UCO / admin / WH-TSM validates · Tracker QA-19 |
 | MCP / UI | [mcp/](mcp/) | Playwright MCP session dumps (UI evidence) |
 | Other | [other/](other/) | eSIM, Entertainer, Zenith, Tracker tooling, scratch |
-| Shared | [shared/](shared/) | Auth, HTTP client, signing, CLI, validators |
+| Shared | [shared/](shared/) | Auth, HTTP client, signing, CLI, validators, regression harness |
 | Postman | [postman/](postman/) | Collections + envs (secrets in `postman/share/` — gitignored) |
 | Sheets / PDFs | under each domain `sheets/` + `docs/` | QA CSVs, contracts, lounge/GlobalTix dumps — not at repo root |
 

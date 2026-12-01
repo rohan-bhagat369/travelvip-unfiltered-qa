@@ -36,3 +36,8 @@ export async function pollUntil(fn, predicate, { maxAttempts = 20, intervalMs = 
 export function randomSuffix() {
   return Date.now().toString().slice(-6);
 }
+
+/** Deep clone via JSON (clone → mutate one field for validation probes). */
+export function deepClone(value) {
+  return JSON.parse(JSON.stringify(value));
+}

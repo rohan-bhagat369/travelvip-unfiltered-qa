@@ -1,6 +1,6 @@
 import path from 'path';
-import { spawnNode, mergeRowsFromReport } from '../spawnProbe.js';
-import { row } from '../report.js';
+import { spawnNode, mergeRowsFromReport } from '../../../../../shared/regression/spawnProbe.js';
+import { row } from '../../../../../shared/regression/report.js';
 
 export async function runStarBook(cwd) {
   const outName = process.env.HOTEL_STAR_OUT || 'hotel-regression-starbook.json';

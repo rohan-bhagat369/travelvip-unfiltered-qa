@@ -1,23 +1,11 @@
-import { randomUUID } from 'crypto';
-import { authenticate, clearSession } from '../../../../shared/lib/authService.js';
 import { FlightService } from '../service.js';
+import { openProductSession, noteCallBase } from '../../../../shared/regression/session.js';
 
 export async function openFlightSession() {
-  if (!process.env.TIER_ID || String(process.env.TIER_ID).trim() === '') {
-    process.env.TIER_ID = '10546901';
-  }
-  if (!process.env.CORRELATION_ID) process.env.CORRELATION_ID = randomUUID();
-  process.env.FLIGHT_ISSUE_PID = process.env.FLIGHT_ISSUE_PID || 'vgm';
-
-  clearSession();
-  const session = await authenticate(true);
-  session.client.setCorrelationId(process.env.CORRELATION_ID);
-  if (session.accessToken) session.client.setPartnerKey(session.accessToken);
+  const base = await openProductSession({ ensurePartnerPid: 'vgm' });
   return {
-    client: session.client,
-    flight: new FlightService(session.client),
-    corrId: process.env.CORRELATION_ID,
-    calls: [],
+    ...base,
+    flight: new FlightService(base.client),
   };
 }
 
@@ -46,26 +34,13 @@ export function findRiyaHits(data, root = '$') {
 }
 
 export function noteCall(ctx, step, path, res) {
-  const rec = {
-    step,
-    path,
-    http: res?.status ?? null,
-    ok: Boolean(res?.ok),
-    sentCorrelationId: res?.sentCorrelationId || ctx.corrId,
-    responseCorrelationId: res?.data?._meta?.correlation_id || null,
-  };
-  rec.sentPinned = rec.sentCorrelationId === ctx.corrId;
-  rec.responseMatchesPinned = rec.responseCorrelationId
-    ? rec.responseCorrelationId === ctx.corrId
-    : null;
-  rec.errorCode = res?.data?.error?.code || res?.data?.code || null;
+  const rec = noteCallBase(ctx, step, path, res);
   const riya = findRiyaHits(res?.data, `$.${step}`);
   if (riya.length) {
     rec.riyaHits = riya.slice(0, 8);
     ctx.riyaHits = ctx.riyaHits || [];
     ctx.riyaHits.push({ step, path, hits: rec.riyaHits });
   }
-  ctx.calls.push(rec);
   return rec;
 }
 

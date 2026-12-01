@@ -15,11 +15,13 @@
  *   node scripts/hotel-regression-suite.js --tags E2E,PRICE,CANCEL
  */
 import path from 'path';
-import { randomUUID } from 'crypto';
 import { config } from '../../../shared/config/env.js';
+import { parseTags, want, envLabel, ensureSuiteEnv, hasFailFast } from '../../../shared/regression/suiteArgs.js';
+import { tally, printTables } from '../../../shared/regression/report.js';
+import { writeRegressionReports } from '../../../shared/regression/writeReports.js';
+import { runAuth } from '../../../shared/regression/layers/auth.js';
+import { scoreCorrelation } from '../../../shared/regression/layers/corr.js';
 import { openHotelSession } from '../src/regression/session.js';
-import { tally, printTables } from '../src/regression/report.js';
-import { writeRegressionReports } from '../src/regression/writeReports.js';
 import { runSmoke } from '../src/regression/layers/smoke.js';
 import { runListing } from '../src/regression/layers/listing.js';
 import { runStarBook } from '../src/regression/layers/starBook.js';
@@ -28,11 +30,9 @@ import { runStarSrp } from '../src/regression/layers/starSrp.js';
 import { runChainBrand, runChainBrandValue } from '../src/regression/layers/chainBrand.js';
 import { runNegPrice } from '../src/regression/layers/negPrice.js';
 import { runValidate } from '../src/regression/layers/validate.js';
-import { runAuth } from '../src/regression/layers/auth.js';
 import { runEncrypt } from '../src/regression/layers/encrypt.js';
 import { runPanGst } from '../src/regression/layers/panGst.js';
 import { runE2e } from '../src/regression/layers/e2ePrice.js';
-import { scoreCorrelation } from '../src/regression/layers/corr.js';
 
 const CWD = process.cwd();
 
@@ -42,46 +42,15 @@ const DEFAULT_TAGS = [
   'PAN', 'GST', 'E2E', 'PRICE', 'CANCEL',
 ];
 
-function parseTags() {
-  const argv = process.argv.slice(2);
-  const idx = argv.findIndex((a) => a === '--tags' || a.startsWith('--tags='));
-  let raw = process.env.HOTEL_REGRESSION_TAGS || '';
-  if (idx >= 0) {
-    raw = argv[idx].includes('=') ? argv[idx].split('=')[1] : (argv[idx + 1] || '');
-  }
-  const tags = (raw || DEFAULT_TAGS.join(','))
-    .split(',')
-    .map((t) => t.trim().toUpperCase())
-    .filter(Boolean);
-  return new Set(tags);
-}
-
-function want(tags, ...names) {
-  return names.some((n) => tags.has(n));
-}
-
-function envLabel(url) {
-  const u = String(url || '');
-  if (u.includes('staging')) return 'staging';
-  if (u.includes('canary')) return 'canary';
-  if (u.includes('preprod')) return 'preprod';
-  return 'api';
-}
-
 function stamp() {
   return new Date().toISOString().slice(0, 10);
 }
 
 async function main() {
-  if (!process.env.BASE_URL) process.env.BASE_URL = 'https://api-staging.travelvip.ai';
-  if (!process.env.TIER_ID || String(process.env.TIER_ID).trim() === '') {
-    process.env.TIER_ID = '10546901';
-  }
-  if (!process.env.CORRELATION_ID) process.env.CORRELATION_ID = randomUUID();
-  process.env.FLIGHT_ISSUE_PID = process.env.FLIGHT_ISSUE_PID || process.env.HOTEL_PID || 'vgm';
+  ensureSuiteEnv({ partnerPid: 'vgm' });
 
-  const tags = parseTags();
-  const failFast = process.argv.includes('--fail-fast');
+  const tags = parseTags({ envKey: 'HOTEL_REGRESSION_TAGS', defaults: DEFAULT_TAGS });
+  const failFast = hasFailFast();
   if (failFast) process.env.CATALOG_FAIL_FAST = '1';
   if (want(tags, 'PRICE', 'CANCEL') && !tags.has('E2E')) tags.add('E2E');
   if (want(tags, 'GST') && !tags.has('PAN')) tags.add('PAN');
