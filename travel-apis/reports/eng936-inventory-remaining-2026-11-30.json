@@ -1,0 +1,524 @@
+{
+  "at": "2026-11-30T09:25:30.213Z",
+  "base": "https://theta-api.travelvip.ai",
+  "partner": "vgm",
+  "stripeKeyPresent": true,
+  "rows": [
+    {
+      "product": "lounge",
+      "testId": "1",
+      "header": null,
+      "br": "BR1796030731549980",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030731549980\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1796030731549980 code=null status=Pending"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -3054.850000000093,
+      "balBefore": 1340030.3,
+      "balAfter": 1336975.45
+    },
+    {
+      "product": "lounge",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1796030736751141",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030736751141\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-3054.8499999998603"
+        }
+      ],
+      "delta": -3054.8499999998603,
+      "balBefore": 1336975.45,
+      "balAfter": 1333920.6
+    },
+    {
+      "product": "lounge",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1796030741110874",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030741110874\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "PENDING",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1796030741110874"
+        },
+        {
+          "rule": "No refund yet",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -3054.850000000093,
+      "balBefore": 1333920.6,
+      "balAfter": 1330865.75
+    },
+    {
+      "product": "lounge",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1796030744153487",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030744153487\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=Pending br=BR1796030744153487"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1796030744153487 retry=null"
+        }
+      ],
+      "delta": -3054.850000000093,
+      "balBefore": 1330865.75,
+      "balAfter": 1327810.9
+    },
+    {
+      "product": "lounge",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1796030749126943",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030749126943\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "DB payment captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "paste Q3/Q5 for this BR"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-3054.8499999998603"
+        }
+      ],
+      "delta": -3054.8499999998603,
+      "balBefore": 1327810.9,
+      "balAfter": 1324756.05
+    },
+    {
+      "product": "fasttrack",
+      "testId": "1",
+      "header": null,
+      "br": "BR1796030755492353",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030755492353\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1796030755492353 code=null status=Pending"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -5250.530000000028,
+      "balBefore": 1324756.05,
+      "balAfter": 1319505.52
+    },
+    {
+      "product": "fasttrack",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1796030760487662",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030760487662\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-5250.530000000028"
+        }
+      ],
+      "delta": -5250.530000000028,
+      "balBefore": 1319505.52,
+      "balAfter": 1314254.99
+    },
+    {
+      "product": "fasttrack",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1796030765744278",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030765744278\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "PENDING",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1796030765744278"
+        },
+        {
+          "rule": "No refund yet",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -5250.530000000028,
+      "balBefore": 1314254.99,
+      "balAfter": 1309004.46
+    },
+    {
+      "product": "fasttrack",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1796030769619562",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030769619562\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=Pending br=BR1796030769619562"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1796030769619562 retry=null"
+        }
+      ],
+      "delta": -5250.530000000028,
+      "balBefore": 1309004.46,
+      "balAfter": 1303753.93
+    },
+    {
+      "product": "fasttrack",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1796030787422929",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030787422929\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "DB payment captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "paste Q3/Q5 for this BR"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-5250.530000000028"
+        }
+      ],
+      "delta": -5250.530000000028,
+      "balBefore": 1303753.93,
+      "balAfter": 1298503.4
+    },
+    {
+      "product": "esim",
+      "testId": "1",
+      "header": null,
+      "br": "BR1796030792898378",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030792898378\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1796030792898378 code=null status=Pending"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -47.049999999813735,
+      "balBefore": 1298503.4,
+      "balAfter": 1298456.35
+    },
+    {
+      "product": "esim",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1796030815934242",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030815934242\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-47.050000000046566"
+        }
+      ],
+      "delta": -47.050000000046566,
+      "balBefore": 1298456.35,
+      "balAfter": 1298409.3
+    },
+    {
+      "product": "esim",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1796030819242651",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030819242651\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "PENDING",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1796030819242651"
+        },
+        {
+          "rule": "No refund yet",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -47.050000000046566,
+      "balBefore": 1298409.3,
+      "balAfter": 1298362.25
+    },
+    {
+      "product": "esim",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1796030823892611",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030823892611\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=Pending br=BR1796030823892611"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1796030823892611 retry=null"
+        }
+      ],
+      "delta": -47.050000000046566,
+      "balBefore": 1298362.25,
+      "balAfter": 1298315.2
+    },
+    {
+      "product": "esim",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1796030833264372",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030833264372\",\"_meta\":{\"correlation_id\":\"04fde975-111d-4cf9-9350-aae9dc74d399\"}}",
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "DB payment captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "paste Q3/Q5 for this BR"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-47.050000000046566"
+        }
+      ],
+      "delta": -47.050000000046566,
+      "balBefore": 1298315.2,
+      "balAfter": 1298268.15
+    },
+    {
+      "product": "attractions",
+      "testId": "INV",
+      "verdict": "NOT TESTED",
+      "error": "no attractions inventory"
+    }
+  ]
+}

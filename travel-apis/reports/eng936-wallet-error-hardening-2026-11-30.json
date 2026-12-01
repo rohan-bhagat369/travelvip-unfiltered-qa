@@ -1,0 +1,757 @@
+{
+  "ranAt": "2026-11-30T09:22:36.455Z",
+  "task": "ENG-936",
+  "baseUrl": "https://theta-api.travelvip.ai",
+  "partnerId": "vgm",
+  "tierId": 10546901,
+  "products": [
+    "flight",
+    "hotel",
+    "cab"
+  ],
+  "tests": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "5",
+    "1"
+  ],
+  "walletStart": {
+    "currency": "INR",
+    "cashBalance": 1391094.84,
+    "reserved": 0,
+    "creditAvailable": 148.96,
+    "available": 1391243.8
+  },
+  "summary": {
+    "PASS": 6,
+    "BUG": 7,
+    "NOT_TESTED": 5
+  },
+  "rows": [
+    {
+      "product": "flight",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "verdict": "NOT TESTED",
+      "error": "FLIGHT_VENDOR_DOWN: NO_FLIGHTS_FOUND",
+      "checks": [
+        {
+          "rule": "prepare+book",
+          "status": "NOT TESTED",
+          "actual": "FLIGHT_VENDOR_DOWN: NO_FLIGHTS_FOUND"
+        }
+      ]
+    },
+    {
+      "product": "flight",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "verdict": "NOT TESTED",
+      "error": "FLIGHT_VENDOR_DOWN: NO_FLIGHTS_FOUND",
+      "checks": [
+        {
+          "rule": "prepare+book",
+          "status": "NOT TESTED",
+          "actual": "FLIGHT_VENDOR_DOWN: NO_FLIGHTS_FOUND"
+        }
+      ]
+    },
+    {
+      "product": "flight",
+      "testId": "4",
+      "header": "provider_exception",
+      "verdict": "NOT TESTED",
+      "error": "FLIGHT_VENDOR_DOWN: NO_FLIGHTS_FOUND",
+      "checks": [
+        {
+          "rule": "prepare+book",
+          "status": "NOT TESTED",
+          "actual": "FLIGHT_VENDOR_DOWN: NO_FLIGHTS_FOUND"
+        }
+      ]
+    },
+    {
+      "product": "flight",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1796030338635071",
+      "amount": 7188,
+      "http": 200,
+      "code": null,
+      "status": "pending",
+      "refund": null,
+      "responseSnippet": "{\"bookingReference\":\"BR1796030338635071\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failure response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=pending"
+        },
+        {
+          "rule": "refund.status SUCCESS (wallet credited)",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-7188"
+        },
+        {
+          "rule": "DB payment stays captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "confirm in travelx: payment captured, no refund_transaction"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -7188,
+      "balBefore": 1391243.8,
+      "balAfter": 1384055.8
+    },
+    {
+      "product": "flight",
+      "testId": "5",
+      "verdict": "NOT TESTED",
+      "note": "Test 5 hotel only",
+      "checks": [
+        {
+          "rule": "hotel only",
+          "status": "NOT TESTED",
+          "actual": "skipped"
+        }
+      ]
+    },
+    {
+      "product": "flight",
+      "testId": "1",
+      "header": null,
+      "br": "BR1796030381246674",
+      "amount": 10523,
+      "http": 200,
+      "code": null,
+      "status": "pending",
+      "refund": null,
+      "responseSnippet": "{\"bookingReference\":\"BR1796030381246674\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1796030381246674 code=null status=pending"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Wallet charged or hold",
+          "status": "PASS",
+          "actual": "delta=-10523"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -10523,
+      "balBefore": 1384055.8,
+      "balAfter": 1373532.8
+    },
+    {
+      "product": "hotel",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1796030396611086",
+      "amount": 9665.47,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030396611086\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Booking failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund.status SUCCESS + walletTxnId",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-9665.469999999972"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -9665.469999999972,
+      "balBefore": 1373532.8,
+      "balAfter": 1363867.33
+    },
+    {
+      "product": "hotel",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1796030410511028",
+      "amount": 9665.47,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030410511028\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Stays PENDING (not FAILED)",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1796030410511028"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged (no refund yet)",
+          "status": "PASS",
+          "actual": "delta=-9665.469999999972"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -9665.469999999972,
+      "balBefore": 1373532.8,
+      "balAfter": 1363867.33
+    },
+    {
+      "product": "hotel",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1796030424838223",
+      "amount": 9665.47,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030424838223\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030424838223\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate payload — returning previously processed response.\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retryBr": "BR1796030424838223",
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200 (not 500)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=Pending br=BR1796030424838223"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged once",
+          "status": "BUG",
+          "actual": "delta=0"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "PASS",
+          "actual": "first=BR1796030424838223 retry=BR1796030424838223"
+        },
+        {
+          "rule": "Retry did not re-charge (±5)",
+          "status": "PASS",
+          "actual": "after=1373532.8 retryAfter=1373532.8"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1373532.8,
+      "balAfter": 1373532.8
+    },
+    {
+      "product": "hotel",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1796030441649882",
+      "amount": 9665.47,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030441649882\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failure response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund.status SUCCESS (wallet credited)",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        },
+        {
+          "rule": "DB payment stays captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "confirm in travelx: payment captured, no refund_transaction"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1373532.8,
+      "balAfter": 1373532.8
+    },
+    {
+      "product": "hotel",
+      "testId": "5",
+      "header": "provider_sync_confirmed",
+      "br": "BR1796030454452453",
+      "amount": 9665.47,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030454452453\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Confirmed status",
+          "status": "BUG",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1796030454452453"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1373532.8,
+      "balAfter": 1373532.8
+    },
+    {
+      "product": "hotel",
+      "testId": "1",
+      "header": null,
+      "br": "BR1796030467132726",
+      "amount": 7248.04,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030467132726\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1796030467132726 code=null status=Pending"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Wallet charged or hold",
+          "status": "PASS",
+          "actual": "delta=0"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1373532.8,
+      "balAfter": 1373532.8
+    },
+    {
+      "product": "cab",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1796030485255504",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030485255504\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Booking failed response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund.status SUCCESS + walletTxnId",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-640.5"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1373532.8,
+      "balAfter": 1372892.3
+    },
+    {
+      "product": "cab",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1796030501887200",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030501887200\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Stays PENDING (not FAILED)",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1796030501887200"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged (no refund yet)",
+          "status": "PASS",
+          "actual": "delta=-640.5"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1372892.3,
+      "balAfter": 1372251.8
+    },
+    {
+      "product": "cab",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1796030516491320",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030516491320\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030516491320\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate payload — returning previously processed response.\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retryBr": "BR1796030516491320",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP 200 (not 500)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=Pending br=BR1796030516491320"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged once",
+          "status": "PASS",
+          "actual": "delta=-640.5"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "PASS",
+          "actual": "first=BR1796030516491320 retry=BR1796030516491320"
+        },
+        {
+          "rule": "Retry did not re-charge (±5)",
+          "status": "PASS",
+          "actual": "after=1371611.3 retryAfter=1371611.3"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1372251.8,
+      "balAfter": 1371611.3
+    },
+    {
+      "product": "cab",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1796030535671997",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030535671997\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failure response",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Pending"
+        },
+        {
+          "rule": "refund.status SUCCESS (wallet credited)",
+          "status": "BUG",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=-640.5"
+        },
+        {
+          "rule": "DB payment stays captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "confirm in travelx: payment captured, no refund_transaction"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1371611.3,
+      "balAfter": 1370970.8
+    },
+    {
+      "product": "cab",
+      "testId": "5",
+      "verdict": "NOT TESTED",
+      "note": "Test 5 hotel only",
+      "checks": [
+        {
+          "rule": "hotel only",
+          "status": "NOT TESTED",
+          "actual": "skipped"
+        }
+      ]
+    },
+    {
+      "product": "cab",
+      "testId": "1",
+      "header": null,
+      "br": "BR1796030552973514",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1796030552973514\",\"_meta\":{\"correlation_id\":\"8891d306-9c16-46ad-bc78-ce7a93dee6dd\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1796030552973514 code=null status=Pending"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Wallet charged or hold",
+          "status": "PASS",
+          "actual": "delta=-640.5"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1370970.8,
+      "balAfter": 1370330.3
+    }
+  ]
+}

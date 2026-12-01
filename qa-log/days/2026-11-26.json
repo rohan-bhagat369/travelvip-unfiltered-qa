@@ -1,0 +1,389 @@
+{
+  "date": "2026-11-26",
+  "entries": [
+    {
+      "task": "ENG-893",
+      "title": "Flight TBO+Riya aggregation retest on fresh dates (no book)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev status doc (feat/multi-vendor-aggregation)",
+      "result": "Fail",
+      "bugs": [
+        "AGG-01",
+        "AGG-02",
+        "AGG-03",
+        "AGG-04",
+        "AGG-05",
+        "AGG-06",
+        "AGG-07",
+        "AGG-08",
+        "AGG-09",
+        "AGG-10"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md"
+      ],
+      "notes": ""
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova hotel finalize 500 retest",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NOVA-HTL-01",
+        "NOVA-HTL-02"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-HOTEL-BOOK-RETEST.md",
+        "other/_scratch/nova-hotel-book-retest.json"
+      ],
+      "notes": "500 crash fixed: finalize 200 BR1795679263513032; status Failed Agent balance insufficient; history 200"
+    },
+    {
+      "task": "ENG-893",
+      "title": "Flight aggregation retest 2: 10 extra routes, cross-tier, fare categories (no book)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev status doc",
+      "result": "Fail",
+      "bugs": [
+        "AGG-11",
+        "AGG-12",
+        "AGG-13",
+        "AGG-14"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-RETEST-2-2027-02-02.md"
+      ],
+      "notes": ""
+    },
+    {
+      "task": "ENG-935",
+      "title": "Prepaid wallet charge-before-supplier on theta (Flight)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md"
+      ],
+      "notes": "Cases A,C,D,E,F,G,H,I,J PASS; B/K/DB NT; Mattermost alerts matched"
+    },
+    {
+      "task": "ENG-935",
+      "title": "Prepaid wallet charge-before-supplier on theta (Hotel)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "HTL-ENG935-01"
+      ],
+      "evidence": [
+        "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md"
+      ],
+      "notes": "E,F,C,H,G,I,D wallet/sim PASS; A/J blocked by supplier agent balance"
+    },
+    {
+      "task": "ENG-935",
+      "title": "Prepaid wallet charge-before-supplier on theta (Cab)",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md"
+      ],
+      "notes": "A-J PASS (D re-scored on initial PENDING); B/K/DB NT"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova vs Canary full payload + live books (staging creds, nova base)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NOVA-HTL-03"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-FULL-RETEST-2026-11-26.md",
+        "other/_scratch/NOVA-FULL-PAYLOAD-REPORT.md",
+        "other/_scratch/NOVA-LIVE-BOOK-REPORT.md"
+      ],
+      "notes": "Auth 200; history 500 fixed; finalize 200 then Failed agent balance; request-action 401 vs 404"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova vs Canary full payload + live books (staging creds, nova base)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NOVA-FLT-01"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-FULL-RETEST-2026-11-26.md",
+        "other/_scratch/NOVA-LIVE-BOOK-REPORT.md",
+        "other/_scratch/nova-flight-retry.json"
+      ],
+      "notes": "Sanity+payload PASS; live #1 Pending; retry BOM-DEL Confirmed BR1795694347587583"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova vs Canary full payload + live books (staging creds, nova base)",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "other/_scratch/NOVA-FULL-RETEST-2026-11-26.md",
+        "other/_scratch/NOVA-LIVE-BOOK-REPORT.md"
+      ],
+      "notes": "Cab Confirmed BR1795694152851057; history Node 200 vs Canary 500"
+    },
+    {
+      "task": "ENG-935",
+      "title": "Hotel Case J cancel on older Confirmed BR (theta)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md"
+      ],
+      "notes": "Cancelled BR1795591401341527 Confirmed->Cancelled; wallet +9459.49; refundStatus COMPLETED"
+    },
+    {
+      "task": "ENG-935",
+      "title": "ENG-935 DB Q0-Q8 on theta BRs (travelx)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md"
+      ],
+      "notes": "Payment via booking_item_id; H/I no payment; C/J refunded; G captured no refund; UA+sales match"
+    },
+    {
+      "task": "ENG-936",
+      "title": "ENG-936 Tests 1-6 Flight/Hotel/Cab on theta",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "T1-4,6 PASS; alerts T3/T4"
+    },
+    {
+      "task": "ENG-936",
+      "title": "ENG-936 Tests 1-6 Hotel on theta",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "T5 sync Confirmed PASS; T1-4,6 PASS"
+    },
+    {
+      "task": "ENG-936",
+      "title": "ENG-936 Tests 1-6 Cab on theta",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "T1-2,4,6 PASS; T3 Pending+alert"
+    },
+    {
+      "task": "ENG-936",
+      "title": "ENG-936 webhook cases T3b/T7/T8/T9 on theta",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "T7a Supplier Cancelled No Refund alert; T8 double FAILED once; T7b Partial PNR_NOT_FOUND"
+    },
+    {
+      "task": "ENG-936",
+      "title": "T8 DB Q7 refunds=1 for BR1795699553253941",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "Q7 refunds=1 refunded_total=182500; T9 Q7 still open"
+    },
+    {
+      "task": "ENG-936",
+      "title": "T9 DB Q7 refunds=1 for BR1795699572102343",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "Q7 refunds=1 refunded_total=64050; T8+T9 Q7 closed"
+    },
+    {
+      "task": "ENG-936",
+      "title": "Lounge FT eSIM Tests 1-4 6 on theta",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md",
+        "travel-apis/reports/eng936-inventory-remaining-2026-11-26.json"
+      ],
+      "notes": "T1-3,6 PASS; T4 PASS soft 409 DUPLICATE_REQUEST; Attractions BLOCKED category missing; Stripe Test11 BLOCKED create-booking 404"
+    },
+    {
+      "task": "ENG-935",
+      "title": "Case B and K attempted theta",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md"
+      ],
+      "notes": "B wallet too high; K create-booking 404 on theta"
+    },
+    {
+      "task": "ENG-936",
+      "title": "DB Test 6 Hotel captured refund_rows=0",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "BR1795698173266930 payment id=5513 wallet captured 967199; refund_rows=0"
+    },
+    {
+      "task": "ENG-936",
+      "title": "DB Test 6 Flight captured refund_rows=0",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "BR1795697995732418 payment id=5503 wallet captured 182500; refund_rows=0"
+    },
+    {
+      "task": "ENG-936",
+      "title": "DB Test 6 Cab captured refund_rows=0",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "BR1795698064622157 payment id=5508 wallet captured 64050; refund_rows=0"
+    },
+    {
+      "task": "ENG-936",
+      "title": "DB Test 6 Lounge captured refund_rows=0",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "BR1795700132421007 payment id=5530 wallet captured 305485; refund_rows=0"
+    },
+    {
+      "task": "ENG-936",
+      "title": "DB Test 6 FastTrack captured refund_rows=0",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "BR1795700154483497 payment id=5536 wallet captured 525053; refund_rows=0"
+    },
+    {
+      "task": "ENG-936",
+      "title": "DB Test 6 eSIM captured refund_rows=0 — all products closed",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-26.md"
+      ],
+      "notes": "BR1795700174252653 payment id=5542 wallet captured 4705; refund_rows=0; Flight+Hotel+Cab+Lounge+FT+eSIM all PASS"
+    },
+    {
+      "task": "ENG-935",
+      "title": "Case B INSUFFICIENT_BALANCE PASS (prior theta evidence)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/theta-case-b-k-2026-11-19.json",
+        "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md"
+      ],
+      "notes": "Marked PASS from 2026-11-19 theta run HTTP 403 INSUFFICIENT_BALANCE; live re-force skipped wallet topped up"
+    },
+    {
+      "task": "ENG-290",
+      "title": "theta-api one OW flight book (staging vgm)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Ad-hoc QA",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/theta-one-book-2026-11-26.json"
+      ],
+      "notes": "BOM-DEL SG602 Confirmed BR1795704953891779 PNR ICY3VD; left Pending BR1795704937894749 then retry OK"
+    }
+  ]
+}

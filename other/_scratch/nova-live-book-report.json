@@ -1,12 +1,13 @@
 {
-  "at": "2026-11-25T11:18:24.395Z",
+  "at": "2026-11-27T06:27:36.052Z",
   "authNote": "native",
   "compare": [
     {
       "product": "hotel",
       "canary": {
         "ok": true,
-        "br": "BR1795605207767193",
+        "skipped": false,
+        "br": "BR1795760687346291",
         "finalStatus": "Failed",
         "http": 200,
         "error": null,
@@ -18,34 +19,32 @@
         ]
       },
       "node": {
-        "ok": false,
-        "br": null,
-        "finalStatus": 500,
-        "http": 500,
+        "ok": true,
+        "skipped": false,
+        "br": "BR1795760694447913",
+        "finalStatus": "Failed",
+        "http": 200,
         "error": null,
         "keys": [
           "status",
-          "info"
-        ]
-      },
-      "responseKeyDiff": {
-        "missingInNode": [
           "statusCode",
           "bookingRefId",
           "_meta"
-        ],
-        "extraInNode": [
-          "info"
         ]
       },
-      "verdict": "NODE_FAILED"
+      "responseKeyDiff": {
+        "missingInNode": [],
+        "extraInNode": []
+      },
+      "verdict": "PASS_BOTH_BOOKED"
     },
     {
       "product": "cab",
       "canary": {
         "ok": true,
-        "br": "BR1795605243448415",
-        "finalStatus": "Pending",
+        "skipped": false,
+        "br": "BR1795760709994853",
+        "finalStatus": 500,
         "http": 200,
         "error": null,
         "keys": [
@@ -57,7 +56,8 @@
       },
       "node": {
         "ok": true,
-        "br": "BR1795605288595474",
+        "skipped": false,
+        "br": "BR1795760721521021",
         "finalStatus": "Confirmed",
         "http": 200,
         "error": null,
@@ -77,13 +77,24 @@
     {
       "product": "flight",
       "canary": {
-        "ok": false,
-        "error": "NO_BOOKING_CONTEXT"
+        "ok": true,
+        "skipped": false,
+        "br": "BR1795760765965435",
+        "finalStatus": "Confirmed",
+        "http": 200,
+        "error": null,
+        "keys": [
+          "bookingReference",
+          "status",
+          "message",
+          "_meta"
+        ]
       },
       "node": {
         "ok": true,
-        "br": "BR1795605457232366",
-        "finalStatus": "Confirmed",
+        "skipped": false,
+        "br": "BR1795760792486772",
+        "finalStatus": "Pending",
         "http": 200,
         "error": null,
         "keys": [
@@ -95,14 +106,9 @@
       },
       "responseKeyDiff": {
         "missingInNode": [],
-        "extraInNode": [
-          "bookingReference",
-          "status",
-          "message",
-          "_meta"
-        ]
+        "extraInNode": []
       },
-      "verdict": "CANARY_FAILED"
+      "verdict": "PASS_BOTH_BOOKED"
     }
   ],
   "hotelLegacy": {
@@ -110,10 +116,10 @@
     "label": "CANARY",
     "base": "https://canary-api.travelvip.ai",
     "ok": true,
-    "br": "BR1795605207767193",
+    "br": "BR1795760687346291",
     "finalStatus": "Failed",
-    "hotelName": "Hilltop Hotel Mumbai",
-    "checkin": "2026-12-20",
+    "hotelName": "Sofitel Mumbai BKC Hotel",
+    "checkin": "2026-12-22",
     "finalizeHttp": 200,
     "finalizeKeys": [
       "status",
@@ -135,48 +141,16 @@
       {
         "step": "search",
         "entityId": "357389:IN",
-        "checkin": "2026-12-20",
+        "checkin": "2026-12-22",
         "status": 200,
         "ok": true,
-        "total": 0
-      },
-      {
-        "step": "search",
-        "entityId": "357389:IN",
-        "checkin": "2026-12-27",
-        "status": 200,
-        "ok": true,
-        "total": 0
-      },
-      {
-        "step": "search",
-        "entityId": "357389:IN",
-        "checkin": "2027-01-04",
-        "status": 200,
-        "ok": true,
-        "total": 0
-      },
-      {
-        "step": "search",
-        "entityId": "357389:IN",
-        "checkin": "2026-12-13",
-        "status": 200,
-        "ok": true,
-        "total": 0
-      },
-      {
-        "step": "search",
-        "entityId": "39627872",
-        "checkin": "2026-12-20",
-        "status": 200,
-        "ok": true,
-        "total": 1
+        "total": 556
       },
       {
         "step": "finalize",
         "status": 200,
         "ok": true,
-        "br": "BR1795605207767193",
+        "br": "BR1795760687346291",
         "errorCode": null,
         "topKeys": [
           "status",
@@ -184,7 +158,7 @@
           "bookingRefId",
           "_meta"
         ],
-        "sample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795605207767193\",\"_meta\":{\"correlation_id\":\"book-1795605206933-wrk0a\"}}"
+        "sample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795760687346291\",\"_meta\":{\"correlation_id\":\"book-1795760687698-xzmir\"}}"
       },
       {
         "step": "status",
@@ -225,24 +199,26 @@
           "salesSummary",
           "_meta"
         ],
-        "sample": "{\"status\":\"Failed\",\"confirmationNumber\":\"BR1795605207767193\",\"checkIn\":\"2026-12-20\",\"checkInTime\":\"2:00 PM\",\"checkOut\":\"2026-12-21\",\"checkOutTime\":\"11:00 AM\",\"bookingDate\":\"2026-11-25T11:13:27Z\",\"noOfRooms\":1,\"message\":\"Agent balance is not sufficient for this booking.\",\"hotelDetails\":{\"hotelName\":\""
+        "sample": "{\"status\":\"Failed\",\"confirmationNumber\":\"BR1795760687346291\",\"checkIn\":\"2026-12-22\",\"checkInTime\":\"3:00 PM\",\"checkOut\":\"2026-12-23\",\"checkOutTime\":\"12:00 PM\",\"bookingDate\":\"2026-11-27T06:24:47Z\",\"noOfRooms\":1,\"message\":\"Agent balance is not sufficient for this booking.\",\"hotelDetails\":{\"hotelName\":\""
       }
     ],
-    "finalizeSample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795605207767193\",\"_meta\":{\"correlation_id\":\"book-1795605206933-wrk0a\"}}"
+    "finalizeSample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795760687346291\",\"_meta\":{\"correlation_id\":\"book-1795760687698-xzmir\"}}"
   },
   "hotelNode": {
     "product": "hotel",
     "label": "NODE",
     "base": "https://dev-nova-api.travelvip.ai",
-    "ok": false,
-    "br": null,
-    "finalStatus": 500,
+    "ok": true,
+    "br": "BR1795760694447913",
+    "finalStatus": "Failed",
     "hotelName": "Sofitel Mumbai BKC Hotel",
-    "checkin": "2026-12-20",
-    "finalizeHttp": 500,
+    "checkin": "2026-12-22",
+    "finalizeHttp": 200,
     "finalizeKeys": [
       "status",
-      "info"
+      "statusCode",
+      "bookingRefId",
+      "_meta"
     ],
     "errorCode": null,
     "requestKeys": [
@@ -258,33 +234,76 @@
       {
         "step": "search",
         "entityId": "357389:IN",
-        "checkin": "2026-12-20",
+        "checkin": "2026-12-22",
         "status": 200,
         "ok": true,
-        "total": 549
+        "total": 556
       },
       {
         "step": "finalize",
-        "status": 500,
-        "ok": false,
-        "br": null,
+        "status": 200,
+        "ok": true,
+        "br": "BR1795760694447913",
         "errorCode": null,
         "topKeys": [
           "status",
-          "info"
+          "statusCode",
+          "bookingRefId",
+          "_meta"
         ],
-        "sample": "{\"status\":500,\"info\":\"Internal Server Error\"}"
+        "sample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795760694447913\",\"_meta\":{\"correlation_id\":\"book-1795760694177-vcwit\"}}"
+      },
+      {
+        "step": "status",
+        "status": 200,
+        "bookingStatus": "Failed",
+        "topKeys": [
+          "bookingReferenceId",
+          "status",
+          "confirmationNumber",
+          "checkin",
+          "checkout",
+          "checkinTime",
+          "checkoutTime",
+          "message",
+          "hotelDetails",
+          "roomDetails",
+          "rooms",
+          "salesSummary",
+          "_meta"
+        ]
+      },
+      {
+        "step": "detail",
+        "status": 200,
+        "topKeys": [
+          "status",
+          "confirmationNumber",
+          "checkIn",
+          "checkInTime",
+          "checkOut",
+          "checkOutTime",
+          "bookingDate",
+          "noOfRooms",
+          "message",
+          "hotelDetails",
+          "roomDetails",
+          "rooms",
+          "salesSummary",
+          "_meta"
+        ],
+        "sample": "{\"status\":\"Failed\",\"confirmationNumber\":\"BR1795760694447913\",\"checkIn\":\"2026-12-22\",\"checkInTime\":\"3:00 PM\",\"checkOut\":\"2026-12-23\",\"checkOutTime\":\"12:00 PM\",\"bookingDate\":\"2026-11-27T11:54:54Z\",\"noOfRooms\":1,\"message\":\"Agent balance is not sufficient for this booking.\",\"hotelDetails\":{\"hotelName\":\""
       }
     ],
-    "finalizeSample": "{\"status\":500,\"info\":\"Internal Server Error\"}"
+    "finalizeSample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795760694447913\",\"_meta\":{\"correlation_id\":\"book-1795760694177-vcwit\"}}"
   },
   "cabLegacy": {
     "product": "cab",
     "label": "CANARY",
     "base": "https://canary-api.travelvip.ai",
     "ok": true,
-    "br": "BR1795605243448415",
-    "finalStatus": "Pending",
+    "br": "BR1795760709994853",
+    "finalStatus": 500,
     "finalizeHttp": 200,
     "finalizeKeys": [
       "status",
@@ -305,7 +324,7 @@
         "step": "search",
         "status": 200,
         "cabs": 9,
-        "pickupDatetime": "2026-12-05T18:35:58Z"
+        "pickupDatetime": "2026-12-07T18:35:58Z"
       },
       {
         "step": "fare",
@@ -333,7 +352,7 @@
         "step": "finalize",
         "status": 200,
         "ok": true,
-        "br": "BR1795605243448415",
+        "br": "BR1795760709994853",
         "errorCode": null,
         "topKeys": [
           "status",
@@ -341,31 +360,26 @@
           "bookingRefId",
           "_meta"
         ],
-        "sample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795605243448415\",\"_meta\":{\"correlation_id\":\"book-1795605243131-plcvl\"}}"
+        "sample": "{\"status\":\"PENDING\",\"statusCode\":200,\"bookingRefId\":\"BR1795760709994853\",\"_meta\":{\"correlation_id\":\"book-1795760709367-4oyj1\"}}"
       },
       {
         "step": "status",
-        "status": 200,
-        "bookingStatus": "Pending",
+        "status": 500,
+        "bookingStatus": 500,
         "topKeys": [
-          "statusCode",
-          "bookingReferenceId",
-          "providerBookingId",
           "status",
-          "contact",
-          "details",
-          "_meta"
+          "info"
         ]
       }
     ],
-    "finalizeSample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795605243448415\",\"_meta\":{\"correlation_id\":\"book-1795605243131-plcvl\"}}"
+    "finalizeSample": "{\"status\":\"PENDING\",\"statusCode\":200,\"bookingRefId\":\"BR1795760709994853\",\"_meta\":{\"correlation_id\":\"book-1795760709367-4oyj1\"}}"
   },
   "cabNode": {
     "product": "cab",
     "label": "NODE",
     "base": "https://dev-nova-api.travelvip.ai",
     "ok": true,
-    "br": "BR1795605288595474",
+    "br": "BR1795760721521021",
     "finalStatus": "Confirmed",
     "finalizeHttp": 200,
     "finalizeKeys": [
@@ -387,7 +401,7 @@
         "step": "search",
         "status": 200,
         "cabs": 9,
-        "pickupDatetime": "2026-12-05T18:35:58Z"
+        "pickupDatetime": "2026-12-07T18:35:58Z"
       },
       {
         "step": "fare",
@@ -415,7 +429,7 @@
         "step": "finalize",
         "status": 200,
         "ok": true,
-        "br": "BR1795605288595474",
+        "br": "BR1795760721521021",
         "errorCode": null,
         "topKeys": [
           "status",
@@ -423,7 +437,7 @@
           "bookingRefId",
           "_meta"
         ],
-        "sample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795605288595474\",\"_meta\":{\"correlation_id\":\"book-1795605288108-rkgoe\"}}"
+        "sample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795760721521021\",\"_meta\":{\"correlation_id\":\"book-1795760721215-w08is\"}}"
       },
       {
         "step": "status",
@@ -440,72 +454,16 @@
         ]
       }
     ],
-    "finalizeSample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795605288595474\",\"_meta\":{\"correlation_id\":\"book-1795605288108-rkgoe\"}}"
+    "finalizeSample": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795760721521021\",\"_meta\":{\"correlation_id\":\"book-1795760721215-w08is\"}}"
   },
   "flightLegacy": {
     "product": "flight",
     "label": "CANARY",
     "base": "https://canary-api.travelvip.ai",
-    "ok": false,
-    "error": "NO_BOOKING_CONTEXT",
-    "searchId": "srch_28b95130b7db434db831f3764cdde397",
-    "steps": [
-      {
-        "step": "search",
-        "route": "DEL-BOM",
-        "date": "2026-12-15",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "DEL-BOM",
-        "date": "2026-12-20",
-        "status": 200,
-        "code": null,
-        "progress": "INPROGRESS",
-        "searchId": true
-      },
-      {
-        "step": "details",
-        "status": 200,
-        "topKeys": [
-          "journeyType",
-          "tripType",
-          "timingReference",
-          "selection",
-          "pricing",
-          "currencyConversion",
-          "passengerOptions",
-          "itinerary",
-          "_meta"
-        ]
-      },
-      {
-        "step": "pricing",
-        "status": 404,
-        "code": "FLIGHT_NOT_AVAILABLE",
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "sample": "{\"error\":{\"code\":\"FLIGHT_NOT_AVAILABLE\",\"message\":\"Selected flight is no longer available. Please refresh search and select another flight.\",\"details\":null,\"timestamp\":\"2026-11-25T11:15:37Z\",\"request_id\":\"book-1795605333762-8jwnw\",\"search_again\":1},\"_meta\":{\"correlation_id\":\"book-1795605333762-czvzw\"}}"
-      }
-    ],
-    "detailsHttp": 200,
-    "pricingHttp": 404,
-    "pricingCode": "FLIGHT_NOT_AVAILABLE"
-  },
-  "flightNode": {
-    "product": "flight",
-    "label": "NODE",
-    "base": "https://dev-nova-api.travelvip.ai",
     "ok": true,
-    "br": "BR1795605457232366",
+    "br": "BR1795760765965435",
     "finalStatus": "Confirmed",
-    "searchId": "srch_8b001a9888714889a86e58be1a7bb2df",
+    "searchId": "srch_9b793ac2c68d414d81482a02d9a666a8",
     "finalizeHttp": 200,
     "finalizeKeys": [
       "bookingReference",
@@ -528,70 +486,7 @@
       {
         "step": "search",
         "route": "DEL-BOM",
-        "date": "2026-12-15",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "DEL-BOM",
-        "date": "2026-12-20",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "DEL-BOM",
-        "date": "2026-12-25",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "DEL-BOM",
-        "date": "2026-12-10",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "BOM-DEL",
-        "date": "2026-12-15",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "BOM-DEL",
-        "date": "2026-12-20",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "BOM-DEL",
-        "date": "2026-12-25",
-        "status": 400,
-        "code": "NO_FLIGHTS_FOUND",
-        "progress": null,
-        "searchId": false
-      },
-      {
-        "step": "search",
-        "route": "BOM-DEL",
-        "date": "2026-12-10",
+        "date": "2026-12-17",
         "status": 200,
         "code": null,
         "progress": "COMPLETE",
@@ -640,12 +535,12 @@
           "refreshToken",
           "_meta"
         ],
-        "sample": "{\"priceId\":\"price_b6a6a7b44f0149048d2d8e4676025955\",\"timingReference\":\"5FuUfMlPanY2qQmswN/6YM9J0CqldKjWMt77HrDFeoV7iYwCN3Wgz5lFqTESdwNZXZ4DtJMaVXTviwVsqpKggIUV55sCsbNU6HbGne3GczJUo8WbublovXZZz/t2WSJJKxzvLlmDmW9g6ag9qZYhR+44taG+VQ4QyOnPvrAtrUYehWWNRvZOTyp5LSQNngi7c7/C833bpaJR0vXeqazdq87HEldY5oikK77MImEr1aKnigdFV4WmTqqt3v1yMV7Dpun29/Uyx3nKCtiVHC3Qyr2"
+        "sample": "{\"priceId\":\"price_22784a1385b84e2585e65f688ef5f2f9\",\"timingReference\":\"TwEO4bTSu2MvArWBXy9dtuYKlbJhKQdoowCnUJWhzMFe4n1lTv/gKB7zXoZ3Y5hFyViXzpR8AyNbFQf8UZiGlHFcPCCuLUz/EKWlvPxoI5xn9/SsIFEFF8VD8I9rbnnH/7EsSj+n1jevdoVBvGVA06+FVJQkkMTJQwQNBhhm5TCj5w6oaFm+ga4Z6wpYJuvpvU6OHytKZtDnskYdxXylQx+U5WHMQ0EV+Jgt4jnx8rtPhSqBxF2sk76wEj4iKrKl0FeI46yxdHYilEDP2NNPUS4"
       },
       {
         "step": "issue-ticket",
         "status": 200,
-        "br": "BR1795605457232366",
+        "br": "BR1795760765965435",
         "code": null,
         "topKeys": [
           "bookingReference",
@@ -653,7 +548,7 @@
           "message",
           "_meta"
         ],
-        "sample": "{\"bookingReference\":\"BR1795605457232366\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"book-1795605456801-v4mp4\"}}"
+        "sample": "{\"bookingReference\":\"BR1795760765965435\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"book-1795760765889-dqrj4\"}}"
       },
       {
         "step": "status",
@@ -666,6 +561,113 @@
         ]
       }
     ],
-    "finalizeSample": "{\"bookingReference\":\"BR1795605457232366\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"book-1795605456801-v4mp4\"}}"
+    "finalizeSample": "{\"bookingReference\":\"BR1795760765965435\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"book-1795760765889-dqrj4\"}}"
+  },
+  "flightNode": {
+    "product": "flight",
+    "label": "NODE",
+    "base": "https://dev-nova-api.travelvip.ai",
+    "ok": true,
+    "br": "BR1795760792486772",
+    "finalStatus": "Pending",
+    "searchId": "srch_9b793ac2c68d414d81482a02d9a666a8",
+    "finalizeHttp": 200,
+    "finalizeKeys": [
+      "bookingReference",
+      "status",
+      "message",
+      "_meta"
+    ],
+    "errorCode": null,
+    "requestKeys": [
+      "type",
+      "currency",
+      "language",
+      "bookingReference",
+      "searchIds",
+      "journeyType",
+      "timezone",
+      "data"
+    ],
+    "steps": [
+      {
+        "step": "search",
+        "route": "DEL-BOM",
+        "date": "2026-12-17",
+        "status": 200,
+        "code": null,
+        "progress": "COMPLETE",
+        "searchId": true
+      },
+      {
+        "step": "details",
+        "status": 200,
+        "topKeys": [
+          "journeyType",
+          "tripType",
+          "timingReference",
+          "selection",
+          "pricing",
+          "currencyConversion",
+          "passengerOptions",
+          "itinerary",
+          "_meta"
+        ]
+      },
+      {
+        "step": "pricing",
+        "status": 200,
+        "topKeys": [
+          "priceId",
+          "timingReference",
+          "journeyType",
+          "tripType",
+          "fareType",
+          "passportType",
+          "addGstInfo",
+          "selection",
+          "expiresAt",
+          "pricing",
+          "currencyConversion",
+          "gstBreakup",
+          "cancellationFee",
+          "itinerary",
+          "passengerOptions",
+          "descriptions",
+          "notices",
+          "priceChange",
+          "capabilities",
+          "bookingContext",
+          "vpricingReference",
+          "refreshToken",
+          "_meta"
+        ],
+        "sample": "{\"priceId\":\"price_7f468354fd1b43208024a514500f48ed\",\"timingReference\":\"nAYlYxtiklC+5wyZ2pVn+sJFPvAAeyBtCBvCs/PlYryBiCnIxfq6F2NPqyc68eQnyViXzpR8AyNbFQf8UZiGlHFcPCCuLUz/EKWlvPxoI5xn9/SsIFEFF8VD8I9rbnnH/7EsSj+n1jevdoVBvGVA06+FVJQkkMTJQwQNBhhm5TCj5w6oaFm+ga4Z6wpYJuvpvU6OHytKZtDnskYdxXylQx+U5WHMQ0EV+Jgt4jnx8rtPhSqBxF2sk76wEj4iKrKlfgXYiZYCOfi8qAKlzjxI03Q"
+      },
+      {
+        "step": "issue-ticket",
+        "status": 200,
+        "br": "BR1795760792486772",
+        "code": null,
+        "topKeys": [
+          "bookingReference",
+          "status",
+          "message",
+          "_meta"
+        ],
+        "sample": "{\"bookingReference\":\"BR1795760792486772\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"book-1795760792601-jngda\"}}"
+      },
+      {
+        "step": "status",
+        "status": 200,
+        "bookingStatus": "Pending",
+        "topKeys": [
+          "status",
+          "bookingResponse",
+          "_meta"
+        ]
+      }
+    ],
+    "finalizeSample": "{\"bookingReference\":\"BR1795760792486772\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"book-1795760792601-jngda\"}}"
   }
 }

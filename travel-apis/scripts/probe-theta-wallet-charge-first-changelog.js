@@ -299,62 +299,109 @@ async function issueFlight(client, payload, simHeader) {
 }
 
 async function prepareHotel(hotel, tag) {
-  const checkinDays = 18 + Math.floor(Math.random() * 8);
-  const searchBody = buildSearchBody({
-    entityId: '39627872',
-    checkinDays,
-    nights: 1,
-    rooms: [{ adults: 1, children: 0, childrenAges: [] }],
-  });
-  const search = await hotel.search(searchBody);
-  if (!search.ok) throw new Error(`hotel search HTTP ${search.status}: ${brief(search.data)}`);
-  const details = await hotel.getDetails(searchBody);
-  const requestId = extractRequestId(details.data);
-  const room = (details.data?.results?.[0]?.rooms || []).find((r) => r.available !== false && r.bookingCode)
-    || (details.data?.results?.[0]?.rooms || [])[0];
-  if (!room?.bookingCode || !requestId) throw new Error(`no room/requestId: ${brief(details.data)}`);
-  const prebook = await hotel.prebook({ bookingCode: room.bookingCode, requestId });
-  const bookingContext = extractBookingContext(prebook.data);
-  if (!bookingContext) throw new Error(`prebook failed: ${brief(prebook.data)}`);
   // PAN-safe lead (unique last names fail supplier PAN check → Failed after charge)
   const lastName = process.env.HOTEL_LAST_NAME || 'Bhagat';
-  const guests = [{
-    title: 'Mr',
-    firstName: 'Rohan',
-    lastName,
-    type: 'Adult',
-    isLead: true,
-  }];
-  const body = buildFinalizeBody({
-    bookingContext,
-    bookingCode: room.bookingCode,
-    requestId,
-    checkin: searchBody.checkin,
-    checkout: searchBody.checkout,
-    guests,
-  });
-  body.rooms = [{ guests }];
-  body.contact.panCardNumber = 'EUIPB1672M';
-  body.contact.panCardName = `Rohan ${lastName}`;
-  return {
-    amount: room?.price?.totalAmount || room?.totalAmount,
-    body,
-    lastName,
-    checkin: searchBody.checkin,
-  };
+  const entityIds = String(process.env.HOTEL_ENTITY_IDS || '39627872,2869073,26185157')
+    .split(',').map((s) => s.trim()).filter(Boolean);
+  const dayOffsets = [22, 25, 28, 32, 36, 40, 45, 50, 55, 60, 65, 70];
+  // Rotate start day by case tag so consecutive cases do not share the same stay
+  const tagN = String(tag || '').split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+  const rotated = [
+    ...dayOffsets.slice(tagN % dayOffsets.length),
+    ...dayOffsets.slice(0, tagN % dayOffsets.length),
+  ];
+  let lastErr = null;
+  for (const entityId of entityIds) {
+    for (const checkinDays of rotated) {
+      try {
+        const searchBody = buildSearchBody({
+          entityId,
+          checkinDays,
+          nights: 1,
+          rooms: [{ adults: 1, children: 0, childrenAges: [] }],
+        });
+        const search = await hotel.search(searchBody);
+        if (!search.ok) {
+          lastErr = new Error(`hotel search HTTP ${search.status}: ${brief(search.data)}`);
+          continue;
+        }
+        const details = await hotel.getDetails(searchBody);
+        const requestId = extractRequestId(details.data);
+        const rooms = details.data?.results?.[0]?.rooms || [];
+        const room = rooms.find((r) => r.available !== false && r.bookingCode) || rooms.find((r) => r.bookingCode);
+        if (!room?.bookingCode || !requestId) {
+          lastErr = new Error(`no room/requestId entity=${entityId} day=${checkinDays}`);
+          continue;
+        }
+        const prebook = await hotel.prebook({ bookingCode: room.bookingCode, requestId });
+        const bookingContext = extractBookingContext(prebook.data);
+        if (!bookingContext) {
+          lastErr = new Error(`prebook failed: ${brief(prebook.data)}`);
+          continue;
+        }
+        const guests = [{
+          title: 'Mr',
+          firstName: 'Rohan',
+          lastName,
+          type: 'Adult',
+          isLead: true,
+        }];
+        const body = buildFinalizeBody({
+          bookingContext,
+          bookingCode: room.bookingCode,
+          requestId,
+          checkin: searchBody.checkin,
+          checkout: searchBody.checkout,
+          guests,
+        });
+        body.rooms = [{ guests }];
+        body.contact.panCardNumber = 'EUIPB1672M';
+        body.contact.panCardName = `Rohan ${lastName}`;
+        // Break 15-min identical-payload cache across cases
+        const stamp = `${tag || 'h'}${Date.now().toString().slice(-6)}`;
+        body.contact.email = `theta.hotel.${stamp}@travelvip.ai`;
+        body.contact.phone = `9${String(Date.now()).slice(-9)}`;
+        return {
+          amount: room?.price?.totalAmount || room?.totalAmount,
+          body,
+          lastName,
+          checkin: searchBody.checkin,
+          entityId,
+        };
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+  }
+  throw lastErr || new Error('hotel prepare failed');
 }
 
 async function finalizeHotel(client, body, simHeader) {
   const extraHeaders = simHeader ? { 'X-Simulate-Failure': simHeader } : {};
-  return client.request({
+  // Prefer v1 on theta (v2 often bare-500 under load); override via HOTEL_FINALIZE_PATH
+  const path = process.env.HOTEL_FINALIZE_PATH || '/v1/hotels/finalize-booking';
+  const res = await client.request({
     method: 'POST',
-    path: '/v1/hotels/finalize-booking',
+    path,
     query: { lang: 'en', currency: 'INR', page: 0, perpage: 20 },
     body,
     correlation: true,
     partnerKey: client.partnerKey,
     extraHeaders,
   });
+  if (res.status === 500 && path !== '/api/v2/hotels/finalize-booking') {
+    await sleep(2000);
+    return client.request({
+      method: 'POST',
+      path: '/api/v2/hotels/finalize-booking',
+      query: { lang: 'en', currency: 'INR', page: 0, perpage: 20 },
+      body,
+      correlation: true,
+      partnerKey: client.partnerKey,
+      extraHeaders,
+    });
+  }
+  return res;
 }
 
 async function prepareCab(cab, tag) {
@@ -500,7 +547,8 @@ async function runCase(product, caseId, services, accessToken, happyBrStore) {
       bookRes = await issueFlight(client, prep.payload, header);
     } else if (product === 'hotel') {
       prep = await prepareHotel(hotel, `${product}${caseId}`);
-      console.log('  prepared amount', prep.amount, 'checkin', prep.checkin, 'pax', prep.lastName);
+      console.log('  prepared amount', prep.amount, 'checkin', prep.checkin, 'entity', prep.entityId, 'pax', prep.lastName);
+      await sleep(1500);
       bookRes = await finalizeHotel(client, prep.body, header);
     } else {
       prep = await prepareCab(cab, `${product}${caseId}`);
@@ -557,10 +605,13 @@ async function runCase(product, caseId, services, accessToken, happyBrStore) {
     }
   }
 
+  // Case D must score the immediate booking response (PENDING), not a later webhook.
+  // Case A/H can use polled terminal status; Failed after PENDING is still a product BUG for A.
+  const scoreStatus = caseId === 'D' ? statusText : (polled || statusText);
   const scored = scoreCase(product, caseId, {
     http: bookRes.status,
     code: errCode(bookRes),
-    statusText: polled || statusText,
+    statusText: scoreStatus,
     refund,
     balBefore,
     balAfter,
@@ -576,6 +627,7 @@ async function runCase(product, caseId, services, accessToken, happyBrStore) {
     http: bookRes.status,
     code: errCode(bookRes),
     status: polled || statusText,
+    initialStatus: statusText,
     refund,
     responseSnippet: brief(bookRes.data, 1000),
     walletFeedHttp: { before: waBefore.status, after: waAfter.status },
@@ -624,7 +676,7 @@ async function main() {
         rows.push({ product, caseId, verdict: 'BUG', error: e.message });
         console.log(`  >> ${product} ${caseId} = BUG ${e.message}`);
       }
-      await sleep(1500);
+      await sleep(product === 'hotel' ? 4000 : 1500);
     }
     if (happyBrStore[product]) happyBrByProduct[product] = happyBrStore[product];
   }

@@ -1,0 +1,1456 @@
+{
+  "task": "ENG-943",
+  "ranAt": "2026-11-30T09:36:55.833Z",
+  "canary": "https://canary-api.travelvip.ai",
+  "ak": "https://ak-api.travelvip.ai",
+  "pickerRoute": "/api/airportServices/getAirportList",
+  "partners": {
+    "smt": "smt",
+    "tvs": "tvs"
+  },
+  "note": "Retest after Shubham 2026-11-30 deploy. Pickers use getAirportList. canary-shop = tvs.",
+  "counts": {
+    "PASS": 130,
+    "BUG": 2,
+    "DIFF": 1,
+    "NOT_TESTED": 0,
+    "KNOWN": 12
+  },
+  "bugs": [
+    {
+      "n": 39,
+      "section": "CLAIMED",
+      "kind": "PARTNER",
+      "rule": "smt flight India-first airport=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=ATL:Atlanta | FTY:Atlanta | PDK:Atlanta | MGE:Marietta | DXB:Dubai | HND:Tokyo"
+    },
+    {
+      "n": 40,
+      "section": "CLAIMED",
+      "kind": "PARTNER",
+      "rule": "smt lounge India-first blank browse",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=DXB:Dubai | HND:Tokyo | DFW:Grapevine | PVG:Shanghai | IST:Adalar | LHR:London"
+    }
+  ],
+  "known": [
+    {
+      "n": 1,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "lounge code DEL first",
+      "expected": "DEL@1 when in inventory",
+      "status": "KNOWN",
+      "actual": "n=5 DEL@MISS info=- top=AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | IGR:Departamento de Iguazú"
+    },
+    {
+      "n": 5,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "airportcompanion code DEL first",
+      "expected": "DEL@1 when in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 DEL@MISS info=Data not found top=(none)"
+    },
+    {
+      "n": 6,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "fasttrack code DEL first",
+      "expected": "DEL@1 when in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 DEL@MISS info=Data not found top=(none)"
+    },
+    {
+      "n": 11,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "airportcompanion typo mumbay→BOM",
+      "expected": "BOM near top or empty inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    },
+    {
+      "n": 12,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "fasttrack typo mumbay→BOM",
+      "expected": "BOM near top or empty inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    },
+    {
+      "n": 13,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "lounge typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=1 top=SIN:Singapore"
+    },
+    {
+      "n": 14,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "porter typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=3 top=SIN:Singapore | CHQ:Mouzourás | GEO:Georgetown"
+    },
+    {
+      "n": 16,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "dutyfree typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=2 top=SIN:Singapore | CHQ:Mouzourás"
+    },
+    {
+      "n": 17,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "airportcompanion typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=0 top=(none)"
+    },
+    {
+      "n": 18,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "fasttrack typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=0 top=(none)"
+    },
+    {
+      "n": 111,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion BOM code first when present",
+      "expected": "BOM in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    },
+    {
+      "n": 118,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack BOM code first when present",
+      "expected": "BOM in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    }
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "lounge code DEL first",
+      "expected": "DEL@1 when in inventory",
+      "status": "KNOWN",
+      "actual": "n=5 DEL@MISS info=- top=AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | IGR:Departamento de Iguazú"
+    },
+    {
+      "n": 2,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "porter code DEL first",
+      "expected": "DEL@1",
+      "status": "PASS",
+      "actual": "n=5 DEL@1 top=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "n": 3,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "meetngreet code DEL first",
+      "expected": "DEL@1",
+      "status": "PASS",
+      "actual": "n=7 DEL@1 top=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "n": 4,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "dutyfree code DEL first",
+      "expected": "DEL@1",
+      "status": "PASS",
+      "actual": "n=5 DEL@1 top=DEL:New Delhi | AGP:Málaga | FUE:Puerto del Rosario | BJX:Colonia Nuevo México | PDP:Punta del Este"
+    },
+    {
+      "n": 5,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "airportcompanion code DEL first",
+      "expected": "DEL@1 when in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 DEL@MISS info=Data not found top=(none)"
+    },
+    {
+      "n": 6,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "fasttrack code DEL first",
+      "expected": "DEL@1 when in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 DEL@MISS info=Data not found top=(none)"
+    },
+    {
+      "n": 7,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "lounge typo mumbay→BOM",
+      "expected": "BOM ≤2",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai"
+    },
+    {
+      "n": 8,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "porter typo mumbay→BOM",
+      "expected": "BOM ≤2",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai"
+    },
+    {
+      "n": 9,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "meetngreet typo mumbay→BOM",
+      "expected": "BOM ≤2",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai"
+    },
+    {
+      "n": 10,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "dutyfree typo mumbay→BOM",
+      "expected": "BOM ≤2",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai"
+    },
+    {
+      "n": 11,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "airportcompanion typo mumbay→BOM",
+      "expected": "BOM near top or empty inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    },
+    {
+      "n": 12,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "fasttrack typo mumbay→BOM",
+      "expected": "BOM near top or empty inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    },
+    {
+      "n": 13,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "lounge typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=1 top=SIN:Singapore"
+    },
+    {
+      "n": 14,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "porter typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=3 top=SIN:Singapore | CHQ:Mouzourás | GEO:Georgetown"
+    },
+    {
+      "n": 15,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "meetngreet typo chenai→MAA",
+      "expected": "MAA ≤2",
+      "status": "PASS",
+      "actual": "MAA@1 top=MAA:Chennai | SIN:Singapore | CHQ:Mouzourás | GEO:Georgetown"
+    },
+    {
+      "n": 16,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "dutyfree typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=2 top=SIN:Singapore | CHQ:Mouzourás"
+    },
+    {
+      "n": 17,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "airportcompanion typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=0 top=(none)"
+    },
+    {
+      "n": 18,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "fasttrack typo chenai→MAA",
+      "expected": "MAA in inventory then top; else inventory empty",
+      "status": "KNOWN",
+      "actual": "MAA inventory empty; chenai n=0 top=(none)"
+    },
+    {
+      "n": 19,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "lounge LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "PASS",
+      "actual": "n=0 hasLHR=false info=Data not found"
+    },
+    {
+      "n": 20,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "porter LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "PASS",
+      "actual": "n=0 hasLHR=false info=Data not found"
+    },
+    {
+      "n": 21,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "meetngreet LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "PASS",
+      "actual": "n=0 hasLHR=false info=Data not found"
+    },
+    {
+      "n": 22,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "dutyfree LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "PASS",
+      "actual": "n=0 hasLHR=false info=Data not found"
+    },
+    {
+      "n": 23,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "airportcompanion LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "PASS",
+      "actual": "n=0 hasLHR=false info=Data not found"
+    },
+    {
+      "n": 24,
+      "section": "CLAIMED",
+      "kind": "PICKER",
+      "rule": "fasttrack LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "PASS",
+      "actual": "n=0 hasLHR=false info=Data not found"
+    },
+    {
+      "n": 25,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "Chhatrapati → BOM",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman | IXU:Aurangabad"
+    },
+    {
+      "n": 26,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "bangalor → BLR",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "BLR@1 top=BLR:Bengaluru | MYQ:Mysuru | SXV:Salem | CDP:kadapa | IXE:Mangaluru"
+    },
+    {
+      "n": 27,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "benglor → BLR",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "BLR@1 top=BLR:Bengaluru | MYQ:Mysuru | SXV:Salem | CDP:kadapa"
+    },
+    {
+      "n": 28,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "banglor → BLR",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "BLR@1 top=BLR:Bengaluru | MYQ:Mysuru | SXV:Salem | CDP:kadapa"
+    },
+    {
+      "n": 29,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "madras → MAA",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "MAA@1 top=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | CDP:kadapa | MDJ:Madras"
+    },
+    {
+      "n": 30,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "madras airport → MAA",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "MAA@1 top=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | CDP:kadapa"
+    },
+    {
+      "n": 31,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "frankfurt → FRA",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "FRA@1 top=FRA:Frankfurt am Main | XS7:Frankfurt am Main | QGV:Neu Isenburg | ZRB:Frankfurt am Main | HHN:Frankfurt am Main"
+    },
+    {
+      "n": 32,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "frankfrt → FRA",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "FRA@1 top=FRA:Frankfurt am Main | XS7:Frankfurt am Main | QGV:Neu Isenburg | ZRB:Frankfurt am Main | HHN:Frankfurt am Main"
+    },
+    {
+      "n": 33,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "mumbay → BOM",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman | YMM:Fort McMurray"
+    },
+    {
+      "n": 34,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "chenai → MAA",
+      "expected": "rank ≤2",
+      "status": "PASS",
+      "actual": "MAA@1 top=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | CDP:kadapa | SIN:Singapore"
+    },
+    {
+      "n": 35,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "DEL → DEL",
+      "expected": "rank ≤1",
+      "status": "PASS",
+      "actual": "DEL@1 top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar | AGP:Málaga"
+    },
+    {
+      "n": 36,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "BOM → BOM",
+      "expected": "rank ≤1",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman | SYI:Shelbyville"
+    },
+    {
+      "n": 37,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "PNQ → PNQ",
+      "expected": "rank ≤1",
+      "status": "PASS",
+      "actual": "PNQ@1 top=PNQ:Pune | SDW:Sindhudurg | NMI:Navi Mumbai | BOM:Mumbai"
+    },
+    {
+      "n": 38,
+      "section": "CLAIMED",
+      "kind": "FLIGHT",
+      "rule": "LHR → LHR",
+      "expected": "rank ≤1",
+      "status": "PASS",
+      "actual": "LHR@1 top=LHR:London | NHT:London | FAB:Farnborough | LCY:London"
+    },
+    {
+      "n": 39,
+      "section": "CLAIMED",
+      "kind": "PARTNER",
+      "rule": "smt flight India-first airport=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=ATL:Atlanta | FTY:Atlanta | PDK:Atlanta | MGE:Marietta | DXB:Dubai | HND:Tokyo"
+    },
+    {
+      "n": 40,
+      "section": "CLAIMED",
+      "kind": "PARTNER",
+      "rule": "smt lounge India-first blank browse",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=DXB:Dubai | HND:Tokyo | DFW:Grapevine | PVG:Shanghai | IST:Adalar | LHR:London"
+    },
+    {
+      "n": 41,
+      "section": "CLAIMED",
+      "kind": "PARTNER",
+      "rule": "tvs flight browse airport=a (global OK)",
+      "expected": "results; global order allowed",
+      "status": "PASS",
+      "actual": "indiaFirst=true top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "n": 42,
+      "section": "CLAIMED",
+      "kind": "PARTNER",
+      "rule": "tvs lounge blank browse (global OK)",
+      "expected": "results; global order allowed",
+      "status": "PASS",
+      "actual": "indiaFirst=true top=BOM:Mumbai | BLR:Bengaluru | COK:Kochi | DXB:Dubai | HND:Tokyo | DFW:Grapevine"
+    },
+    {
+      "n": 43,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=heathrow",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=5 top=LHR:London | NHT:London | FAB:Farnborough | LCY:London"
+    },
+    {
+      "n": 44,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=kempegowda",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 top=BLR:Bengaluru | MYQ:Mysuru | SXV:Salem | CDP:kadapa"
+    },
+    {
+      "n": 45,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=changi",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=8 top=SIN:Singapore | QPG:Singapore | XSP:Singapore | TGA:Singapore"
+    },
+    {
+      "n": 46,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=mumbai",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "n": 47,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=new delhi",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar"
+    },
+    {
+      "n": 48,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=goa",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 top=GOI:Dabolim | GOX:Mopa | IXG:Belagavi | HBX:Hubli"
+    },
+    {
+      "n": 49,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=india",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=18 top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar"
+    },
+    {
+      "n": 50,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=london",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=14 top=LHR:London | NHT:London | FAB:Farnborough | LCY:London"
+    },
+    {
+      "n": 51,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=paris",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=10 top=CDG:Paris | XS6:Paris | LBG:Paris | XPG:Paris"
+    },
+    {
+      "n": 52,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=new york",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=18 top=JFK:Springfield Gardens | LGA:New York Mills | FRG:Farmingdale | TEB:Azle"
+    },
+    {
+      "n": 53,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=hyderbad",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=5 top=HYD:Hyderabad | BPM:Hyderabad | IXX:Bidar | GBI:Kalaburagi"
+    },
+    {
+      "n": 54,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=kolkatta",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 top=CCU:Kolkata | RDP:Durgapur | IXW:Jamshedpur | DGH:Deogarh"
+    },
+    {
+      "n": 55,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=ahmedabd",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 top=AMD:Ahmedabad | BDQ:Vadodara | BHU:Bhavnagar | HSR:Rajkot"
+    },
+    {
+      "n": 56,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=singapor",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 top=SIN:Singapore | QPG:Singapore | XSP:Singapore | TGA:Singapore"
+    },
+    {
+      "n": 57,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=londn",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=18 top=LHR:London | NHT:London | FAB:Farnborough | LCY:London"
+    },
+    {
+      "n": 58,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=dubaii",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=11 top=DXB:Dubai | XS4:Dubai | SHJ:Sharjah | NHD:Dubai"
+    },
+    {
+      "n": 59,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=bangkk",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=10 top=BKK:Bangkok | DMK:Bangkok | PMM:Phanom Sarakham | PYX:Pattaya"
+    },
+    {
+      "n": 60,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "q=heathrw",
+      "expected": "HTTP 200 + hits, never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=5 top=LHR:London | NHT:London | FAB:Farnborough | LCY:London"
+    },
+    {
+      "n": 61,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "mumbai vs mumbai airport same codes",
+      "expected": "same result set",
+      "status": "PASS",
+      "actual": "same=true mumbai=BOM,NMI,PNQ,NMB airport=BOM,NMI,PNQ,NMB"
+    },
+    {
+      "n": 62,
+      "section": "FULL",
+      "kind": "FLIGHT",
+      "rule": "mumbai vs MUMBAI, same top",
+      "expected": "same top codes",
+      "status": "PASS",
+      "actual": "sameTop=true mumbai=BOM,NMI,PNQ,NMB comma=BOM,NMI,PNQ,NMB"
+    },
+    {
+      "n": 63,
+      "section": "FULL",
+      "kind": "TRIPTYPE",
+      "rule": "domestic hides LHR",
+      "expected": "no foreign code",
+      "status": "PASS",
+      "actual": "n=0 has=false top=(none)"
+    },
+    {
+      "n": 64,
+      "section": "FULL",
+      "kind": "TRIPTYPE",
+      "rule": "domestic hides DXB",
+      "expected": "no foreign code",
+      "status": "PASS",
+      "actual": "n=0 has=false top=(none)"
+    },
+    {
+      "n": 65,
+      "section": "FULL",
+      "kind": "TRIPTYPE",
+      "rule": "domestic hides SIN",
+      "expected": "no foreign code",
+      "status": "PASS",
+      "actual": "n=7 has=false top=LKO:Lucknow | KNU:Kanpur | AYJ:Ayodhya"
+    },
+    {
+      "n": 66,
+      "section": "FULL",
+      "kind": "TRIPTYPE",
+      "rule": "domestic hides JFK",
+      "expected": "no foreign code",
+      "status": "PASS",
+      "actual": "n=0 has=false top=(none)"
+    },
+    {
+      "n": 67,
+      "section": "FULL",
+      "kind": "TRIPTYPE",
+      "rule": "domestic BOM India-only",
+      "expected": "India-only + BOM first",
+      "status": "PASS",
+      "actual": "n=4 nonIndia=0 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "n": 68,
+      "section": "FULL",
+      "kind": "TRIPTYPE",
+      "rule": "international DEL returns",
+      "expected": "HTTP 200 + DEL first",
+      "status": "PASS",
+      "actual": "n=18 top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar"
+    },
+    {
+      "n": 69,
+      "section": "FULL",
+      "kind": "JUNK",
+      "rule": "junk airport=!@#$",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=18 err=-"
+    },
+    {
+      "n": 70,
+      "section": "FULL",
+      "kind": "JUNK",
+      "rule": "junk airport=<script>",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "HTTP 200 n=8 err=-"
+    },
+    {
+      "n": 71,
+      "section": "FULL",
+      "kind": "PAGE",
+      "rule": "paging del page0 vs page1 no overlap",
+      "expected": "no repeated codes",
+      "status": "PASS",
+      "actual": "overlap=[] p0=DEL,DXN,HRH,HSS,AGP p1=CME,ESC,GLH,TCE,MIE"
+    },
+    {
+      "n": 72,
+      "section": "FULL",
+      "kind": "NEARBY",
+      "rule": "DEL top + following rows",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL after=DXN:Noida | HRH:Aligarh | HSS:Hisar"
+    },
+    {
+      "n": 73,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge blank browse",
+      "expected": "HTTP 200 list or empty",
+      "status": "PASS",
+      "actual": "n=15 top=DXB:Dubai | HND:Tokyo | DFW:Grapevine | PVG:Shanghai info=-"
+    },
+    {
+      "n": 74,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge q=BOM",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 75,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge q=PNQ",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=PNQ:Pune info=-"
+    },
+    {
+      "n": 76,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge q=mumbai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 77,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge q=london",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=4 top=LHR:London | LGW:London | STN:London info=-"
+    },
+    {
+      "n": 78,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge q=dubai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=2 top=DXB:Dubai | DWC:Dubai info=-"
+    },
+    {
+      "n": 79,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge BOM code first when present",
+      "expected": "BOM@1",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai"
+    },
+    {
+      "n": 80,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "lounge top nearby flag",
+      "expected": "top usually nearby=false",
+      "status": "PASS",
+      "actual": "nearby=false code=BOM"
+    },
+    {
+      "n": 81,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter blank browse",
+      "expected": "HTTP 200 list or empty",
+      "status": "PASS",
+      "actual": "n=15 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | TRV:Thiruvananthapuram info=-"
+    },
+    {
+      "n": 82,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter q=BOM",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=2 top=BOM:Mumbai | BMH:Gumine info=-"
+    },
+    {
+      "n": 83,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter q=PNQ",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=PNQ:Pune info=-"
+    },
+    {
+      "n": 84,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter q=mumbai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 85,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter q=london",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=4 top=LHR:London | LGW:London | STN:London info=-"
+    },
+    {
+      "n": 86,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter q=dubai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=DXB:Dubai info=-"
+    },
+    {
+      "n": 87,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter BOM code first when present",
+      "expected": "BOM@1",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai | BMH:Gumine"
+    },
+    {
+      "n": 88,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "porter top nearby flag",
+      "expected": "top usually nearby=false",
+      "status": "PASS",
+      "actual": "nearby=false code=BOM"
+    },
+    {
+      "n": 89,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet blank browse",
+      "expected": "HTTP 200 list or empty",
+      "status": "PASS",
+      "actual": "n=15 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad info=-"
+    },
+    {
+      "n": 90,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet q=BOM",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=2 top=BOM:Mumbai | BMH:Gumine info=-"
+    },
+    {
+      "n": 91,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet q=PNQ",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=PNQ:Pune info=-"
+    },
+    {
+      "n": 92,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet q=mumbai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 93,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet q=london",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=5 top=LHR:London | LGW:London | STN:London info=-"
+    },
+    {
+      "n": 94,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet q=dubai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=2 top=DXB:Dubai | DWC:Dubai info=-"
+    },
+    {
+      "n": 95,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet BOM code first when present",
+      "expected": "BOM@1",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai | BMH:Gumine"
+    },
+    {
+      "n": 96,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "meetngreet top nearby flag",
+      "expected": "top usually nearby=false",
+      "status": "PASS",
+      "actual": "nearby=false code=BOM"
+    },
+    {
+      "n": 97,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree blank browse",
+      "expected": "HTTP 200 list or empty",
+      "status": "PASS",
+      "actual": "n=15 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad info=-"
+    },
+    {
+      "n": 98,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree q=BOM",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 99,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree q=PNQ",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 100,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree q=mumbai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 101,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree q=london",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=3 top=LHR:London | LGW:London | STN:London info=-"
+    },
+    {
+      "n": 102,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree q=dubai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=DXB:Dubai info=-"
+    },
+    {
+      "n": 103,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree BOM code first when present",
+      "expected": "BOM@1",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai"
+    },
+    {
+      "n": 104,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "dutyfree top nearby flag",
+      "expected": "top usually nearby=false",
+      "status": "PASS",
+      "actual": "nearby=false code=BOM"
+    },
+    {
+      "n": 105,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion blank browse",
+      "expected": "HTTP 200 list or empty",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 106,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion q=BOM",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 107,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion q=PNQ",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 108,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion q=mumbai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 109,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion q=london",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 110,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion q=dubai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 111,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "airportcompanion BOM code first when present",
+      "expected": "BOM in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    },
+    {
+      "n": 112,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack blank browse",
+      "expected": "HTTP 200 list or empty",
+      "status": "PASS",
+      "actual": "n=15 top=DXB:Dubai | PVG:Shanghai | CAN:Guangzhou | PEK:Beijing info=-"
+    },
+    {
+      "n": 113,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack q=BOM",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 114,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack q=PNQ",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 115,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack q=mumbai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "n": 116,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack q=london",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=2 top=LGW:London | STN:London info=-"
+    },
+    {
+      "n": 117,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack q=dubai",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=DXB:Dubai info=-"
+    },
+    {
+      "n": 118,
+      "section": "FULL",
+      "kind": "PICKER",
+      "rule": "fasttrack BOM code first when present",
+      "expected": "BOM in inventory",
+      "status": "KNOWN",
+      "actual": "n=0 info=Data not found"
+    },
+    {
+      "n": 119,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "DEL label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=DEL - New Delhi addr=New Delhi, India pre=1 tag=null"
+    },
+    {
+      "n": 120,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "BOM label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=BOM - Mumbai addr=Mumbai, India pre=1 tag=null"
+    },
+    {
+      "n": 121,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "BLR label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=BLR - Bengaluru addr=Bengaluru, India pre=1 tag=null"
+    },
+    {
+      "n": 122,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "DXB label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=DXB - Dubai addr=Dubai, United Arab Emirates pre=0 tag=Local Offers"
+    },
+    {
+      "n": 123,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "AUH label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=AUH - Khalifah A City addr=Khalifah A City, United Arab Emirates pre=0 tag=Local Offers"
+    },
+    {
+      "n": 124,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "CCU label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=CCU - Kolkata addr=Kolkata, India pre=0 tag=null"
+    },
+    {
+      "n": 125,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "MAA label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=MAA - Chennai addr=Chennai, India pre=0 tag=null"
+    },
+    {
+      "n": 126,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "PNQ label+address+preOrder+tag",
+      "expected": "label present",
+      "status": "PASS",
+      "actual": "label=PNQ - Pune addr=Pune, India pre=0 tag=null"
+    },
+    {
+      "n": 127,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "Local Offers DXB",
+      "expected": "tag present",
+      "status": "PASS",
+      "actual": "tag=Local Offers"
+    },
+    {
+      "n": 128,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "Local Offers AUH",
+      "expected": "tag present",
+      "status": "PASS",
+      "actual": "tag=Local Offers"
+    },
+    {
+      "n": 129,
+      "section": "FULL",
+      "kind": "DETAILS",
+      "rule": "Local Offers BOM",
+      "expected": "tag absent/null",
+      "status": "PASS",
+      "actual": "tag=null"
+    },
+    {
+      "n": 130,
+      "section": "TVS",
+      "kind": "FLIGHT",
+      "rule": "tvs flight q=DEL",
+      "expected": "HTTP 200 + hits",
+      "status": "PASS",
+      "actual": "n=18 top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar"
+    },
+    {
+      "n": 131,
+      "section": "TVS",
+      "kind": "FLIGHT",
+      "rule": "tvs flight q=mumbay",
+      "expected": "HTTP 200 + hits",
+      "status": "PASS",
+      "actual": "n=13 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "n": 132,
+      "section": "TVS",
+      "kind": "FLIGHT",
+      "rule": "tvs flight q=chenai",
+      "expected": "HTTP 200 + hits",
+      "status": "PASS",
+      "actual": "n=10 top=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | CDP:kadapa"
+    },
+    {
+      "n": 133,
+      "section": "TVS",
+      "kind": "FLIGHT",
+      "rule": "tvs flight q=Chhatrapati",
+      "expected": "HTTP 200 + hits",
+      "status": "PASS",
+      "actual": "n=5 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "n": 134,
+      "section": "TVS",
+      "kind": "FLIGHT",
+      "rule": "tvs flight q=bangalor",
+      "expected": "HTTP 200 + hits",
+      "status": "PASS",
+      "actual": "n=6 top=BLR:Bengaluru | MYQ:Mysuru | SXV:Salem | CDP:kadapa"
+    },
+    {
+      "n": 135,
+      "section": "TVS",
+      "kind": "FLIGHT",
+      "rule": "tvs flight q=madras",
+      "expected": "HTTP 200 + hits",
+      "status": "PASS",
+      "actual": "n=5 top=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | CDP:kadapa"
+    },
+    {
+      "n": 136,
+      "section": "TVS",
+      "kind": "FLIGHT",
+      "rule": "tvs flight q=frankfurt",
+      "expected": "HTTP 200 + hits",
+      "status": "PASS",
+      "actual": "n=7 top=FRA:Frankfurt am Main | XS7:Frankfurt am Main | QGV:Neu Isenburg | ZRB:Frankfurt am Main"
+    },
+    {
+      "n": 137,
+      "section": "TVS",
+      "kind": "PICKER",
+      "rule": "tvs lounge q=DEL",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=5 top=AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario info=-"
+    },
+    {
+      "n": 138,
+      "section": "TVS",
+      "kind": "PICKER",
+      "rule": "tvs lounge q=mumbay",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 139,
+      "section": "TVS",
+      "kind": "PICKER",
+      "rule": "tvs lounge q=BOM",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=BOM:Mumbai info=-"
+    },
+    {
+      "n": 140,
+      "section": "TVS",
+      "kind": "PICKER",
+      "rule": "tvs lounge q=LHR",
+      "expected": "never 500",
+      "status": "PASS",
+      "actual": "n=1 top=LHR:London info=-"
+    },
+    {
+      "n": 141,
+      "section": "TVS",
+      "kind": "PICKER",
+      "rule": "tvs lounge LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "PASS",
+      "actual": "n=0 hasLHR=false"
+    },
+    {
+      "n": 142,
+      "section": "PARITY",
+      "kind": "FLIGHT",
+      "rule": "canary vs ak top1 q=Chhatrapati",
+      "expected": "same top1 preferred",
+      "status": "PASS",
+      "actual": "canary=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | ak=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune"
+    },
+    {
+      "n": 143,
+      "section": "PARITY",
+      "kind": "FLIGHT",
+      "rule": "canary vs ak top1 q=bangalor",
+      "expected": "same top1 preferred",
+      "status": "PASS",
+      "actual": "canary=BLR:Bengaluru | MYQ:Mysuru | SXV:Salem | ak=BLR:Bengaluru | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "n": 144,
+      "section": "PARITY",
+      "kind": "FLIGHT",
+      "rule": "canary vs ak top1 q=madras",
+      "expected": "same top1 preferred",
+      "status": "DIFF",
+      "actual": "canary=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | ak=MDJ:Madras | RDM:Redmond | TTD:Portland"
+    },
+    {
+      "n": 145,
+      "section": "PARITY",
+      "kind": "FLIGHT",
+      "rule": "canary vs ak top1 q=frankfurt",
+      "expected": "same top1 preferred",
+      "status": "PASS",
+      "actual": "canary=FRA:Frankfurt am Main | XS7:Frankfurt am Main | QGV:Neu Isenburg | ak=FRA:Frankfurt am Main | XS7:Frankfurt am Main | QGV:Neu Isenburg"
+    }
+  ]
+}

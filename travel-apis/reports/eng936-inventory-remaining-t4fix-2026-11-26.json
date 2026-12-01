@@ -1,0 +1,107 @@
+{
+  "at": "2026-11-26T13:37:42.526Z",
+  "base": "https://theta-api.travelvip.ai",
+  "partner": "vgm",
+  "stripeKeyPresent": true,
+  "rows": [
+    {
+      "product": "lounge",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795700261457287",
+      "retryBr": null,
+      "http": 200,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795700261457287\",\"bookingReference\":\"BR1795700261457287\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": "{\"status\":409,\"code\":\"DUPLICATE_REQUEST\",\"message\":\"Duplicate request\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate request — this X-Request-Id was already used for this payload.\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795700261457287"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1795700261457287 retry=null"
+        }
+      ],
+      "delta": -3054.850000000093,
+      "balBefore": 1430994.5,
+      "balAfter": 1427939.65
+    },
+    {
+      "product": "fasttrack",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795700264141871",
+      "retryBr": null,
+      "http": 200,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795700264141871\",\"bookingReference\":\"BR1795700264141871\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": "{\"status\":409,\"code\":\"DUPLICATE_REQUEST\",\"message\":\"Duplicate request\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate request — this X-Request-Id was already used for this payload.\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795700264141871"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1795700264141871 retry=null"
+        }
+      ],
+      "delta": -5250.529999999795,
+      "balBefore": 1427939.65,
+      "balAfter": 1422689.12
+    },
+    {
+      "product": "esim",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795700265816293",
+      "retryBr": null,
+      "http": 200,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795700265816293\",\"bookingReference\":\"BR1795700265816293\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": "{\"status\":409,\"code\":\"DUPLICATE_REQUEST\",\"message\":\"Duplicate request\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate request — this X-Request-Id was already used for this payload.\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795700265816293"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1795700265816293 retry=null"
+        }
+      ],
+      "delta": -47.050000000046566,
+      "balBefore": 1422689.12,
+      "balAfter": 1422642.07
+    },
+    {
+      "product": "attractions",
+      "testId": "4",
+      "verdict": "NOT TESTED",
+      "error": "no attractions inventory"
+    }
+  ]
+}

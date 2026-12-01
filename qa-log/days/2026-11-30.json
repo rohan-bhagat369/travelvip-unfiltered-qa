@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-30",
+  "entries": [
+    {
+      "task": "ENG-936",
+      "title": "T7b Pending no-PNR cancel + CANCELLED — extra Supplier Cancelled alert",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-t7b-pending-nopnr-retest-2026-11-30.md",
+        "travel-apis/reports/eng936-t7b-retest-2026-11-30.json"
+      ],
+      "notes": "BR1796030042218154: cancel 422 PNR_NOT_FOUND, CANCELLED webhook 200; no wallet.supplier_cancelled_no_request. TrackStatus Confirmed race noted (PNR X468TB)."
+    },
+    {
+      "task": "ENG-936",
+      "title": "Full theta retest Tests 1-6 Flight/Hotel/Cab",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-30.md",
+        "travel-apis/reports/eng936-wallet-error-hardening-2026-11-30.md",
+        "travel-apis/reports/eng936-wallet-error-hardening-flight-retry-2026-11-30.md"
+      ],
+      "notes": "T1/T3 PASS; T2/T6 BUG Pending no refund; T4 mixed; flight first pass NO_FLIGHTS then retry"
+    },
+    {
+      "task": "ENG-936",
+      "title": "Full theta retest Tests 1-6 Hotel",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-30.md"
+      ],
+      "notes": "T1/T3 PASS; T2/T5/T6 BUG (4xx/sync/reject sim); T4 BUG charge delta"
+    },
+    {
+      "task": "ENG-936",
+      "title": "Full theta retest Tests 1-6 Cab",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-theta-2026-11-30.md"
+      ],
+      "notes": "T1/T3/T4 PASS; T2/T6 BUG Pending no refund"
+    },
+    {
+      "task": "ENG-936",
+      "title": "Full theta retest webhooks T3b/T7/T8/T9",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-webhooks-2026-11-30.json",
+        "travel-apis/reports/eng936-theta-2026-11-30.md"
+      ],
+      "notes": "API 7/7 PASS; T7a BR1796030630271016 no Supplier Cancelled alert; T7b no alert"
+    },
+    {
+      "task": "ENG-936",
+      "title": "Full theta retest Lounge/FT/eSIM inventory",
+      "product": "Inventory",
+      "agent": "Inventory",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-inventory-remaining-2026-11-30.md",
+        "travel-apis/reports/eng936-inventory-remaining-bk-2026-11-30.md"
+      ],
+      "notes": "T1/T3 PASS; T2/T6 BUG; T4 409 DUPLICATE soft OK; Attractions NT; Case B BLOCKED; Stripe K BUG"
+    },
+    {
+      "task": "ENG-943",
+      "title": "Airport search retest after Shubham fix (getAirportList + canary-shop)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "APT-ENG943-01"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-retest-2026-11-30.md"
+      ],
+      "notes": "130P/2B/12K/1D. Claimed flight/picker fixes PASS. SMT India-first still BUG. Booking E2E manual by Rohan."
+    },
+    {
+      "task": "ENG-943",
+      "title": "Partner order clarified: SMT=global, TVS=India-first",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "APT-ENG943-01"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-retest-2026-11-30.md"
+      ],
+      "notes": "User confirmed: SMT global (ATL/DXB first OK); TVS India-first (DEL/BOM first). APT-ENG943-01 wontfix."
+    },
+    {
+      "task": "ENG-936",
+      "title": "Sim-on retest Tests 1-6 + webhooks",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-sim-on-retest-2026-11-30.md",
+        "travel-apis/reports/eng936-wallet-error-hardening-sim-on-2026-11-30.md",
+        "travel-apis/reports/eng936-webhooks-sim-on-2026-11-30.json"
+      ],
+      "notes": "Sim back: T2/T5/T6 PASS; Timeout alerts firing; T7a BR1796032928627738 still no Supplier Cancelled"
+    },
+    {
+      "task": "ENG-936",
+      "title": "T7a Supplier Cancelled alert recheck",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-t7a-once-2026-11-30.md",
+        "travel-apis/reports/eng936-t7a-once-2026-11-30.json"
+      ],
+      "notes": "BR1796033567426491 Cancelled OK; Timeout alert yes; Supplier Cancelled still missing"
+    },
+    {
+      "task": "ENG-943",
+      "title": "Manual canary-shop books (Lounge FT MG Porter DF Flight)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-manual-books-2026-11-30.md"
+      ],
+      "notes": "6/7 services: Lounge BR1796033514693491; FT BR1796033749523101 Confirmed; MG SR1796034083273487; Porter SR1796034160574828; DF TX1796034294363027; Flight FB1796034542822358. Airport Companion not booked."
+    },
+    {
+      "task": "ENG-944",
+      "title": "Prod Nexus assisted booking read-only verification",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/eng944-recommendations/PROD-READONLY-2026-11-30.md",
+        "mcp/reports/eng944-recommendations/prod-readonly-detail-7219784663.png"
+      ],
+      "notes": "Read-only only: nav/badge/detail Customer selected + Not opened, filters, phone search PASS; My bookings empty (no book); Book this/Assign/WA/PNR not exercised"
+    }
+  ]
+}

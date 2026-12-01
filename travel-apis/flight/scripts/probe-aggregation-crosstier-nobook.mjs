@@ -17,7 +17,7 @@ const MODE = process.argv[2] || 'evaluate';
 const BASE = 'https://preprod-api.travelvip.ai';
 const TIERS = { 22101801: ['402T', '422R'], 22157551: ['402T'], 8: ['422R'], 15: ['422R'] };
 const NAME = { 22101801: 'merged TBO+Riya', 22157551: 'TBO only', 8: 'Riya only', 15: 'Riya only' };
-const ONWARD = '2026-12-15';
+const ONWARD = process.env.AGG_ONWARD || '2026-12-15';
 const OUT = path.resolve('travel-apis/flight/reports/aggregation-tbo-riya-preprod');
 const DIR = path.join(OUT, `crosstier-nobook-${ONWARD}`);
 const Q = '?lang=en&currency=INR';
@@ -57,10 +57,17 @@ async function capture() {
   const out = { searches: {}, calls: [] };
   for (const st of Object.keys(TIERS)) {
     let s;
-    for (let i = 1; i <= 12; i += 1) {
-      s = await post(`/v1/flights/search${Q}&page=0&perpage=50&sortby=fare,asc`, body, `search#${i}`, st);
-      if (s.http >= 400 || !s.data?.progress?.state || s.data.progress.state === 'COMPLETE') break;
-      await new Promise((x) => setTimeout(x, s.data?.progress?.pollAfterMs || 2500));
+    // Riya can arrive after the response already says COMPLETE: if no 422R yet, wait and re-read the same search (cached read, not a new look)
+    for (let attempt = 1; attempt <= 4; attempt += 1) {
+      for (let i = 1; i <= 12; i += 1) {
+        s = await post(`/v1/flights/search${Q}&page=0&perpage=50&sortby=fare,asc`, body, `search#${attempt}.${i}`, st);
+        if (s.http >= 400 || !s.data?.progress?.state || s.data.progress.state === 'COMPLETE') break;
+        await new Promise((x) => setTimeout(x, s.data?.progress?.pollAfterMs || 2500));
+      }
+      const has422 = (s.data?.results?.[0]?.options || []).some((o) => o.fares.some((f) => f.sourceCode === '422R'));
+      if (has422 || s.http >= 400 || attempt === 4) break;
+      console.log(`  no 422R yet on tier ${st} (state ${s.data?.progress?.state}) — waiting 20s, attempt ${attempt}`);
+      await new Promise((x) => setTimeout(x, 20000));
     }
     fs.writeFileSync(path.join(DIR, `search-tier${st}.json`), JSON.stringify(s.data, null, 2));
     const opts = s.data?.results?.[0]?.options || [];

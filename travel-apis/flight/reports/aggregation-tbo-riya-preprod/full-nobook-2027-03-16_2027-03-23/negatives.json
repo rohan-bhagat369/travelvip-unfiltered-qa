@@ -1,0 +1,1273 @@
+{
+  "S-same-od": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "DEL",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-bad-iata": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_AIRPORT",
+    "message": "Unknown airport code: XQZ",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "XQZ",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-lowercase-iata": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 200,
+    "code": null,
+    "message": null,
+    "state": "COMPLETE",
+    "options": 50,
+    "codes": [
+      "422R"
+    ],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "del",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-past-date": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2026-11-01"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-date-bad-format": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "15-12-2026"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-date-400d": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-12-31"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-adults-0": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 0,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-adults-10": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 10,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-adults-string": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": "1",
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-infants-gt-adults": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 2
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-children-neg": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": -1,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-cabin-bad": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_REQUEST",
+    "message": "Unsupported cabinClass: CABIN_X",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "CABIN_X",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-fareType-bad": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_FARE_TYPE",
+    "message": "Unsupported fareType: GARBAGE. Supported: student, flexi_cancel, defence, NORMAL, senior_citizen, SME, corporate",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "GARBAGE"
+    }
+  },
+  "S-journeyType-bad": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONEWAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-multicity": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        },
+        {
+          "origin": "BOM",
+          "destination": "DXB",
+          "date": "2027-03-23"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "MULTI_CITY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-rt-one-leg": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ROUND_TRIP",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-rt-return-before": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        },
+        {
+          "origin": "BOM",
+          "destination": "DEL",
+          "date": "2026-12-10"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ROUND_TRIP",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-html-dest": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_AIRPORT",
+    "message": "Invalid airport code: <B>BOM</B>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "<b>BOM</b>",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-empty-body": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {}
+  },
+  "S-omit-itinerary": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-selection-unknown-id": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "selection is supported only for ROUND_TRIP journeyType.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "AUTH-no-bearer": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 403,
+    "code": "INVALID_PARTNER_KEY",
+    "message": "Invalid or missing partner key",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "AUTH-garbage-bearer": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 403,
+    "code": "INVALID_PARTNER_KEY",
+    "message": "Invalid or missing partner key",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-16"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "details-empty-ids": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "ONE_WAY requires exactly 1 selectedSearchId.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": []
+      }
+    }
+  },
+  "details-unknown-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_00000000000000000000000000000000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      }
+    }
+  },
+  "details-html-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: <script>alert(1)</script>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "<script>alert(1)</script>"
+        ]
+      }
+    }
+  },
+  "details-comma-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_7577336f9c7d4d1c856569253dd14404,",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404,"
+        ]
+      }
+    }
+  },
+  "fareRules-empty-ids": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for fare rules. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": []
+      }
+    }
+  },
+  "fareRules-unknown-id": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_00000000000000000000000000000000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      }
+    }
+  },
+  "fareRules-html-id": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: <script>alert(1)</script>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "<script>alert(1)</script>"
+        ]
+      }
+    }
+  },
+  "fareRules-comma-id": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_7577336f9c7d4d1c856569253dd14404,",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404,"
+        ]
+      }
+    }
+  },
+  "pricing-empty-ids": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": []
+      }
+    }
+  },
+  "pricing-unknown-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_00000000000000000000000000000000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      }
+    }
+  },
+  "pricing-html-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: <script>alert(1)</script>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "<script>alert(1)</script>"
+        ]
+      }
+    }
+  },
+  "pricing-comma-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_7577336f9c7d4d1c856569253dd14404,",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404,"
+        ]
+      }
+    }
+  },
+  "pricing-ow-id-as-RT": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404"
+        ]
+      }
+    }
+  },
+  "pricing-dup-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404",
+          "srch_7577336f9c7d4d1c856569253dd14404"
+        ]
+      }
+    }
+  },
+  "pricing-bad-journeyType": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONEWAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404"
+        ]
+      }
+    }
+  },
+  "details-omit-journeyType": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_REQUEST",
+    "message": "Request validation failed.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404"
+        ]
+      }
+    }
+  },
+  "XTIER-details-merged-id-in-TBO-session": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_7577336f9c7d4d1c856569253dd14404",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404"
+        ]
+      }
+    }
+  },
+  "XTIER-pricing-merged-id-in-Riya8-session": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_7577336f9c7d4d1c856569253dd14404",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7577336f9c7d4d1c856569253dd14404"
+        ]
+      }
+    }
+  },
+  "EXP-details-expired-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_627d7ab39fa34733b2bdd901d93b5268",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_627d7ab39fa34733b2bdd901d93b5268"
+        ]
+      }
+    }
+  },
+  "EXP-pricing-expired-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_627d7ab39fa34733b2bdd901d93b5268",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_627d7ab39fa34733b2bdd901d93b5268"
+        ]
+      }
+    }
+  },
+  "EXP-ssr-expired-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "PRICE_ID_NOT_FOUND",
+    "message": "No cached pricing context found for priceId: price_dc01ae311c164259a0d212b06d1253e2",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": "price_dc01ae311c164259a0d212b06d1253e2"
+    }
+  },
+  "ssr-empty-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight SSR. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": ""
+    }
+  },
+  "ssr-unknown-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "PRICE_ID_NOT_FOUND",
+    "message": "No cached pricing context found for priceId: prc_does_not_exist_000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": "prc_does_not_exist_000"
+    }
+  },
+  "ssr-html-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "PRICE_ID_NOT_FOUND",
+    "message": "No cached pricing context found for priceId: <b>x</b>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": "<b>x</b>"
+    }
+  },
+  "ssr-omit-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight SSR. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {}
+  }
+}

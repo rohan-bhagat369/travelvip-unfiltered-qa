@@ -1,0 +1,459 @@
+{
+  "ranAt": "2026-11-26T11:31:43.918Z",
+  "baseUrl": "https://theta-api.travelvip.ai",
+  "partnerId": "vgm",
+  "tierId": 10546901,
+  "products": [
+    "hotel"
+  ],
+  "cases": [
+    "F",
+    "C",
+    "H",
+    "A",
+    "D",
+    "G",
+    "I",
+    "J"
+  ],
+  "walletStart": {
+    "currency": "INR",
+    "cashBalance": 1478686.77,
+    "reserved": 20492.99,
+    "creditAvailable": 148.96,
+    "available": 1478835.73
+  },
+  "happyBrStore": {
+    "hotel": "BR1795692646842162"
+  },
+  "summary": {
+    "PASS": 5,
+    "BUG": 3,
+    "NOT_TESTED": 2
+  },
+  "rows": [
+    {
+      "product": "hotel",
+      "caseId": "F",
+      "header": "wallet_commit_fail,wallet_release_fail",
+      "br": null,
+      "amount": 9671.99,
+      "http": 502,
+      "code": "WALLET_COMMIT_FAILED",
+      "refund": null,
+      "responseSnippet": "{\"error\":{\"code\":\"WALLET_COMMIT_FAILED\",\"message\":\"Failed to charge the wallet. Please try again.\",\"details\":\"The wallet commit failed; nothing was sent to the provider\",\"timestamp\":\"2026-11-26T11:30:10Z\",\"request_id\":\"req-1795692610090\",\"bookingReference\":\"BR1795692610947644\"},\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "WALLET_COMMIT_FAILED HTTP 502",
+          "status": "PASS",
+          "actual": "http=502 code=WALLET_COMMIT_FAILED msg=Failed to charge the wallet. Please try again."
+        },
+        {
+          "rule": "Hold retained (available may drop until expiry)",
+          "status": "PASS",
+          "actual": "before=1478835.73 after=1469163.74 delta=-9671.98999999999"
+        },
+        {
+          "rule": "Response is wallet commit failure (supplier not charged path)",
+          "status": "PASS",
+          "actual": "br=null"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": -9671.98999999999,
+      "balBefore": 1478835.73,
+      "balAfter": 1469163.74
+    },
+    {
+      "product": "hotel",
+      "caseId": "C",
+      "header": "provider_reject",
+      "br": "BR1795692623213181",
+      "amount": 9671.99,
+      "http": 200,
+      "code": null,
+      "status": "FAILED",
+      "initialStatus": "FAILED",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 9671.99,
+        "currency": "INR",
+        "referenceId": "BR1795692623213181",
+        "walletTransactionId": "0760abec-6a6a-42e9-8731-2df0833b975a"
+      },
+      "responseSnippet": "{\"status\":\"FAILED\",\"statusCode\":400,\"message\":\"Hotel booking failed\",\"bookingReference\":\"BR1795692623213181\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":9671.99,\"currency\":\"INR\",\"referenceId\":\"BR1795692623213181\",\"walletTransactionId\":\"0760abec-6a6a-42e9-8731-2df0833b975a\"},\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Hotel FAILED / 400",
+          "status": "PASS",
+          "actual": "http=200 status=FAILED statusCode=400"
+        },
+        {
+          "rule": "refund.status SUCCESS + walletTransactionId",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":9671.99,\"currency\":\"INR\",\"referenceId\":\"BR1795692623213181\",\"walletTransactionId\":\"0760abec-6a6a-42e9-8731-2df0833b975a\"}"
+        },
+        {
+          "rule": "Balance restored (±2)",
+          "status": "BUG",
+          "actual": "before=1469163.74 after=1468523.24 delta=-640.5"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1469163.74,
+      "balAfter": 1468523.24
+    },
+    {
+      "product": "hotel",
+      "caseId": "H",
+      "header": "wallet_debit_record_fail",
+      "br": "BR1795692632112748",
+      "amount": 9459.49,
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "initialStatus": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795692632112748\",\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Booking continues normally",
+          "status": "PASS",
+          "actual": "http=200 code=null br=BR1795692632112748 status=Failed"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Wallet charged",
+          "status": "PASS",
+          "actual": "before=1468523.24 after=1459063.75 delta=-9459.48999999999"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": -9459.48999999999,
+      "balBefore": 1468523.24,
+      "balAfter": 1459063.75
+    },
+    {
+      "product": "hotel",
+      "caseId": "A",
+      "header": null,
+      "br": "BR1795692646842162",
+      "amount": 9671.99,
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "initialStatus": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795692646842162\",\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Booking accepted / not wallet-fail",
+          "status": "BUG",
+          "actual": "http=200 code=null status=Failed br=BR1795692646842162"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Wallet charged (balance dropped or equal if free)",
+          "status": "PASS",
+          "actual": "before=1459063.75 after=1459063.75 delta=0"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1459063.75,
+      "balAfter": 1459063.75
+    },
+    {
+      "product": "hotel",
+      "caseId": "D",
+      "header": "provider_no_response",
+      "br": "BR1795692661447560",
+      "amount": 9671.99,
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "initialStatus": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795692661447560\",\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Stays PENDING (not FAILED)",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged (no refund)",
+          "status": "BUG",
+          "actual": "before=1459063.75 after=1459063.75 delta=0"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1459063.75,
+      "balAfter": 1459063.75
+    },
+    {
+      "product": "hotel",
+      "caseId": "G",
+      "header": "provider_reject,wallet_refund_fail",
+      "br": "BR1795692675811409",
+      "amount": 9685.01,
+      "http": 200,
+      "code": null,
+      "status": "FAILED",
+      "initialStatus": "FAILED",
+      "refund": {
+        "status": "FAILED",
+        "amount": 9685.01,
+        "currency": "INR",
+        "referenceId": "BR1795692675811409",
+        "walletTransactionId": null
+      },
+      "responseSnippet": "{\"status\":\"FAILED\",\"statusCode\":400,\"message\":\"Hotel booking failed\",\"bookingReference\":\"BR1795692675811409\",\"refund\":{\"status\":\"FAILED\",\"amount\":9685.01,\"currency\":\"INR\",\"referenceId\":\"BR1795692675811409\",\"walletTransactionId\":null},\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failure response present",
+          "status": "PASS",
+          "actual": "http=200 code=null status=FAILED"
+        },
+        {
+          "rule": "refund.status FAILED",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"FAILED\",\"amount\":9685.01,\"currency\":\"INR\",\"referenceId\":\"BR1795692675811409\",\"walletTransactionId\":null}"
+        },
+        {
+          "rule": "walletTransactionId empty",
+          "status": "PASS",
+          "actual": "walletTransactionId=null"
+        },
+        {
+          "rule": "Still charged (not refunded)",
+          "status": "PASS",
+          "actual": "before=1459063.75 after=1449378.74 delta=-9685.01000000001"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": -9685.01000000001,
+      "balBefore": 1459063.75,
+      "balAfter": 1449378.74
+    },
+    {
+      "product": "hotel",
+      "caseId": "I",
+      "header": "provider_reject,wallet_debit_record_fail",
+      "br": "BR1795692689335309",
+      "amount": 9459.49,
+      "http": 200,
+      "code": null,
+      "status": "FAILED",
+      "initialStatus": "FAILED",
+      "refund": {
+        "status": "FAILED",
+        "amount": 9459.49,
+        "currency": "INR",
+        "referenceId": "BR1795692689335309",
+        "walletTransactionId": null
+      },
+      "responseSnippet": "{\"status\":\"FAILED\",\"statusCode\":400,\"message\":\"Hotel booking failed\",\"bookingReference\":\"BR1795692689335309\",\"refund\":{\"status\":\"FAILED\",\"amount\":9459.49,\"currency\":\"INR\",\"referenceId\":\"BR1795692689335309\",\"walletTransactionId\":null},\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failure response present",
+          "status": "PASS",
+          "actual": "http=200 code=null status=FAILED"
+        },
+        {
+          "rule": "refund.status FAILED",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"FAILED\",\"amount\":9459.49,\"currency\":\"INR\",\"referenceId\":\"BR1795692689335309\",\"walletTransactionId\":null}"
+        },
+        {
+          "rule": "walletTransactionId empty",
+          "status": "PASS",
+          "actual": "walletTransactionId=null"
+        },
+        {
+          "rule": "Still charged (not refunded)",
+          "status": "PASS",
+          "actual": "before=1449378.74 after=1439919.25 delta=-9459.48999999999"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": -9459.48999999999,
+      "balBefore": 1449378.74,
+      "balAfter": 1439919.25
+    },
+    {
+      "product": "hotel",
+      "caseId": "J",
+      "header": null,
+      "br": "BR1795692646842162",
+      "http": 400,
+      "code": "BOOKING_NOT_CANCELLABLE",
+      "responseSnippet": "{\"error\":{\"code\":\"BOOKING_NOT_CANCELLABLE\",\"message\":\"Booking can only be cancelled when status is Confirmed\",\"details\":\"Booking 'BR1795692646842162' is in status 'Failed'\",\"timestamp\":\"2026-11-26T11:31:37Z\",\"request_id\":\"req-1795692697065\",\"currentStatus\":\"Failed\"},\"_meta\":{\"correlation_id\":\"e3ee9434-9bd3-43e9-b1c5-5c499a4a3366\"}}",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Cancel HTTP not 500",
+          "status": "PASS",
+          "actual": "http=400 code=BOOKING_NOT_CANCELLABLE"
+        },
+        {
+          "rule": "Wallet credited or unchanged (penalty)",
+          "status": "PASS",
+          "actual": "before=1439919.25 after=1439919.25 delta=0"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1439919.25,
+      "balAfter": 1439919.25
+    },
+    {
+      "product": "all",
+      "caseId": "B",
+      "verdict": "NOT TESTED",
+      "note": "needs low-balance partner; not forced in this run",
+      "checks": [
+        {
+          "rule": "INSUFFICIENT_BALANCE",
+          "status": "NOT TESTED",
+          "actual": "no low-balance partner"
+        }
+      ]
+    },
+    {
+      "product": "all",
+      "caseId": "K",
+      "verdict": "NOT TESTED",
+      "note": "Blocked: vgm B2B is wallet-only; Card/Stripe is web path — need shop/Stripe or non-wallet partner",
+      "checks": [
+        {
+          "rule": "card regression",
+          "status": "NOT TESTED",
+          "actual": "no Stripe/web partner or card finalize path in this runner"
+        }
+      ]
+    }
+  ]
+}

@@ -1,17 +1,22 @@
 /**
  * Full Flight/Hotel/Cab request+response parity: Node vs Canary.
  * Uses Postman nova-api collection sample payloads (+ live chaining where possible).
+ * Creds: root .env (api-staging partner) preferred; Postman env as fallback.
+ * Base: NODE_BASE defaults to https://dev-nova-api.travelvip.ai (not .env BASE_URL).
  * Skips live finalize/issue-ticket creates unless ALLOW_BOOK=1.
  *
  * Usage: node other/_scratch/nova-full-payload-compare.mjs
+ *        $env:ALLOW_BOOK='1'; node other/_scratch/nova-full-payload-compare.mjs
  */
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
+dotenv.config({ path: path.join(ROOT, '.env') });
 const ALLOW_BOOK = process.env.ALLOW_BOOK === '1';
 
 const COLLECTION = path.join(
@@ -24,6 +29,7 @@ const POSTMAN_ENV = path.join(
 );
 
 function loadPostmanEnv() {
+  if (!fs.existsSync(POSTMAN_ENV)) return {};
   const j = JSON.parse(fs.readFileSync(POSTMAN_ENV, 'utf8'));
   const out = {};
   for (const v of j.environments?.[0]?.variables || []) {
@@ -32,13 +38,14 @@ function loadPostmanEnv() {
   return out;
 }
 
-const env = loadPostmanEnv();
-const PARTNER_ID = env.partner_id || 'vgm';
-const PARTNER_SECRET = env.partner_secret;
-const SIGNING_KEY = env.signing_key;
-const TIER_ID = Number(env.tier_id || 10546901);
-const NODE_BASE = 'https://dev-nova-api.travelvip.ai';
-const LEGACY_BASE = 'https://canary-api.travelvip.ai';
+const pm = loadPostmanEnv();
+const PARTNER_ID = process.env.PARTNER_ID || pm.partner_id || 'vgm';
+const PARTNER_SECRET = process.env.PARTNER_SECRET || pm.partner_secret;
+const SIGNING_KEY = process.env.SIGNING_KEY || pm.signing_key;
+const TIER_ID = Number(process.env.TIER_ID || pm.tier_id || 10546901);
+// Always Nova for Node under test — do not inherit .env BASE_URL (api-staging).
+const NODE_BASE = process.env.NODE_BASE || 'https://dev-nova-api.travelvip.ai';
+const LEGACY_BASE = process.env.LEGACY_BASE || 'https://canary-api.travelvip.ai';
 
 function sign(body, ts) {
   return crypto.createHmac('sha256', SIGNING_KEY).update(`${body || ''}${ts}`).digest('hex');
@@ -191,7 +198,7 @@ function walkCollection() {
 
 function substVars(str) {
   if (!str) return str;
-  return str.replace(/\{\{(\w+)\}\}/g, (_, k) => env[k] ?? '');
+  return str.replace(/\{\{(\w+)\}\}/g, (_, k) => pm[k] ?? process.env[k] ?? process.env[k.toUpperCase()] ?? '');
 }
 
 function isDestructive(row) {
@@ -214,12 +221,13 @@ function dedupeKey(row) {
 
 async function main() {
   if (!PARTNER_SECRET || !SIGNING_KEY) {
-    console.error('Missing partner_secret / signing_key from Postman env');
+    console.error('Missing PARTNER_SECRET / SIGNING_KEY (.env staging or Postman fallback)');
     process.exit(1);
   }
 
   console.log('NODE  ', NODE_BASE);
   console.log('LEGACY', LEGACY_BASE);
+  console.log('CREDS ', `partner=${PARTNER_ID} tier=${TIER_ID} source=.env-preferred`);
   console.log('ALLOW_BOOK', ALLOW_BOOK);
 
   const legacyAuth = await authHop(LEGACY_BASE);
@@ -365,7 +373,7 @@ async function main() {
     }
     if (isCallback(row)) {
       const q = query || '';
-      if (/key=$|key=\s|&key=&/.test(`&${q}&`) || q.includes('{{') || (!env.callback_key && /callback_key|pid=/.test(q + JSON.stringify(body || {})))) {
+      if (/key=$|key=\s|&key=&/.test(`&${q}&`) || q.includes('{{') || (!pm.callback_key && /callback_key|pid=/.test(q + JSON.stringify(body || {})))) {
         // still call — compare auth/validation envelopes; mark note
         note = 'callback_ops_sample';
       }

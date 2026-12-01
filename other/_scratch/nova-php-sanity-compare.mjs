@@ -52,12 +52,14 @@ function loadPostmanDevEnv() {
   return {};
 }
 
+// Prefer root .env (api-staging partner). Postman nova-api_dev is fallback only.
 const fileEnv = { ...loadPostmanDevEnv(), ...loadEnv() };
 const PARTNER_ID = process.env.PARTNER_ID || fileEnv.PARTNER_ID || fileEnv.partner_id || 'vgm';
 const PARTNER_SECRET = process.env.PARTNER_SECRET || fileEnv.PARTNER_SECRET || fileEnv.partner_secret;
 const SIGNING_KEY = process.env.SIGNING_KEY || fileEnv.SIGNING_KEY || fileEnv.signing_key;
 const TIER_ID = Number(process.env.TIER_ID || fileEnv.TIER_ID || fileEnv.tier_id || 10546901);
 
+// Node under test is always Nova — do not inherit .env BASE_URL (api-staging).
 const NODE_BASE = process.env.NODE_BASE || 'https://dev-nova-api.travelvip.ai';
 const LEGACY_BASE = process.env.LEGACY_BASE || process.env.EXISTING_DEV_BASE || 'https://canary-api.travelvip.ai';
 const FALLBACK_LEGACY = process.env.FALLBACK_LEGACY || 'https://api-staging.travelvip.ai';

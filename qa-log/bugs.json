@@ -1,19 +1,656 @@
 [
-  {"id":"BUG-USD-01","title":"USD booking: status/detail fare summary returns INR; wallet debited in INR","product":"Flight+Hotel","severity":"High","status":"open","found":"2026-08-03","task":"","report":"docs/Bug-USD-Booking-INR-Wallet-Fare-Summary.md"},
-  {"id":"ISSUE-3","title":"RT cancel: second-leg Benepik refund without wallet credit (INR 2,975.50 short)","product":"Flight","severity":"High","status":"open","found":"2026-11-03","task":"","report":"travel-apis/flight/reports/ISSUE-bnp-rt-cancel-missing-wallet-credit-BR1793699339822401.md"},
-  {"id":"G3-01","title":"Cancel: convenience fee charged on each RT leg; #141 refund not paid; extra deductions on #140","product":"Flight","severity":"High","status":"open","found":"2026-11-20","task":"ENG-838","report":"travel-apis/flight/reports/cancel-bundle-2026-11-20/RESULTS.md"},
-  {"id":"CANCEL-D6","title":"Cancel desk: 'Short by' INR 187.50 on #122 and offline banner issue","product":"Flight","severity":"Medium","status":"open","found":"2026-11-20","task":"ENG-838","report":"travel-apis/flight/reports/cancel-bundle-2026-11-20/RESULTS.md"},
-  {"id":"UI-CONTAINER-01","title":"Add New Container: only Manual on Grow (Device + Camera missing)","product":"Byufuel","severity":"High","status":"open","found":"2026-11-12","task":"QA-19","report":"byufuel/reports/parity-growexponential/day1-login/ISSUE-CONTAINER-ADD-OPTIONS.md"},
-  {"id":"UI-CONTAINER-02","title":"Transfer UCO: only Manual on Grow (Device + Camera missing)","product":"Byufuel","severity":"High","status":"open","found":"2026-11-12","task":"QA-19","report":"byufuel/reports/parity-growexponential/day1-login/ISSUE-TRANSFER-UCO-OPTIONS.md"},
-  {"id":"UI-LEGAL-01","title":"Privacy Policy & Terms pages empty on Grow","product":"Byufuel","severity":"High","status":"open","found":"2026-11-12","task":"QA-19","report":"byufuel/reports/parity-growexponential/day1-login/ISSUE-LEGAL-PRIVACY-TERMS-EMPTY.md"},
-  {"id":"UI-QR-01","title":"Generate QR modal fields differ (Grow vs Azure)","product":"Byufuel","severity":"Medium","status":"open","found":"2026-11-12","task":"QA-19","report":"byufuel/reports/parity-growexponential/day1-login/ISSUE-QR-GENERATE-OPTIONS-DIFF.md"},
-  {"id":"UI-CS-02","title":"Customer Support contact icon missing","product":"Byufuel","severity":"Medium","status":"open","found":"2026-11-12","task":"QA-19","report":"byufuel/reports/parity-growexponential/day1-login/ISSUE-CS-CONTACT-ICON.md"},
-  {"id":"UI-CS-01","title":"Customer Support Messages search placeholder missing","product":"Byufuel","severity":"Low","status":"open","found":"2026-11-12","task":"QA-19","report":"byufuel/reports/parity-growexponential/day1-login/ISSUE-CS-SEARCH-PLACEHOLDER.md"},
-  {"id":"COLLECT-01","title":"Collect Oil allows collected weight > planned weight","product":"Byufuel","severity":"High","status":"open","found":"2026-11-13","task":"QA-19","report":"byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-COLLECT-OIL-COLLECTED-GT-PLANNED.md"},
-  {"id":"DRV-CAP-01","title":"Driver APK shows 'Capacity: nullKg' on random container","product":"Byufuel","severity":"High","status":"open","found":"2026-11-13","task":"QA-19","report":"byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-DRIVER-CAPACITY-NULL-KG.md"},
-  {"id":"SUP-NOTIF-01","title":"Supplier APK misses 'Payment Credited' notification","product":"Byufuel","severity":"High","status":"open","found":"2026-11-13","task":"QA-19","report":"byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-SUPPLIER-APK-PAYMENT-CREDITED-NOTIF.md"},
-  {"id":"UI-PAY-01","title":"Supplier Payment Pay menu: Grow shows only Cash","product":"Byufuel","severity":"High","status":"open","found":"2026-11-13","task":"QA-19","report":"byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-SUPPLIER-PAYMENT-PAY-BUTTON.md"},
-  {"id":"UI-NOTIF-01","title":"Admin web notifications do not update live","product":"Byufuel","severity":"Medium","status":"open","found":"2026-11-13","task":"QA-19","report":"byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-ADMIN-WEB-NOTIFICATIONS-REFRESH.md"},
-  {"id":"DRV-GALLERY-01","title":"Driver APK gallery upload icon does not work","product":"Byufuel","severity":"Medium","status":"open","found":"2026-11-13","task":"QA-19","report":"byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-DRIVER-GALLERY-UPLOAD-ICON.md"},
-  {"id":"DRV-POPUP-01","title":"Driver APK shows 'Pickup Started' popup after pickup completed","product":"Byufuel","severity":"Medium","status":"open","found":"2026-11-13","task":"QA-19","report":"byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-DRIVER-PICKUP-STARTED-POPUP-AFTER-COMPLETE.md"}
+  {
+    "id": "BUG-USD-01",
+    "title": "USD booking: status/detail fare summary returns INR; wallet debited in INR",
+    "product": "Flight+Hotel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-08-03",
+    "task": "",
+    "report": "docs/Bug-USD-Booking-INR-Wallet-Fare-Summary.md"
+  },
+  {
+    "id": "ISSUE-3",
+    "title": "RT cancel: second-leg Benepik refund without wallet credit (INR 2,975.50 short)",
+    "product": "Flight",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-03",
+    "task": "",
+    "report": "travel-apis/flight/reports/ISSUE-bnp-rt-cancel-missing-wallet-credit-BR1793699339822401.md"
+  },
+  {
+    "id": "G3-01",
+    "title": "Cancel: convenience fee charged on each RT leg; #141 refund not paid; extra deductions on #140",
+    "product": "Flight",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-20",
+    "task": "ENG-838",
+    "report": "travel-apis/flight/reports/cancel-bundle-2026-11-20/RESULTS.md"
+  },
+  {
+    "id": "CANCEL-D6",
+    "title": "Cancel desk: 'Short by' INR 187.50 on #122 and offline banner issue",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-20",
+    "task": "ENG-838",
+    "report": "travel-apis/flight/reports/cancel-bundle-2026-11-20/RESULTS.md"
+  },
+  {
+    "id": "UI-CONTAINER-01",
+    "title": "Add New Container: only Manual on Grow (Device + Camera missing)",
+    "product": "Byufuel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-12",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/day1-login/ISSUE-CONTAINER-ADD-OPTIONS.md"
+  },
+  {
+    "id": "UI-CONTAINER-02",
+    "title": "Transfer UCO: only Manual on Grow (Device + Camera missing)",
+    "product": "Byufuel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-12",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/day1-login/ISSUE-TRANSFER-UCO-OPTIONS.md"
+  },
+  {
+    "id": "UI-LEGAL-01",
+    "title": "Privacy Policy & Terms pages empty on Grow",
+    "product": "Byufuel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-12",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/day1-login/ISSUE-LEGAL-PRIVACY-TERMS-EMPTY.md"
+  },
+  {
+    "id": "UI-QR-01",
+    "title": "Generate QR modal fields differ (Grow vs Azure)",
+    "product": "Byufuel",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-12",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/day1-login/ISSUE-QR-GENERATE-OPTIONS-DIFF.md"
+  },
+  {
+    "id": "UI-CS-02",
+    "title": "Customer Support contact icon missing",
+    "product": "Byufuel",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-12",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/day1-login/ISSUE-CS-CONTACT-ICON.md"
+  },
+  {
+    "id": "UI-CS-01",
+    "title": "Customer Support Messages search placeholder missing",
+    "product": "Byufuel",
+    "severity": "Low",
+    "status": "open",
+    "found": "2026-11-12",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/day1-login/ISSUE-CS-SEARCH-PLACEHOLDER.md"
+  },
+  {
+    "id": "COLLECT-01",
+    "title": "Collect Oil allows collected weight > planned weight",
+    "product": "Byufuel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-13",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-COLLECT-OIL-COLLECTED-GT-PLANNED.md"
+  },
+  {
+    "id": "DRV-CAP-01",
+    "title": "Driver APK shows 'Capacity: nullKg' on random container",
+    "product": "Byufuel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-13",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-DRIVER-CAPACITY-NULL-KG.md"
+  },
+  {
+    "id": "SUP-NOTIF-01",
+    "title": "Supplier APK misses 'Payment Credited' notification",
+    "product": "Byufuel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-13",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-SUPPLIER-APK-PAYMENT-CREDITED-NOTIF.md"
+  },
+  {
+    "id": "UI-PAY-01",
+    "title": "Supplier Payment Pay menu: Grow shows only Cash",
+    "product": "Byufuel",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-13",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-SUPPLIER-PAYMENT-PAY-BUTTON.md"
+  },
+  {
+    "id": "UI-NOTIF-01",
+    "title": "Admin web notifications do not update live",
+    "product": "Byufuel",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-13",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-ADMIN-WEB-NOTIFICATIONS-REFRESH.md"
+  },
+  {
+    "id": "DRV-GALLERY-01",
+    "title": "Driver APK gallery upload icon does not work",
+    "product": "Byufuel",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-13",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-DRIVER-GALLERY-UPLOAD-ICON.md"
+  },
+  {
+    "id": "DRV-POPUP-01",
+    "title": "Driver APK shows 'Pickup Started' popup after pickup completed",
+    "product": "Byufuel",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-13",
+    "task": "QA-19",
+    "report": "byufuel/reports/parity-growexponential/crediblesg-2026-11-13/ISSUE-DRIVER-PICKUP-STARTED-POPUP-AFTER-COMPLETE.md"
+  },
+  {
+    "id": "AGG-01",
+    "title": "Single-supplier tiers return both suppliers. Lead: the tier used seems to be the most recently created session, not the request token (merged token returned TBO-only, both, or Riya-only depending on session order)",
+    "product": "Flight",
+    "severity": "Critical",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-02",
+    "title": "Fare repeated inside one merged card (E-dupfare) on ow-dom/ow-intl/rt-dom",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-03",
+    "title": "RT: selecting 402T Value/Classic outbound returns 0 return flights (rt-dom 2/6, rt-intl 1/5 Riya)",
+    "product": "Flight",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-04",
+    "title": "Riya round trip: one fare-rule block not per leg; rule titles are codes (6E/I5E)",
+    "product": "Flight",
+    "severity": "Low",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-05",
+    "title": "Riya seatmap VENDOR_UNAVAILABLE on round trips",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-06",
+    "title": "TBO multi-pax pricing about +470 above search price (470.40 / 469.44); Riya gap varies 0-2817 so convenience-fee explanation does not fit",
+    "product": "Flight",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-07",
+    "title": "First search >20s on cold calls (tier22157551 ow 19.2s rt 22.2s, rt-dom 19.2s)",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-08",
+    "title": "Fare-type filter panel count does not match the list (DEL-DXB OW fare type Lite: panel 18, list 21). Etihad + Non-Stop returning 0 was a false alarm (no Etihad non-stop flights)",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-09",
+    "title": "Validation: HTML in seatmap passenger name and swapped RT order / return searchId as onward accepted with 200",
+    "product": "Flight",
+    "severity": "Low",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-10",
+    "title": "TBO fare rules: ow-dom returns no cancellation/change rule text (FR3b)",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/FULL-NOBOOK-RESULTS-2027-01-19.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "NOVA-HTL-01",
+    "title": "Nova hotel finalize returned HTTP 500 Internal Server Error",
+    "product": "Hotel",
+    "severity": "Critical",
+    "status": "closed",
+    "found": "2026-11-25",
+    "task": "ENG-822",
+    "report": "other/_scratch/NOVA-LIVE-BOOK-REPORT.md",
+    "history": [
+      {
+        "date": "2026-11-25",
+        "status": "open"
+      },
+      {
+        "date": "2026-11-26",
+        "status": "fixed"
+      },
+      {
+        "date": "2026-11-26",
+        "status": "retest"
+      },
+      {
+        "date": "2026-11-26",
+        "status": "closed"
+      }
+    ]
+  },
+  {
+    "id": "NOVA-HTL-02",
+    "title": "Nova GET /v1/hotels/bookings/history returned HTTP 500",
+    "product": "Hotel",
+    "severity": "High",
+    "status": "closed",
+    "found": "2026-11-25",
+    "task": "ENG-822",
+    "report": "other/_scratch/NOVA-FULL-PAYLOAD-REPORT.md",
+    "history": [
+      {
+        "date": "2026-11-25",
+        "status": "open"
+      },
+      {
+        "date": "2026-11-26",
+        "status": "fixed"
+      },
+      {
+        "date": "2026-11-26",
+        "status": "retest"
+      },
+      {
+        "date": "2026-11-26",
+        "status": "closed"
+      }
+    ]
+  },
+  {
+    "id": "AGG-11",
+    "title": "Cross-tier: searchId/fare from any tier details+prices in any other tier session (14/16 accepted); Riya-only session prices TBO fare",
+    "product": "Flight",
+    "severity": "Critical",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-RETEST-2-2027-02-02.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-12",
+    "title": "UNCONFIRMED: search COMPLETE with a supplier missing. Earlier evidence was caused by our session-creation order (tier follows the last created session, see AGG-01); no clean case yet",
+    "product": "Flight",
+    "severity": "High",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-RETEST-2-2027-02-02.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-13",
+    "title": "TBO returns same retail fares under NORMAL/SME/CORPORATE; corporate merge 7/166 DEL-BOM, 0/186 DEL-DXB",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-RETEST-2-2027-02-02.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-14",
+    "title": "Card price lower than every fare on card (DEL-BKK RT SU0233: 164853 vs 282900)",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-RETEST-2-2027-02-02.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "HTL-ENG935-01",
+    "title": "Theta hotel finalize Failed: Agent balance is not sufficient (blocks Confirmed + cancel J)",
+    "product": "Hotel",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-935",
+    "report": "travel-apis/reports/eng935-theta-wallet-charge-first-2026-11-26.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "NOVA-FLT-01",
+    "title": "Nova flight issue-ticket stays Pending (DEL-BOM BR1795694209673660); retry Confirmed",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "retest",
+    "found": "2026-11-26",
+    "task": "ENG-822",
+    "report": "other/_scratch/NOVA-FULL-RETEST-2026-11-26.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      },
+      {
+        "date": "2026-11-27",
+        "status": "retest"
+      },
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      },
+      {
+        "date": "2026-11-27",
+        "status": "retest"
+      }
+    ]
+  },
+  {
+    "id": "NOVA-HTL-03",
+    "title": "Hotel request-action Node 401 vs Canary 404",
+    "product": "Hotel",
+    "severity": "Low",
+    "status": "open",
+    "found": "2026-11-26",
+    "task": "ENG-822",
+    "report": "other/_scratch/NOVA-FULL-PAYLOAD-REPORT.md",
+    "history": [
+      {
+        "date": "2026-11-26",
+        "status": "open"
+      },
+      {
+        "date": "2026-11-27",
+        "status": "retest"
+      },
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-15",
+    "title": "fareType=flexi_cancel alone returns same retail fares labelled CORPORATE; STUDENT/DEFENCE/SENIOR_CITIZEN also just relabelled TBO retail fares",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-27",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-PENDING-2027-02-02.md",
+    "history": [
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-16",
+    "title": "Seat map: TBO and Riya return different values on a common schema (seatAvailability true/false vs Open/Closed; TBO nulls for legId/exitRow/wingSeat/etc; seatType UNKNOWN; seatCategory)",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-27",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-PENDING-2027-02-02.md",
+    "history": [
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-17",
+    "title": "TBO legId null in pricing and seat map and missing in SSR (Riya filled); status doc says fixed",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-27",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-PENDING-2027-02-02.md",
+    "history": [
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "NOVA-DB-01",
+    "title": "booking.status stays pending while booking_item is Confirmed/Failed",
+    "product": "Other",
+    "severity": "High",
+    "status": "wontfix",
+    "found": "2026-11-27",
+    "task": "ENG-822",
+    "report": "other/_scratch/NOVA-DB-CHECKS-2026-11-27.md",
+    "history": [
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      },
+      {
+        "date": "2026-11-27",
+        "status": "wontfix"
+      }
+    ]
+  },
+  {
+    "id": "AGG-18",
+    "title": "CORPORATE search returns 213 TBO retail fares with fareCategory null (not dropped, not labelled); B8 fix not working as described",
+    "product": "Flight",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-27",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/SMOKE-NOBOOK-RESULTS-2027-02-26.json",
+    "history": [
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "AGG-19",
+    "title": "TBO seat map still inconsistent: seatType Window/Middle/Aisle (Riya uppercase), segmentReference null, SSR legId null on one row",
+    "product": "Flight",
+    "severity": "Low",
+    "status": "open",
+    "found": "2026-11-27",
+    "task": "ENG-893",
+    "report": "travel-apis/flight/reports/aggregation-tbo-riya-preprod/SMOKE-NOBOOK-RESULTS-2027-02-26.json",
+    "history": [
+      {
+        "date": "2026-11-27",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "ENG944-PNR1",
+    "title": "My bookings PNR blank and WhatsApp confirmation missing PNR",
+    "product": "Other",
+    "severity": "Medium",
+    "status": "open",
+    "found": "2026-11-29",
+    "task": "ENG-944",
+    "report": "mcp/reports/eng944-recommendations/FULL-CHECKLIST-2026-11-29.md",
+    "history": [
+      {
+        "date": "2026-11-29",
+        "status": "open"
+      }
+    ]
+  },
+  {
+    "id": "APT-ENG943-01",
+    "title": "SMT India-first broken on flight browse and lounge blank (Atlanta/DXB first)",
+    "product": "Other",
+    "severity": "Medium",
+    "status": "wontfix",
+    "found": "2026-11-30",
+    "task": "ENG-943",
+    "report": "travel-apis/flight/reports/eng943-retest-2026-11-30.md",
+    "history": [
+      {
+        "date": "2026-11-30",
+        "status": "open"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "wontfix"
+      }
+    ]
+  }
 ]

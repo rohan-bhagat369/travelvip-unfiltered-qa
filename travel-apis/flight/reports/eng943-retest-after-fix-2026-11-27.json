@@ -1,0 +1,920 @@
+{
+  "task": "ENG-943",
+  "ranAt": "2026-11-27T15:16:36.011Z",
+  "canary": "https://canary-api.travelvip.ai",
+  "ak": "https://ak-api.travelvip.ai",
+  "partner": "smt",
+  "note": "Retest after Shubham PHP deploy. #3/#5/#12/#13 per product explanation. #10/#11 still open per dev.",
+  "counts": {
+    "PASS": 16,
+    "BUG": 26,
+    "DIFF": 0,
+    "NOT_TESTED": 0,
+    "KNOWN": 13
+  },
+  "bugs": [
+    {
+      "n": 13,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "lounge LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 14,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "porter LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 15,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "meetngreet LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 16,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "dutyfree LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 17,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "airportcompanion LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 18,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "fasttrack domestic BOM (dev: no Indian FT → empty OK)",
+      "expected": "empty or India-only",
+      "status": "BUG",
+      "actual": "HTTP 200 n=5 top=BOM:Mumbai | BMH:Gumine | UDI:Uberlândia | OPS:Sinop"
+    },
+    {
+      "n": 19,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "lounge code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 20,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "fasttrack code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 21,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "dutyfree code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 22,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "meetngreet code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 23,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "porter code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 24,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "airportcompanion code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 26,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "lounge typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 27,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "porter typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 28,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "meetngreet typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 29,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "dutyfree typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 30,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "airportcompanion typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 31,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "fasttrack typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 38,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=lounge q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 39,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=porter q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 40,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=meetngreet q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 41,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=dutyfree q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 42,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=airportcompanion q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 45,
+      "bugId": 9,
+      "section": "FLIGHT",
+      "rule": "name Chhatrapati → BOM",
+      "expected": "BOM near top (≤2)",
+      "status": "BUG",
+      "actual": "canary BOM@5 top=IXU:Aurangabad | SAG:Shirdi | JLG:Jalgaon | ISK:Nashik | BOM:Mumbai | ak BOM@1 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman | IXU:Aurangabad"
+    },
+    {
+      "n": 46,
+      "bugId": 10,
+      "section": "FLIGHT",
+      "rule": "typo bangalor → BLR (dev: being looked into)",
+      "expected": "BLR near top",
+      "status": "BUG",
+      "actual": "top=BGR BLR@5 | ak top=BLR BLR@1 top=BGR:Bangor | OLD:Old Town | BHB:Bar Harbor | WVL:Waterville | BLR:Bengaluru"
+    },
+    {
+      "n": 47,
+      "bugId": 11,
+      "section": "FLIGHT",
+      "rule": "synonym madras → MAA (dev: alias not picked up yet)",
+      "expected": "MAA near top",
+      "status": "BUG",
+      "actual": "MAA@MISS top=MDJ:Madras | RDM:Redmond | TTD:Portland | SLE:Salem | ak MAA@5 top=MDJ:Madras | RDM:Redmond | TTD:Portland | SLE:Salem | MAA:Chennai"
+    }
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "bugId": 1,
+      "section": "TRIPTYPE",
+      "rule": "domestic hides LHR",
+      "expected": "no foreign / India-only or empty",
+      "status": "PASS",
+      "actual": "HTTP 200 n=0 hasLHR=false allIndia=true top=(none)",
+      "hits": []
+    },
+    {
+      "n": 2,
+      "bugId": 1,
+      "section": "TRIPTYPE",
+      "rule": "domestic hides DXB",
+      "expected": "no foreign / India-only or empty",
+      "status": "PASS",
+      "actual": "HTTP 200 n=0 hasDXB=false allIndia=true top=(none)",
+      "hits": []
+    },
+    {
+      "n": 3,
+      "bugId": 1,
+      "section": "TRIPTYPE",
+      "rule": "domestic hides SIN",
+      "expected": "no foreign / India-only or empty",
+      "status": "PASS",
+      "actual": "HTTP 200 n=7 hasSIN=false allIndia=true top=LKO:Lucknow | KNU:Kanpur | AYJ:Ayodhya | VSV:Shravasti",
+      "hits": [
+        {
+          "airportCode": "LKO",
+          "airportName": "Chaudhary Charan Singh International Airport",
+          "city": "Lucknow",
+          "country": "India",
+          "tag": null,
+          "address": "Lucknow, India",
+          "preOrderEnabled": 1,
+          "aiportCodeCity": "LKO - Lucknow"
+        },
+        {
+          "airportCode": "KNU",
+          "airportName": "Kanpur Airport",
+          "city": "Kanpur",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        },
+        {
+          "airportCode": "AYJ",
+          "airportName": "Maharishi Valmiki International Airport",
+          "city": "Ayodhya",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        },
+        {
+          "airportCode": "VSV",
+          "airportName": "Shravasti Airport",
+          "city": "Shravasti",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        },
+        {
+          "airportCode": "IXC",
+          "airportName": "Chandigarh International Airport",
+          "city": "Chandigarh",
+          "country": "India",
+          "tag": null,
+          "address": "Chandigarh, India",
+          "preOrderEnabled": 0,
+          "aiportCodeCity": "IXC - Chandigarh"
+        },
+        {
+          "airportCode": "NDC",
+          "airportName": "Shri Guru Gobind Singh Ji Airport",
+          "city": "Nanded",
+          "country": "India",
+          "tag": null,
+          "address": "Nanded, India",
+          "preOrderEnabled": 0,
+          "aiportCodeCity": "NDC - Nanded"
+        },
+        {
+          "airportCode": "SDW",
+          "airportName": "Sindhudurg Chipi Airport",
+          "city": "Sindhudurg",
+          "country": "India",
+          "tag": null,
+          "address": "Sindhudurg, India",
+          "preOrderEnabled": 0,
+          "aiportCodeCity": "SDW - Sindhudurg"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "bugId": 1,
+      "section": "TRIPTYPE",
+      "rule": "domestic hides CDG",
+      "expected": "no foreign / India-only or empty",
+      "status": "PASS",
+      "actual": "HTTP 200 n=0 hasCDG=false allIndia=true top=(none)",
+      "hits": []
+    },
+    {
+      "n": 5,
+      "bugId": 1,
+      "section": "TRIPTYPE",
+      "rule": "domestic hides JFK",
+      "expected": "no foreign / India-only or empty",
+      "status": "PASS",
+      "actual": "HTTP 200 n=0 hasJFK=false allIndia=true top=(none)",
+      "hits": []
+    },
+    {
+      "n": 6,
+      "bugId": 2,
+      "section": "TRIPTYPE",
+      "rule": "domestic BOM India-only",
+      "expected": "India-only + code first",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 nonIndia=0 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman",
+      "nonIndia": [],
+      "hits": [
+        {
+          "airportCode": "BOM",
+          "airportName": "Chhatrapati Shivaji Maharaj International Airport",
+          "city": "Mumbai",
+          "country": "India",
+          "tag": null,
+          "address": "Mumbai, India",
+          "preOrderEnabled": 1,
+          "aiportCodeCity": "BOM - Mumbai"
+        },
+        {
+          "airportCode": "NMI",
+          "airportName": "Navi Mumbai International Airport",
+          "city": "Navi Mumbai",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        },
+        {
+          "airportCode": "PNQ",
+          "airportName": "Pune Airport",
+          "city": "Pune",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        },
+        {
+          "airportCode": "NMB",
+          "airportName": "Daman Airport",
+          "city": "Daman",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "bugId": 2,
+      "section": "TRIPTYPE",
+      "rule": "domestic DEL India-only",
+      "expected": "India-only + code first",
+      "status": "PASS",
+      "actual": "HTTP 200 n=4 nonIndia=0 top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar",
+      "nonIndia": [],
+      "hits": [
+        {
+          "airportCode": "DEL",
+          "airportName": "Indira Gandhi International Airport",
+          "city": "New Delhi",
+          "country": "India",
+          "tag": null,
+          "address": "New Delhi, India",
+          "preOrderEnabled": 1,
+          "aiportCodeCity": "DEL - New Delhi"
+        },
+        {
+          "airportCode": "DXN",
+          "airportName": "Noida International Airport",
+          "city": "Noida",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        },
+        {
+          "airportCode": "HRH",
+          "airportName": "Aligarh Airport",
+          "city": "Aligarh",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        },
+        {
+          "airportCode": "HSS",
+          "airportName": "Hisar Airport",
+          "city": "Hisar",
+          "country": "India",
+          "tag": null,
+          "address": null,
+          "preOrderEnabled": null,
+          "aiportCodeCity": null
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "bugId": 3,
+      "section": "TRIPTYPE",
+      "rule": "invalid tripType=<script> (by design → international)",
+      "expected": "never 500; fallback OK",
+      "status": "KNOWN",
+      "actual": "canary HTTP 400 n=0 top=(none) | ak HTTP 400 n=0",
+      "canary": [],
+      "ak": []
+    },
+    {
+      "n": 9,
+      "bugId": 3,
+      "section": "TRIPTYPE",
+      "rule": "invalid tripType=!@#$ (by design → international)",
+      "expected": "never 500; fallback OK",
+      "status": "KNOWN",
+      "actual": "canary HTTP 400 n=0 top=(none) | ak HTTP 400 n=0",
+      "canary": [],
+      "ak": []
+    },
+    {
+      "n": 10,
+      "bugId": 3,
+      "section": "TRIPTYPE",
+      "rule": "invalid tripType=GARBAGE (by design → international)",
+      "expected": "never 500; fallback OK",
+      "status": "KNOWN",
+      "actual": "canary HTTP 400 n=0 top=(none) | ak HTTP 400 n=0",
+      "canary": [],
+      "ak": []
+    },
+    {
+      "n": 11,
+      "bugId": 3,
+      "section": "TRIPTYPE",
+      "rule": "invalid tripType=true (by design → international)",
+      "expected": "never 500; fallback OK",
+      "status": "KNOWN",
+      "actual": "canary HTTP 400 n=0 top=(none) | ak HTTP 400 n=0",
+      "canary": [],
+      "ak": []
+    },
+    {
+      "n": 12,
+      "bugId": 3,
+      "section": "TRIPTYPE",
+      "rule": "invalid tripType=domestic, (by design → international)",
+      "expected": "never 500; fallback OK",
+      "status": "KNOWN",
+      "actual": "canary HTTP 400 n=0 top=(none) | ak HTTP 400 n=0",
+      "canary": [],
+      "ak": []
+    },
+    {
+      "n": 13,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "lounge LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 14,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "porter LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 15,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "meetngreet LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 16,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "dutyfree LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 17,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "airportcompanion LHR+domestic hides LHR",
+      "expected": "no LHR",
+      "status": "BUG",
+      "actual": "HTTP 200 n=4 hasLHR=true top=LHR:London | LTN:London | LCY:London | LGW:London"
+    },
+    {
+      "n": 18,
+      "bugId": 4,
+      "section": "PICKER",
+      "rule": "fasttrack domestic BOM (dev: no Indian FT → empty OK)",
+      "expected": "empty or India-only",
+      "status": "BUG",
+      "actual": "HTTP 200 n=5 top=BOM:Mumbai | BMH:Gumine | UDI:Uberlândia | OPS:Sinop"
+    },
+    {
+      "n": 19,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "lounge code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 20,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "fasttrack code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 21,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "dutyfree code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 22,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "meetngreet code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 23,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "porter code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 24,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "airportcompanion code DEL first",
+      "expected": "DEL rank 1 when in inventory",
+      "status": "BUG",
+      "actual": "HTTP 200 n=20 DEL@14 top=BJX:Colonia Nuevo México | CCC:Municipio de Morón | AGP:Málaga | IGR:Departamento de Iguazú | LMM:Los Mochis"
+    },
+    {
+      "n": 25,
+      "bugId": 5,
+      "section": "PICKER",
+      "rule": "lounge code BOM first (control)",
+      "expected": "BOM rank 1",
+      "status": "PASS",
+      "actual": "BOM@1 top=BOM:Mumbai | BMH:Gumine | UDI:Uberlândia | OPS:Sinop"
+    },
+    {
+      "n": 26,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "lounge typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 27,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "porter typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 28,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "meetngreet typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 29,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "dutyfree typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 30,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "airportcompanion typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 31,
+      "bugId": 6,
+      "section": "PICKER",
+      "rule": "fasttrack typo mumbay → BOM",
+      "expected": "BOM near top",
+      "status": "BUG",
+      "actual": "HTTP 200 n=0 BOM@MISS top=(none)"
+    },
+    {
+      "n": 32,
+      "bugId": 7,
+      "section": "PICKER",
+      "rule": "lounge typo chenai → MAA",
+      "expected": "MAA near top or inventory empty",
+      "status": "KNOWN",
+      "actual": "HTTP 200 n=0 (no inventory for query/type?)"
+    },
+    {
+      "n": 33,
+      "bugId": 7,
+      "section": "PICKER",
+      "rule": "porter typo chenai → MAA",
+      "expected": "MAA near top or inventory empty",
+      "status": "KNOWN",
+      "actual": "HTTP 200 n=0 (no inventory for query/type?)"
+    },
+    {
+      "n": 34,
+      "bugId": 7,
+      "section": "PICKER",
+      "rule": "meetngreet typo chenai → MAA",
+      "expected": "MAA near top or inventory empty",
+      "status": "KNOWN",
+      "actual": "HTTP 200 n=0 (no inventory for query/type?)"
+    },
+    {
+      "n": 35,
+      "bugId": 7,
+      "section": "PICKER",
+      "rule": "dutyfree typo chenai → MAA",
+      "expected": "MAA near top or inventory empty",
+      "status": "KNOWN",
+      "actual": "HTTP 200 n=0 (no inventory for query/type?)"
+    },
+    {
+      "n": 36,
+      "bugId": 7,
+      "section": "PICKER",
+      "rule": "airportcompanion typo chenai → MAA",
+      "expected": "MAA near top or inventory empty",
+      "status": "KNOWN",
+      "actual": "HTTP 200 n=0 (no inventory for query/type?)"
+    },
+    {
+      "n": 37,
+      "bugId": 7,
+      "section": "PICKER",
+      "rule": "fasttrack typo chenai → MAA",
+      "expected": "MAA near top or inventory empty",
+      "status": "KNOWN",
+      "actual": "HTTP 200 n=0 (no inventory for query/type?)"
+    },
+    {
+      "n": 38,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=lounge q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 39,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=porter q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 40,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=meetngreet q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 41,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=dutyfree q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 42,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "SMT India-first type=airportcompanion q=a",
+      "expected": "India first",
+      "status": "BUG",
+      "actual": "indiaFirst=false top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú | AMD:Ahmedabad countries=Montserrat|Spain|French Polynesia|Macau S.A.R.|Panama|India"
+    },
+    {
+      "n": 43,
+      "bugId": 8,
+      "section": "PICKER",
+      "rule": "Fast Track q=a global order (no India-first required)",
+      "expected": "global OK / may be empty domestic",
+      "status": "KNOWN",
+      "actual": "n=15 top=MNI:Montserrat | LCG:Culleredo | PPT:Papeete | MFM:Macau | PAC:Curundú indiaFirst=false"
+    },
+    {
+      "n": 44,
+      "bugId": 8,
+      "section": "FLIGHT",
+      "rule": "SMT India-first flight airport=a",
+      "expected": "India first",
+      "status": "PASS",
+      "actual": "indiaFirst=true top=DEL:New Delhi | DXN:Noida | HRH:Aligarh | HSS:Hisar | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "n": 45,
+      "bugId": 9,
+      "section": "FLIGHT",
+      "rule": "name Chhatrapati → BOM",
+      "expected": "BOM near top (≤2)",
+      "status": "BUG",
+      "actual": "canary BOM@5 top=IXU:Aurangabad | SAG:Shirdi | JLG:Jalgaon | ISK:Nashik | BOM:Mumbai | ak BOM@1 top=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman | IXU:Aurangabad"
+    },
+    {
+      "n": 46,
+      "bugId": 10,
+      "section": "FLIGHT",
+      "rule": "typo bangalor → BLR (dev: being looked into)",
+      "expected": "BLR near top",
+      "status": "BUG",
+      "actual": "top=BGR BLR@5 | ak top=BLR BLR@1 top=BGR:Bangor | OLD:Old Town | BHB:Bar Harbor | WVL:Waterville | BLR:Bengaluru"
+    },
+    {
+      "n": 47,
+      "bugId": 11,
+      "section": "FLIGHT",
+      "rule": "synonym madras → MAA (dev: alias not picked up yet)",
+      "expected": "MAA near top",
+      "status": "BUG",
+      "actual": "MAA@MISS top=MDJ:Madras | RDM:Redmond | TTD:Portland | SLE:Salem | ak MAA@5 top=MDJ:Madras | RDM:Redmond | TTD:Portland | SLE:Salem | MAA:Chennai"
+    },
+    {
+      "n": 48,
+      "bugId": 12,
+      "section": "DETAILS",
+      "rule": "Local Offers tag DXB (data: only DXB/AUH)",
+      "expected": "tag present",
+      "status": "PASS",
+      "actual": "tag=Local Offers label=DXB - Dubai pre=0"
+    },
+    {
+      "n": 49,
+      "bugId": 12,
+      "section": "DETAILS",
+      "rule": "Local Offers tag AUH (data: only DXB/AUH)",
+      "expected": "tag present",
+      "status": "PASS",
+      "actual": "tag=Local Offers label=AUH - Khalifah A City pre=0"
+    },
+    {
+      "n": 50,
+      "bugId": 12,
+      "section": "DETAILS",
+      "rule": "Local Offers tag BOM (data: only DXB/AUH)",
+      "expected": "tag absent",
+      "status": "PASS",
+      "actual": "tag=null label=BOM - Mumbai pre=1"
+    },
+    {
+      "n": 51,
+      "bugId": 12,
+      "section": "DETAILS",
+      "rule": "Local Offers tag DEL (data: only DXB/AUH)",
+      "expected": "tag absent",
+      "status": "PASS",
+      "actual": "tag=null label=DEL - New Delhi pre=1"
+    },
+    {
+      "n": 52,
+      "bugId": 13,
+      "section": "NEARBY",
+      "rule": "DEL after-top rows (dev: name matches not nearby)",
+      "expected": "DEL first; later rows may be name matches",
+      "status": "KNOWN",
+      "actual": "top=DEL after=DXN:Noida:Noida International Airport | HRH:Aligarh:Aligarh Airport | HSS:Hisar:Hisar Airport | AGP:Málaga:Málaga-Costa del Sol Airport | LIS:Lisbon:Humberto Delgado Airport (Lisbon Portela | FUE:Puerto del Rosario:Fuerteventura Airport | BJX:Colonia Nuevo México:Aeropuerto Internacional Del Bajío"
+    },
+    {
+      "n": 53,
+      "bugId": "SMOKE",
+      "section": "FLIGHT",
+      "rule": "smoke \"london\"",
+      "expected": "LHR|LGW|LON top 2",
+      "status": "PASS",
+      "actual": "rank=1 top=LHR:London | NHT:London | FAB:Farnborough | LCY:London | LGW:London"
+    },
+    {
+      "n": 54,
+      "bugId": "SMOKE",
+      "section": "FLIGHT",
+      "rule": "smoke \"dubaii\"",
+      "expected": "DXB top 2",
+      "status": "PASS",
+      "actual": "rank=1 top=DXB:Dubai | XS4:Dubai | SHJ:Sharjah | NHD:Dubai | DWC:Dubai"
+    },
+    {
+      "n": 55,
+      "bugId": "SMOKE",
+      "section": "FLIGHT",
+      "rule": "smoke \"new york\"",
+      "expected": "JFK|LGA|EWR|NYC top 2",
+      "status": "PASS",
+      "actual": "rank=1 top=JFK:Springfield Gardens | LGA:New York Mills | FRG:Farmingdale | TEB:Azle | BUF:Buffalo"
+    }
+  ]
+}

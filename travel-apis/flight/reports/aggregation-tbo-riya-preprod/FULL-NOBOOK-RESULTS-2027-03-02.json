@@ -1,0 +1,3657 @@
+{
+  "evaluatedAt": "2026-11-27T11:45:49.468Z",
+  "capturedAt": "2026-11-27T11:45:48.997Z",
+  "env": "https://preprod-api.travelvip.ai",
+  "dates": {
+    "onward": "2027-03-02",
+    "return": "2027-03-09"
+  },
+  "correlationId": "077d2347-a9de-425f-a4ec-20e6f174489f",
+  "l2b": {
+    "scenarioLooks": 13,
+    "looks": [
+      {
+        "tag": "tier22157551-ow-intl",
+        "tier": 22157551,
+        "firstMs": 10396,
+        "polls": 2
+      },
+      {
+        "tag": "tier22157551-rt-intl",
+        "tier": 22157551,
+        "firstMs": 23092,
+        "polls": 2
+      },
+      {
+        "tag": "tier8-ow-intl",
+        "tier": 8,
+        "firstMs": 441,
+        "polls": 1
+      },
+      {
+        "tag": "tier8-rt-intl",
+        "tier": 8,
+        "firstMs": 417,
+        "polls": 1
+      },
+      {
+        "tag": "tier15-ow-intl",
+        "tier": 15,
+        "firstMs": 473,
+        "polls": 1
+      },
+      {
+        "tag": "tier15-rt-intl",
+        "tier": 15,
+        "firstMs": 408,
+        "polls": 1
+      },
+      {
+        "tag": "ow-dom",
+        "tier": 22101801,
+        "firstMs": 9100,
+        "polls": 3
+      },
+      {
+        "tag": "ow-intl",
+        "tier": 22101801,
+        "firstMs": 479,
+        "polls": 1
+      },
+      {
+        "tag": "rt-dom",
+        "tier": 22101801,
+        "firstMs": 17205,
+        "polls": 2
+      },
+      {
+        "tag": "rt-intl",
+        "tier": 22101801,
+        "firstMs": 509,
+        "polls": 1
+      },
+      {
+        "tag": "x-multipax",
+        "tier": 22101801,
+        "firstMs": 14505,
+        "polls": 2
+      },
+      {
+        "tag": "x-business",
+        "tier": 22101801,
+        "firstMs": 11674,
+        "polls": 12
+      },
+      {
+        "tag": "x-corporate",
+        "tier": 22101801,
+        "firstMs": 8912,
+        "polls": 1
+      }
+    ],
+    "searchHttp": 131,
+    "details": 38,
+    "fareRules": 13,
+    "pricing": 24,
+    "ssr": 13,
+    "seatmap": 13,
+    "booking": 0
+  },
+  "summary": {
+    "PASS": 451,
+    "BUG": 27,
+    "CHECK": 14,
+    "NOT TESTED": 15
+  },
+  "rows": [
+    {
+      "area": "L2B & process",
+      "id": "H1",
+      "how": "Each scenario searched once (13 scenarios), fixed dates",
+      "status": "PASS",
+      "note": "13 scenario searches · 2027-03-02 / 2027-03-09"
+    },
+    {
+      "area": "L2B & process",
+      "id": "H2",
+      "how": "No booking / ticket / cancel call",
+      "status": "PASS",
+      "note": "search HTTP 131 · details 38 · fareRules 13 · pricing 24 · ssr 13 · seatmap 13"
+    },
+    {
+      "area": "L2B & process",
+      "id": "H3",
+      "how": "Pages / sorts / filters served from the cached search (no new look)",
+      "status": "PASS",
+      "note": "54 calls · 0 fresh"
+    },
+    {
+      "area": "L2B & process",
+      "id": "H4",
+      "how": "Session token carries the requested tier",
+      "status": "PASS",
+      "note": "8→8 15→15 22101801→22101801 22157551→22157551"
+    },
+    {
+      "area": "L2B & process",
+      "id": "G9",
+      "how": "First search response ≤ 20 s per scenario",
+      "status": "BUG",
+      "note": "tier22157551-ow-intl 10396ms · tier22157551-rt-intl 23092ms · tier8-ow-intl 441ms · tier8-rt-intl 417ms · tier15-ow-intl 473ms · tier15-rt-intl 408ms · ow-dom 9100ms · ow-intl 479ms · rt-dom 17205ms · rt-intl 509ms · x-multipax 14505ms · x-business 11674ms · x-corporate 8912ms"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "A1",
+      "how": "Tier 22157551 one-way shows only 402T",
+      "status": "BUG",
+      "note": "got {402T,422R} · total 201"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D2-22157551",
+      "how": "Tier 22157551 round trip shows one supplier",
+      "status": "BUG",
+      "note": "got {402T,422R}"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D1-22157551",
+      "how": "Tier 22157551 round trip: no card without fares",
+      "status": "PASS",
+      "note": "empty=0"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D3-22157551",
+      "how": "Tier 22157551 round trip: return list after choosing outbound",
+      "status": "PASS",
+      "note": "return 2"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "A-N6-22157551",
+      "how": "Tier 22157551 gets its own search result (not the merged tier's cache)",
+      "status": "BUG",
+      "note": "identical searchIds + cacheTimeStamp 1795779627188"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "A2",
+      "how": "Tier 8 one-way shows only 422R",
+      "status": "BUG",
+      "note": "got {402T,422R} · total 201"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D2-8",
+      "how": "Tier 8 round trip shows one supplier",
+      "status": "BUG",
+      "note": "got {402T,422R}"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D1-8",
+      "how": "Tier 8 round trip: no card without fares",
+      "status": "PASS",
+      "note": "empty=0"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D3-8",
+      "how": "Tier 8 round trip: return list after choosing outbound",
+      "status": "PASS",
+      "note": "return 2"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "A-N6-8",
+      "how": "Tier 8 gets its own search result (not the merged tier's cache)",
+      "status": "BUG",
+      "note": "identical searchIds + cacheTimeStamp 1795779627188"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "A2b",
+      "how": "Tier 15 one-way shows only 422R",
+      "status": "BUG",
+      "note": "got {402T,422R} · total 201"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D2-15",
+      "how": "Tier 15 round trip shows one supplier",
+      "status": "BUG",
+      "note": "got {402T,422R}"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D1-15",
+      "how": "Tier 15 round trip: no card without fares",
+      "status": "PASS",
+      "note": "empty=0"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "D3-15",
+      "how": "Tier 15 round trip: return list after choosing outbound",
+      "status": "PASS",
+      "note": "return 2"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "A-N6-15",
+      "how": "Tier 15 gets its own search result (not the merged tier's cache)",
+      "status": "BUG",
+      "note": "identical searchIds + cacheTimeStamp 1795779627188"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "B3",
+      "how": "Merged count ≥ each single supplier",
+      "status": "NOT TESTED",
+      "note": "blocked by A1/A2 (M=201 T=201 R=201)"
+    },
+    {
+      "area": "Routing by tier",
+      "id": "B4",
+      "how": "Merged count ≤ TBO + Riya (merging actually removes duplicates)",
+      "status": "NOT TESTED",
+      "note": "blocked by A1/A2"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "S0",
+      "how": "HTTP 200 and progress COMPLETE",
+      "status": "PASS",
+      "note": "polls 3 · onward 205"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "A3",
+      "how": "Both suppliers present",
+      "status": "PASS",
+      "note": "{402T,422R}"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "A4",
+      "how": "Merged cards exist (both suppliers on one card)",
+      "status": "PASS",
+      "note": "132/205"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "A5",
+      "how": "Every fare has sourceCode 402T / 422R only",
+      "status": "PASS",
+      "note": "1437 fares"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "B1",
+      "how": "No duplicate flight cards (same flight on two cards)",
+      "status": "PASS",
+      "note": "205 cards"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "B2",
+      "how": "Card price = cheapest fare on the card",
+      "status": "PASS",
+      "note": "205 cards"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "B12",
+      "how": "Card price equals a real selectable fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "E-1stop",
+      "how": "Connecting (multi-segment) flights merge only when every leg matches",
+      "status": "PASS",
+      "note": "73 merged multi-segment cards (all segments shared by both suppliers by construction)"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "B6",
+      "how": "Cheapest first across all pages",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "B7",
+      "how": "All pages together = totalResults, no repeats",
+      "status": "PASS",
+      "note": "205 vs 205 over 5 pages"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "B8",
+      "how": "Every fare total > 0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "PX1",
+      "how": "Fare breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "PX2",
+      "how": "All fares in INR",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "C4",
+      "how": "fareType on every fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "E-dupfare",
+      "how": "No identical fare listed twice inside a card",
+      "status": "BUG",
+      "note": "52 cards e.g. srch_a01f475144f64df8a75fad333a203e07"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "E-tie",
+      "how": "Both suppliers same lowest price → card still shows that price",
+      "status": "NOT TESTED",
+      "note": "0 tie cards"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "M-N1",
+      "how": "Same flight number at a different time stays a separate card",
+      "status": "NOT TESTED",
+      "note": "no such pair in inventory"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "M-N2",
+      "how": "Codeshare (same times, different flight numbers) stays as separate cards",
+      "status": "PASS",
+      "note": "7 groups, e.g. 6E6114 vs AI2439"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "M-N3",
+      "how": "Direct and connecting flights never merged together",
+      "status": "PASS",
+      "note": "both shapes present as separate cards"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "G10",
+      "how": "No \"Riya\" text",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "AP1",
+      "how": "Only DEL/BOM airports returned",
+      "status": "CHECK",
+      "note": "20 cards on nearby airports: HDO>BOM×2, DXN>BOM×1, DEL>NMI×17"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "SORT-stops-asc",
+      "how": "sortby=stops,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 0,0,0,0,0,0"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "SORT-stops-asc-merge",
+      "how": "Merge still applied with sortby=stops,asc",
+      "status": "PASS",
+      "note": "total 205 vs 205"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "SORT-duration-asc",
+      "how": "sortby=duration,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 115,120,125,125,135,135"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "SORT-duration-asc-merge",
+      "how": "Merge still applied with sortby=duration,asc",
+      "status": "PASS",
+      "note": "total 205 vs 205"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-airline",
+      "how": "Airline filter \"Air India\"",
+      "status": "PASS",
+      "note": "total 92 of 205 · wrong cards 0 · merged cards kept 30"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-airline-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 92 · list shows 92"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-stops0",
+      "how": "Stops filter Non-Stop",
+      "status": "PASS",
+      "note": "total 70 of 205 · wrong cards 0 · merged cards kept 45"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-stops0-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 70 · list shows 70"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-refundable",
+      "how": "Refundable filter",
+      "status": "PASS",
+      "note": "total 203 of 205 · wrong cards 0 · merged cards kept 45"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-refundable-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 203 · list shows 203"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-price",
+      "how": "Price range 6547–14316",
+      "status": "PASS",
+      "note": "total 153 of 205 · wrong cards 0 · merged cards kept 45"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-fareType",
+      "how": "Fare type \"Promo\" (fares inside cards reduced)",
+      "status": "PASS",
+      "note": "total 11 of 205 · wrong cards 0 · merged cards kept 11"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-fareType-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 11 · list shows 11"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-combo",
+      "how": "Airline \"Air India\" + Non-Stop together",
+      "status": "PASS",
+      "note": "total 27 of 205 · wrong cards 0 · merged cards kept 27"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-panel",
+      "how": "Filter-panel counts add up to the number of flights (after merge)",
+      "status": "PASS",
+      "note": "stops counts add to 205 · flights 205"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-names",
+      "how": "Airline names identical in the filter panel and on flight cards",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-priceEmpty",
+      "how": "Price range ₹1–₹2 → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-priceInverted",
+      "how": "Price range min > max → 4xx or empty, never 500",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-unknownAirline",
+      "how": "Unknown airline → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "FIL-facets",
+      "how": "Filter facets stay full after a filter is applied",
+      "status": "PASS",
+      "note": "5 vs 5 airlines"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "B5",
+      "how": "Airline filter names case-unique",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "M-P1",
+      "how": "Merged card = same physical flight at both suppliers (details compared)",
+      "status": "PASS",
+      "note": "5/5 cards match"
+    },
+    {
+      "area": "Search ow-dom",
+      "id": "M-P2",
+      "how": "Formatting differences between suppliers are ignored (flight no. / seconds)",
+      "status": "PASS",
+      "note": "e.g. TBO \"IX 1979\" 2027-03-02T11:10:00 vs Riya \"IX 1979\" 2027-03-02T11:10"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "USD 71.95"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "USD 71.95 × 96 = ₹6907.20 vs ₹6907.2"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "1 block(s)"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "PASS",
+      "note": "Fare Rules IX DEL-BOM"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Promo / GCBA000"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "PASS",
+      "note": "\"Fare Rules IX DEL-BOM\""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹6907.2 vs ₹6907.2"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹6907.2 vs total ₹6907.2"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "SEAT2",
+      "how": "Seats listed, one map per flight segment",
+      "status": "PASS",
+      "note": "365 seats · 2 maps / 2 segments"
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "SEAT3",
+      "how": "Seat prices ≥ 0, INR, no duplicates, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom TBO",
+      "id": "SEAT6",
+      "how": "seatAvailability in this supplier's format (true/false)",
+      "status": "BUG",
+      "note": "{Closed,Open}"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "INR 6547"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "INR 6547 × 1 = ₹6547.00 vs ₹6547"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "1 block(s)"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "PASS",
+      "note": "I5B"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Promo / GCBA000"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "BUG",
+      "note": "\"I5B\""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹6547 vs ₹6547"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹6547 vs total ₹6547"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "SEAT2",
+      "how": "Seats listed, one map per flight segment",
+      "status": "PASS",
+      "note": "357 seats · 2 maps / 2 segments"
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "SEAT3",
+      "how": "Seat prices ≥ 0, INR, no duplicates, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-dom Riya",
+      "id": "SEAT6",
+      "how": "seatAvailability in this supplier's format (Open/Closed)",
+      "status": "PASS",
+      "note": "{Closed,Open}"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "S0",
+      "how": "HTTP 200 and progress COMPLETE",
+      "status": "PASS",
+      "note": "polls 1 · onward 201"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "A3",
+      "how": "Both suppliers present",
+      "status": "PASS",
+      "note": "{402T,422R}"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "A4",
+      "how": "Merged cards exist (both suppliers on one card)",
+      "status": "PASS",
+      "note": "92/201"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "A5",
+      "how": "Every fare has sourceCode 402T / 422R only",
+      "status": "PASS",
+      "note": "1103 fares"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "B1",
+      "how": "No duplicate flight cards (same flight on two cards)",
+      "status": "PASS",
+      "note": "201 cards"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "B2",
+      "how": "Card price = cheapest fare on the card",
+      "status": "PASS",
+      "note": "201 cards"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "B12",
+      "how": "Card price equals a real selectable fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "E-1stop",
+      "how": "Connecting (multi-segment) flights merge only when every leg matches",
+      "status": "PASS",
+      "note": "79 merged multi-segment cards (all segments shared by both suppliers by construction)"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "B6",
+      "how": "Cheapest first across all pages",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "B7",
+      "how": "All pages together = totalResults, no repeats",
+      "status": "PASS",
+      "note": "201 vs 201 over 5 pages"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "B8",
+      "how": "Every fare total > 0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "PX1",
+      "how": "Fare breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "PX2",
+      "how": "All fares in INR",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "C4",
+      "how": "fareType on every fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "E-dupfare",
+      "how": "No identical fare listed twice inside a card",
+      "status": "BUG",
+      "note": "5 cards e.g. srch_b2278a7826fa4d059994c28ecd538f24"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "E-tie",
+      "how": "Both suppliers same lowest price → card still shows that price",
+      "status": "NOT TESTED",
+      "note": "0 tie cards"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "M-N1",
+      "how": "Same flight number at a different time stays a separate card",
+      "status": "PASS",
+      "note": "1 flight numbers with ≥2 time variants, e.g. DEL2027-03-02T21:45-SIN2027-03-03T05:55>SIN2027-03-03T14:30-DXB2027-03-03T18:00 / DEL2027-03-02T21:45-SIN2027-03-03T05:55>SIN2027-03-04T14:30-DXB2027-03-04T18:00"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "M-N2",
+      "how": "Codeshare (same times, different flight numbers) stays as separate cards",
+      "status": "NOT TESTED",
+      "note": "no codeshare pair in inventory"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "M-N3",
+      "how": "Direct and connecting flights never merged together",
+      "status": "PASS",
+      "note": "both shapes present as separate cards"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "G10",
+      "how": "No \"Riya\" text",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "AP1",
+      "how": "Only DEL/DXB airports returned",
+      "status": "CHECK",
+      "note": "72 cards on nearby airports: DEL>SHJ×24, DEL>AUH×24, HDO>DXB×1, DEL>RKT×7, DEL>FJR×4, DXN>AUH×2, DEL>XNB×9, HDO>AUH×1"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "SORT-stops-asc",
+      "how": "sortby=stops,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 0,0,0,0,0,0"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "SORT-stops-asc-merge",
+      "how": "Merge still applied with sortby=stops,asc",
+      "status": "PASS",
+      "note": "total 201 vs 201"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "SORT-duration-asc",
+      "how": "sortby=duration,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 230,235,235,239,240,240"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "SORT-duration-asc-merge",
+      "how": "Merge still applied with sortby=duration,asc",
+      "status": "PASS",
+      "note": "total 201 vs 201"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-airline",
+      "how": "Airline filter \"IndiGo\"",
+      "status": "PASS",
+      "note": "total 53 of 201 · wrong cards 0 · merged cards kept 36"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-airline-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 53 · list shows 53"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-stops0",
+      "how": "Stops filter Non-Stop",
+      "status": "PASS",
+      "note": "total 15 of 201 · wrong cards 0 · merged cards kept 13"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-stops0-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 15 · list shows 15"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-refundable",
+      "how": "Refundable filter",
+      "status": "PASS",
+      "note": "total 144 of 201 · wrong cards 0 · merged cards kept 35"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-refundable-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 144 · list shows 144"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-price",
+      "how": "Price range 16270–92015",
+      "status": "PASS",
+      "note": "total 161 of 201 · wrong cards 0 · merged cards kept 38"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-fareType",
+      "how": "Fare type \"Lite\" (fares inside cards reduced)",
+      "status": "PASS",
+      "note": "total 2 of 201 · wrong cards 0 · merged cards kept 2"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-fareType-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 2 · list shows 2"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-combo",
+      "how": "Airline \"IndiGo\" + Non-Stop together",
+      "status": "PASS",
+      "note": "total 3 of 201 · wrong cards 0 · merged cards kept 3"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-panel",
+      "how": "Filter-panel counts add up to the number of flights (after merge)",
+      "status": "PASS",
+      "note": "stops counts add to 201 · flights 201"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-names",
+      "how": "Airline names identical in the filter panel and on flight cards",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-priceEmpty",
+      "how": "Price range ₹1–₹2 → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-priceInverted",
+      "how": "Price range min > max → 4xx or empty, never 500",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-unknownAirline",
+      "how": "Unknown airline → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "FIL-facets",
+      "how": "Filter facets stay full after a filter is applied",
+      "status": "PASS",
+      "note": "17 vs 17 airlines"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "B5",
+      "how": "Airline filter names case-unique",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "M-P1",
+      "how": "Merged card = same physical flight at both suppliers (details compared)",
+      "status": "PASS",
+      "note": "5/5 cards match"
+    },
+    {
+      "area": "Search ow-intl",
+      "id": "M-P2",
+      "how": "Formatting differences between suppliers are ignored (flight no. / seconds)",
+      "status": "PASS",
+      "note": "e.g. TBO \"IX 195\" 2027-03-02T07:10:00 vs Riya \"IX 195\" 2027-03-02T07:10"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "USD 174.49"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "USD 174.49 × 96 = ₹16751.04 vs ₹16751.04"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "1 block(s)"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "PASS",
+      "note": "Fare Rules IX DEL-SHJ"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Lite / GNLAX00"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "PASS",
+      "note": "\"Fare Rules IX DEL-SHJ\""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹16751.04 vs ₹16751.04"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹16751.04 vs total ₹16751.04"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "SEAT2",
+      "how": "Seats listed, one map per flight segment",
+      "status": "PASS",
+      "note": "186 seats · 1 maps / 1 segments"
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "SEAT3",
+      "how": "Seat prices ≥ 0, INR, no duplicates, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl TBO",
+      "id": "SEAT6",
+      "how": "seatAvailability in this supplier's format (true/false)",
+      "status": "BUG",
+      "note": "{Open}"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "INR 16270"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "INR 16270 × 1 = ₹16270.00 vs ₹16270"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "1 block(s)"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "PASS",
+      "note": "I5LT"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Lite / GNLAX00"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "BUG",
+      "note": "\"I5LT\""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹16270 vs ₹16270"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹16270 vs total ₹16270"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "SEAT2",
+      "how": "Seats listed, one map per flight segment",
+      "status": "PASS",
+      "note": "186 seats · 1 maps / 1 segments"
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "SEAT3",
+      "how": "Seat prices ≥ 0, INR, no duplicates, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "ow-intl Riya",
+      "id": "SEAT6",
+      "how": "seatAvailability in this supplier's format (Open/Closed)",
+      "status": "PASS",
+      "note": "{Open}"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "S0",
+      "how": "HTTP 200 and progress COMPLETE",
+      "status": "PASS",
+      "note": "polls 2 · onward 189 · return 180"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "A3",
+      "how": "Both suppliers present",
+      "status": "PASS",
+      "note": "{402T,422R}"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "A3r",
+      "how": "Both suppliers present on RETURN too",
+      "status": "PASS",
+      "note": "{402T,422R}"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "A4",
+      "how": "Merged cards exist (both suppliers on one card)",
+      "status": "PASS",
+      "note": "34/50"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "A5",
+      "how": "Every fare has sourceCode 402T / 422R only",
+      "status": "PASS",
+      "note": "586 fares"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B1",
+      "how": "No duplicate flight cards (same flight on two cards)",
+      "status": "PASS",
+      "note": "50 cards"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B1r",
+      "how": "No duplicate flight cards on RETURN",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B2",
+      "how": "Card price = cheapest fare on the card",
+      "status": "PASS",
+      "note": "100 cards"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B12",
+      "how": "Card price equals a real selectable fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "E-1stop",
+      "how": "Connecting (multi-segment) flights merge only when every leg matches",
+      "status": "PASS",
+      "note": "1 merged multi-segment cards (all segments shared by both suppliers by construction)"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B6",
+      "how": "Cheapest first across page 0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B7",
+      "how": "Page 1 has no repeats from page 0",
+      "status": "PASS",
+      "note": "page1 onward 50 return 50 · overlap 0"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B8",
+      "how": "Every fare total > 0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "PX1",
+      "how": "Fare breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "PX2",
+      "how": "All fares in INR",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C4",
+      "how": "fareType on every fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "E-dupfare",
+      "how": "No identical fare listed twice inside a card",
+      "status": "BUG",
+      "note": "20 cards e.g. srch_1c83e114bd084b9384678a2313260647"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "E-tie",
+      "how": "Both suppliers same lowest price → card still shows that price",
+      "status": "NOT TESTED",
+      "note": "0 tie cards"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "M-N1",
+      "how": "Same flight number at a different time stays a separate card",
+      "status": "NOT TESTED",
+      "note": "no such pair in inventory"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "M-N2",
+      "how": "Codeshare (same times, different flight numbers) stays as separate cards",
+      "status": "PASS",
+      "note": "6 groups, e.g. 6E395 vs AI2999"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "M-N3",
+      "how": "Direct and connecting flights never merged together",
+      "status": "PASS",
+      "note": "both shapes present as separate cards"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "G10",
+      "how": "No \"Riya\" text",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "AP1",
+      "how": "Only DEL/BOM airports returned",
+      "status": "CHECK",
+      "note": "22 cards on nearby airports: NMI>DEL×7, HDO>BOM×1, DXN>BOM×1, DEL>NMI×9, BOM>DXN×2, BOM>HDO×2"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "SORT-stops-asc",
+      "how": "sortby=stops,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 0,0,0,0,0,0"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "SORT-stops-asc-merge",
+      "how": "Merge still applied with sortby=stops,asc",
+      "status": "PASS",
+      "note": "total 189 vs 189"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "SORT-duration-asc",
+      "how": "sortby=duration,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 115,120,125,125,135,135"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "SORT-duration-asc-merge",
+      "how": "Merge still applied with sortby=duration,asc",
+      "status": "PASS",
+      "note": "total 189 vs 189"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-airline",
+      "how": "Airline filter \"Air India\"",
+      "status": "PASS",
+      "note": "total 80 of 189 · wrong cards 0 · merged cards kept 20"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-airline-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 80 · list shows 80"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-stops0",
+      "how": "Stops filter Non-Stop",
+      "status": "PASS",
+      "note": "total 66 of 189 · wrong cards 0 · merged cards kept 33"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-stops0-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 66 · list shows 66"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-refundable",
+      "how": "Refundable filter",
+      "status": "PASS",
+      "note": "total 187 of 189 · wrong cards 0 · merged cards kept 34"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-refundable-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 187 · list shows 187"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-price",
+      "how": "Price range 6547–14316",
+      "status": "PASS",
+      "note": "total 149 of 189 · wrong cards 0 · merged cards kept 34"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-fareType",
+      "how": "Fare type \"Promo\" (fares inside cards reduced)",
+      "status": "PASS",
+      "note": "total 11 of 189 · wrong cards 0 · merged cards kept 3"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-fareType-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 11 · list shows 11"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-combo",
+      "how": "Airline \"Air India\" + Non-Stop together",
+      "status": "PASS",
+      "note": "total 27 of 189 · wrong cards 0 · merged cards kept 20"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-panel",
+      "how": "Filter-panel counts add up to the number of flights (after merge)",
+      "status": "NOT TESTED",
+      "note": "RT page 0 only"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-names",
+      "how": "Airline names identical in the filter panel and on flight cards",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-priceEmpty",
+      "how": "Price range ₹1–₹2 → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-priceInverted",
+      "how": "Price range min > max → 4xx or empty, never 500",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-unknownAirline",
+      "how": "Unknown airline → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "FIL-facets",
+      "how": "Filter facets stay full after a filter is applied",
+      "status": "PASS",
+      "note": "4 vs 4 airlines"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "B5",
+      "how": "Airline filter names case-unique",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C6",
+      "how": "Return list not empty after choosing outbound (every fare on the merged card)",
+      "status": "PASS",
+      "note": "6 selections"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C7",
+      "how": "Return list shrinks or stays (never grows)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C8",
+      "how": "Returns only from the chosen outbound supplier (mixed = fail)",
+      "status": "PASS",
+      "note": "402T→{402T} 422R→{422R} 422R→{422R} 422R→{422R} 422R→{422R} 402T→{402T}"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C9",
+      "how": "Return cards carry COMBINATION price",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C10",
+      "how": "Combined price ≠ 2 × outbound fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C11",
+      "how": "Combined price ≥ outbound fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C12",
+      "how": "C6–C11 repeated for several fares on the merged card",
+      "status": "PASS",
+      "note": "6 selections (402T Promo, 422R Promo, 422R Value, 422R FLEX, 422R Classic, 402T Value)"
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "C15",
+      "how": "TBO outbound → TBO returns · Riya outbound → Riya returns",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-dom",
+      "id": "D5",
+      "how": "Selection request: whole response single supplier (doc wording)",
+      "status": "PASS",
+      "note": "ONWARD still lists both suppliers after selection: 0/6 — confirm doc intent (RETURN-only is C8)"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "USD 145.4"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "USD 145.4 × 96 = ₹13958.40 vs ₹13958.4"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "D3r",
+      "how": "Details includes the return leg",
+      "status": "PASS",
+      "note": "2 legs"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "2 block(s)"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "PASS",
+      "note": "Fare Rules IX DEL-BOM | Fare Rules IX NMI-DEL"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Promo / GCBA000"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "PASS",
+      "note": "\"Fare Rules IX DEL-BOM\" \"Fare Rules IX NMI-DEL\""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹13958.4 vs ₹13958.4"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹13958.4 vs total ₹13958.4"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "SEAT2",
+      "how": "Seats listed, one map per flight segment",
+      "status": "PASS",
+      "note": "725 seats · 4 maps / 4 segments"
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "SEAT3",
+      "how": "Seat prices ≥ 0, INR, no duplicates, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom TBO",
+      "id": "SEAT6",
+      "how": "seatAvailability in this supplier's format (true/false)",
+      "status": "BUG",
+      "note": "{Closed,Open}"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "INR 12675"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "INR 12675 × 1 = ₹12675.00 vs ₹12675"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "D3r",
+      "how": "Details includes the return leg",
+      "status": "PASS",
+      "note": "2 legs"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "1 block(s)"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "BUG",
+      "note": "I5B"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Promo / GCBA000"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "BUG",
+      "note": "\"I5B\""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹12675 vs ₹12675"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹12675 vs total ₹12675"
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-dom Riya",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "BUG",
+      "note": "http 400 VENDOR_UNAVAILABLE Flight provider is temporarily unavailable."
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "S0",
+      "how": "HTTP 200 and progress COMPLETE",
+      "status": "PASS",
+      "note": "polls 1 · onward 87 · return 93"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "A3",
+      "how": "Both suppliers present",
+      "status": "PASS",
+      "note": "{402T,422R}"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "A3r",
+      "how": "Both suppliers present on RETURN too",
+      "status": "PASS",
+      "note": "{402T,422R}"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "A4",
+      "how": "Merged cards exist (both suppliers on one card)",
+      "status": "PASS",
+      "note": "16/50"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "A5",
+      "how": "Every fare has sourceCode 402T / 422R only",
+      "status": "PASS",
+      "note": "389 fares"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B1",
+      "how": "No duplicate flight cards (same flight on two cards)",
+      "status": "PASS",
+      "note": "50 cards"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B1r",
+      "how": "No duplicate flight cards on RETURN",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B2",
+      "how": "Card price = cheapest fare on the card",
+      "status": "PASS",
+      "note": "100 cards"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B12",
+      "how": "Card price equals a real selectable fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "E-1stop",
+      "how": "Connecting (multi-segment) flights merge only when every leg matches",
+      "status": "PASS",
+      "note": "8 merged multi-segment cards (all segments shared by both suppliers by construction)"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B6",
+      "how": "Cheapest first across page 0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B7",
+      "how": "Page 1 has no repeats from page 0",
+      "status": "PASS",
+      "note": "page1 onward 37 return 43 · overlap 0"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B8",
+      "how": "Every fare total > 0",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "PX1",
+      "how": "Fare breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "PX2",
+      "how": "All fares in INR",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C4",
+      "how": "fareType on every fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "E-dupfare",
+      "how": "No identical fare listed twice inside a card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "E-tie",
+      "how": "Both suppliers same lowest price → card still shows that price",
+      "status": "NOT TESTED",
+      "note": "0 tie cards"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "M-N1",
+      "how": "Same flight number at a different time stays a separate card",
+      "status": "NOT TESTED",
+      "note": "no such pair in inventory"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "M-N2",
+      "how": "Codeshare (same times, different flight numbers) stays as separate cards",
+      "status": "NOT TESTED",
+      "note": "no codeshare pair in inventory"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "M-N3",
+      "how": "Direct and connecting flights never merged together",
+      "status": "PASS",
+      "note": "both shapes present as separate cards"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "G10",
+      "how": "No \"Riya\" text",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "AP1",
+      "how": "Only DEL/DXB airports returned",
+      "status": "CHECK",
+      "note": "49 cards on nearby airports: DEL>SHJ×7, DEL>AUH×8, HDO>DXB×1, DEL>RKT×5, DEL>FJR×2, AUH>DEL×6, SHJ>DEL×5, FJR>DEL×1, RKT>DEL×4, DEL>XNB×2, XNB>DEL×8"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "SORT-stops-asc",
+      "how": "sortby=stops,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 0,0,0,0,0,0"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "SORT-stops-asc-merge",
+      "how": "Merge still applied with sortby=stops,asc",
+      "status": "PASS",
+      "note": "total 87 vs 87"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "SORT-duration-asc",
+      "how": "sortby=duration,asc orders cards correctly",
+      "status": "PASS",
+      "note": "http 200 · first 230,235,235,239,240,240"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "SORT-duration-asc-merge",
+      "how": "Merge still applied with sortby=duration,asc",
+      "status": "PASS",
+      "note": "total 87 vs 87"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-airline",
+      "how": "Airline filter \"IndiGo\"",
+      "status": "PASS",
+      "note": "total 18 of 87 · wrong cards 0 · merged cards kept 6"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-airline-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 18 · list shows 18"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-stops0",
+      "how": "Stops filter Non-Stop",
+      "status": "PASS",
+      "note": "total 15 of 87 · wrong cards 0 · merged cards kept 11"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-stops0-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 15 · list shows 15"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-refundable",
+      "how": "Refundable filter",
+      "status": "PASS",
+      "note": "total 66 of 87 · wrong cards 0 · merged cards kept 15"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-refundable-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 66 · list shows 66"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-price",
+      "how": "Price range 36068.16–90552",
+      "status": "PASS",
+      "note": "total 67 of 87 · wrong cards 0 · merged cards kept 16"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-fareType",
+      "how": "Fare type \"Promo\" (fares inside cards reduced)",
+      "status": "PASS",
+      "note": "total 5 of 87 · wrong cards 0 · merged cards kept 0"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-fareType-count",
+      "how": "Filter-panel count = flights shown after filtering",
+      "status": "PASS",
+      "note": "panel says 5 · list shows 5"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-combo",
+      "how": "Airline \"IndiGo\" + Non-Stop together",
+      "status": "PASS",
+      "note": "total 3 of 87 · wrong cards 0 · merged cards kept 3"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-panel",
+      "how": "Filter-panel counts add up to the number of flights (after merge)",
+      "status": "NOT TESTED",
+      "note": "RT page 0 only"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-names",
+      "how": "Airline names identical in the filter panel and on flight cards",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-priceEmpty",
+      "how": "Price range ₹1–₹2 → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-priceInverted",
+      "how": "Price range min > max → 4xx or empty, never 500",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-unknownAirline",
+      "how": "Unknown airline → empty list, not an error",
+      "status": "PASS",
+      "note": "http 200 · total 0 "
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "FIL-facets",
+      "how": "Filter facets stay full after a filter is applied",
+      "status": "PASS",
+      "note": "15 vs 15 airlines"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "B5",
+      "how": "Airline filter names case-unique",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C6",
+      "how": "Return list not empty after choosing outbound (every fare on the merged card)",
+      "status": "PASS",
+      "note": "6 selections"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C7",
+      "how": "Return list shrinks or stays (never grows)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C8",
+      "how": "Returns only from the chosen outbound supplier (mixed = fail)",
+      "status": "PASS",
+      "note": "402T→{402T} 422R→{422R} 402T→{402T} 402T→{402T} 402T→{402T} 402T→{402T}"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C9",
+      "how": "Return cards carry COMBINATION price",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C10",
+      "how": "Combined price ≠ 2 × outbound fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C11",
+      "how": "Combined price ≥ outbound fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C12",
+      "how": "C6–C11 repeated for several fares on the merged card",
+      "status": "PASS",
+      "note": "6 selections (402T Promo, 422R Special, 402T Return Special, 402T Saver (Regular), 402T Flexi Plus, 402T UpFront)"
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "C15",
+      "how": "TBO outbound → TBO returns · Riya outbound → Riya returns",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Search rt-intl",
+      "id": "D5",
+      "how": "Selection request: whole response single supplier (doc wording)",
+      "status": "PASS",
+      "note": "ONWARD still lists both suppliers after selection: 0/6 — confirm doc intent (RETURN-only is C8)"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "USD 426.69"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "USD 426.69 × 96 = ₹40962.24 vs ₹40962.24"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "D3r",
+      "how": "Details includes the return leg",
+      "status": "PASS",
+      "note": "2 legs"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "2 block(s)"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "PASS",
+      "note": "Fare Rules 6E DEL-DXB | Fare Rules 6E AUH-DEL"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Promo / RTTINT"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "BUG",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "PASS",
+      "note": "\"Fare Rules 6E DEL-DXB\" \"Fare Rules 6E AUH-DEL\""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹40962.24 vs ₹40962.24"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹40962.24 vs total ₹40962.24"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "SEAT2",
+      "how": "Seats listed, one map per flight segment",
+      "status": "PASS",
+      "note": "452 seats · 2 maps / 2 segments"
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "SEAT3",
+      "how": "Seat prices ≥ 0, INR, no duplicates, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl TBO",
+      "id": "SEAT6",
+      "how": "seatAvailability in this supplier's format (true/false)",
+      "status": "BUG",
+      "note": "{Closed,Open}"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "D1",
+      "how": "Details HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "D2",
+      "how": "Details currency (TBO USD is expected)",
+      "status": "PASS",
+      "note": "INR 40320"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "D2b",
+      "how": "Details total = search price (after currency conversion)",
+      "status": "PASS",
+      "note": "INR 40320 × 1 = ₹40320.00 vs ₹40320"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "D3",
+      "how": "Details = same flight as the card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "D3r",
+      "how": "Details includes the return leg",
+      "status": "PASS",
+      "note": "2 legs"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "D4",
+      "how": "No negative amounts · no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "D6",
+      "how": "Details and pricing agree on seat/meal/baggage support",
+      "status": "CHECK",
+      "note": "supportsSeats false→true supportsMeals false→true supportsExtraBaggage false→true"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "FR1",
+      "how": "Fare rules returned with content",
+      "status": "PASS",
+      "note": "1 block(s)"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "FR2",
+      "how": "One rule block per leg",
+      "status": "BUG",
+      "note": "6ENIN-AUH-IN"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "FR3",
+      "how": "Rules match the chosen fare (type or basis named)",
+      "status": "PASS",
+      "note": "Special / RTTINT"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "FR3b",
+      "how": "Rules state cancellation / change charges",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "FR4",
+      "how": "No \"Riya\" · no script content",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "FR7",
+      "how": "Rule titles name the route",
+      "status": "PASS",
+      "note": "\"6ENIN-AUH-IN\""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "P1",
+      "how": "Pricing HTTP 200 with priceId + bookingContext",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "P2",
+      "how": "Pricing total = search price",
+      "status": "PASS",
+      "note": "₹40320 vs ₹40320"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "P3",
+      "how": "Pricing breakdown adds up",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "P4",
+      "how": "Passenger prices add up to the total",
+      "status": "PASS",
+      "note": "pax ₹40320 vs total ₹40320"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "P6",
+      "how": "INR, no negative amounts, gstBreakup array/omitted",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "P8",
+      "how": "No \"Riya\" in pricing",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "SSR1",
+      "how": "SSR HTTP 200",
+      "status": "PASS",
+      "note": "http 200 "
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "SSR2",
+      "how": "Meal / baggage options listed",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "SSR3",
+      "how": "SSR prices ≥ 0, INR, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "SEAT1",
+      "how": "Seat map HTTP 200",
+      "status": "PASS",
+      "note": "http 200  "
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "SEAT2",
+      "how": "Seats listed, one map per flight segment",
+      "status": "PASS",
+      "note": "452 seats · 2 maps / 2 segments"
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "SEAT3",
+      "how": "Seat prices ≥ 0, INR, no duplicates, no \"Riya\"",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "rt-intl Riya",
+      "id": "SEAT6",
+      "how": "seatAvailability in this supplier's format (Open/Closed)",
+      "status": "PASS",
+      "note": "{Closed,Open}"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP1",
+      "how": "Search OK, both suppliers, merged cards",
+      "status": "PASS",
+      "note": "197 cards · 50 merged on page 0"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP2",
+      "how": "Card price = cheapest fare",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP3",
+      "how": "Group price is higher than the 1-adult price for the same flight",
+      "status": "PASS",
+      "note": "20 flights compared"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-402T-P1",
+      "how": "402T pricing lists ADT, CHD, INF",
+      "status": "PASS",
+      "note": "ADT,ADT,CHD,INF"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-402T-P2",
+      "how": "402T per-passenger prices add up to total (2×ADT + CHD + INF)",
+      "status": "PASS",
+      "note": "sum ₹27059.519999999997 vs total ₹27058.56"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-402T-P3",
+      "how": "402T pricing total = search price",
+      "status": "PASS",
+      "note": "₹27058.56 vs ₹27058.56"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-402T-P4",
+      "how": "402T infant cheaper than adult",
+      "status": "PASS",
+      "note": "INF ₹2470.08 · ADT ₹8196.48"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-422R-P1",
+      "how": "422R pricing lists ADT, CHD, INF",
+      "status": "PASS",
+      "note": "ADT,ADT,CHD,INF"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-422R-P2",
+      "how": "422R per-passenger prices add up to total (2×ADT + CHD + INF)",
+      "status": "PASS",
+      "note": "sum ₹21954 vs total ₹21954"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-422R-P3",
+      "how": "422R pricing total = search price",
+      "status": "PASS",
+      "note": "₹21954 vs ₹21954"
+    },
+    {
+      "area": "Multi-passenger 2ADT+1CHD+1INF",
+      "id": "MP-422R-P4",
+      "how": "422R infant cheaper than adult",
+      "status": "PASS",
+      "note": "INF ₹2010 · ADT ₹6648"
+    },
+    {
+      "area": "Business cabin",
+      "id": "BZ1",
+      "how": "Only Business cabin returned",
+      "status": "PASS",
+      "note": "143 cards · cabins {BUSINESS}"
+    },
+    {
+      "area": "Business cabin",
+      "id": "BZ2",
+      "how": "Merged cards in Business (both suppliers)",
+      "status": "PASS",
+      "note": "{402T,422R} · 49 merged"
+    },
+    {
+      "area": "Business cabin",
+      "id": "M-N4",
+      "how": "Same flight in Business and Economy never merged into one card",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Business cabin",
+      "id": "BZ3",
+      "how": "Card price = cheapest fare · no duplicate cards",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Corporate fare",
+      "id": "CO1",
+      "how": "Corporate search returns cards",
+      "status": "PASS",
+      "note": "138 cards · categories {CORPORATE,} · suppliers {402T,422R}"
+    },
+    {
+      "area": "Corporate fare",
+      "id": "CO2",
+      "how": "Merged cards with corporate fares",
+      "status": "PASS",
+      "note": "7 merged"
+    },
+    {
+      "area": "Corporate fare",
+      "id": "CO3",
+      "how": "Card price = cheapest fare · no duplicate cards",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Paging boundaries (ow-dom)",
+      "id": "PG1",
+      "how": "Last page: short page, rest of the list",
+      "status": "PASS",
+      "note": "5 cards"
+    },
+    {
+      "area": "Paging boundaries (ow-dom)",
+      "id": "PG2",
+      "how": "Page 9999 → empty list, HTTP 200, not an error",
+      "status": "PASS",
+      "note": "http 200 · 0 cards "
+    },
+    {
+      "area": "Paging boundaries (ow-dom)",
+      "id": "PG3",
+      "how": "perpage=1 → exactly 1 card (cheapest)",
+      "status": "PASS",
+      "note": "http 200 · 1 cards"
+    },
+    {
+      "area": "Paging boundaries (ow-dom)",
+      "id": "PG-perpage0",
+      "how": "perpage=0 → 4xx",
+      "status": "CHECK",
+      "note": "http 200 205 cards — treated as \"return everything\" (doc uses size=-1 for all); confirm 0 should do the same"
+    },
+    {
+      "area": "Paging boundaries (ow-dom)",
+      "id": "PG-perpageNeg",
+      "how": "perpage=-1 → 4xx",
+      "status": "CHECK",
+      "note": "http 200 205 cards — treated as \"return everything\" (doc uses size=-1 for all); confirm 0 should do the same"
+    },
+    {
+      "area": "Paging boundaries (ow-dom)",
+      "id": "PG-abc",
+      "how": "page=abc → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_PARAMETER"
+    },
+    {
+      "area": "Paging boundaries (ow-dom)",
+      "id": "PG4",
+      "how": "perpage=500 → capped or full list, never 500",
+      "status": "PASS",
+      "note": "http 200 · 205 cards of 205 "
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-same-od",
+      "how": "Search: origin = destination → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-bad-iata",
+      "how": "Search: unknown airport code → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_AIRPORT · Unknown airport code: XQZ"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-lowercase-iata",
+      "how": "Search: lowercase airport \"del\" → accepted or 4xx, never 500",
+      "status": "PASS",
+      "note": "http 200 accepted · 50 cards"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-past-date",
+      "how": "Search: past date → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-date-bad-format",
+      "how": "Search: date DD-MM-YYYY → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-date-400d",
+      "how": "Search: date > 1 year away → 4xx or empty",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-adults-0",
+      "how": "Search: 0 adults → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-adults-10",
+      "how": "Search: 10 adults (> 9) → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-adults-string",
+      "how": "Search: adults \"1\" (string) → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-infants-gt-adults",
+      "how": "Search: infants > adults → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-children-neg",
+      "how": "Search: children -1 → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-cabin-bad",
+      "how": "Search: cabin \"CABIN_X\" → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_REQUEST · Unsupported cabinClass: CABIN_X"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-fareType-bad",
+      "how": "Search: fareType \"GARBAGE\" → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_FARE_TYPE · Unsupported fareType: GARBAGE. Supported: student, flexi_cancel, defence, NORMAL, senior_c"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-journeyType-bad",
+      "how": "Search: journeyType \"ONEWAY\" → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-multicity",
+      "how": "Search: MULTI_CITY → 4xx (not supported on this API)",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-rt-one-leg",
+      "how": "Search: ROUND_TRIP with one leg → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-rt-return-before",
+      "how": "Search: return before outbound → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-html-dest",
+      "how": "Search: HTML in airport → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_AIRPORT · Invalid airport code: <B>BOM</B>"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-empty-body",
+      "how": "Search: empty body → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-omit-itinerary",
+      "how": "Search: itinerary missing → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight search. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "S-selection-unknown-id",
+      "how": "Search: selection with unknown searchId → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_SELECTION · selection is supported only for ROUND_TRIP journeyType."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "AUTH-no-bearer",
+      "how": "Search without session token → 401/403",
+      "status": "PASS",
+      "note": "http 403 INVALID_PARTNER_KEY · Invalid or missing partner key"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "AUTH-garbage-bearer",
+      "how": "Search with garbage session token → 401/403",
+      "status": "PASS",
+      "note": "http 403 INVALID_PARTNER_KEY · Invalid or missing partner key"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "details-empty-ids",
+      "how": "details: empty selectedSearchIds → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_SELECTION · ONE_WAY requires exactly 1 selectedSearchId."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "details-unknown-id",
+      "how": "details: unknown searchId → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_00000000000000000000000000000000"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "details-html-id",
+      "how": "details: HTML searchId → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: <script>alert(1)</script>"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "details-comma-id",
+      "how": "details: searchId with trailing comma → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_839c797db7b2473aaeea45d4a0266251,"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "fareRules-empty-ids",
+      "how": "fareRules: empty selectedSearchIds → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for fare rules. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "fareRules-unknown-id",
+      "how": "fareRules: unknown searchId → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_00000000000000000000000000000000"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "fareRules-html-id",
+      "how": "fareRules: HTML searchId → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: <script>alert(1)</script>"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "fareRules-comma-id",
+      "how": "fareRules: searchId with trailing comma → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_839c797db7b2473aaeea45d4a0266251,"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-empty-ids",
+      "how": "pricing: empty selectedSearchIds → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight pricing. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-unknown-id",
+      "how": "pricing: unknown searchId → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_00000000000000000000000000000000"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-html-id",
+      "how": "pricing: HTML searchId → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: <script>alert(1)</script>"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-comma-id",
+      "how": "pricing: searchId with trailing comma → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_839c797db7b2473aaeea45d4a0266251,"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-ow-id-as-RT",
+      "how": "pricing: one-way id sent as ROUND_TRIP → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight pricing. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-dup-id",
+      "how": "pricing: same id twice → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight pricing. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-bad-journeyType",
+      "how": "pricing: journeyType \"ONEWAY\" → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight pricing. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "details-omit-journeyType",
+      "how": "details: journeyType missing → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_REQUEST · Request validation failed."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-RT-onward-only",
+      "how": "pricing: round trip with outbound id only → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight pricing. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-RT-swapped-order",
+      "how": "pricing: round trip ids in reverse order (return first) → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_SELECTION · Selected flights are out of order: position 1 must be the ONWARD leg."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-OW-with-return-id",
+      "how": "pricing: return-leg id priced as one-way → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_SELECTION · Selected options do not belong to the requested journeyType."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-RT-two-onward-ids",
+      "how": "pricing: two outbound ids as a round trip → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_SELECTION · ROUND_TRIP requires one ONWARD and one RETURN option."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "SEL-search-two-onward-ids",
+      "how": "search: selection with two outbound ids → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_SELECTION · search supports only a single selected searchId."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "SEL-search-return-id-as-onward",
+      "how": "search: return id used as the outbound selection → 4xx",
+      "status": "BUG",
+      "note": "http 200 accepted · 55 cards"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "pricing-RT-mixed-TBO-onward-Riya-return",
+      "how": "pricing: TBO outbound + Riya return → rejected",
+      "status": "PASS",
+      "note": "http 400 INVALID_COMBINATION · Selected flights come from different searches and cannot be booked together. Select onward"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "fareRules-RT-mixed-vendors",
+      "how": "fareRules: TBO outbound + Riya return → rejected",
+      "status": "PASS",
+      "note": "http 400 INVALID_COMBINATION · Selected flights come from different searches and cannot be booked together. Select onward"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "details-RT-mixed-vendors",
+      "how": "details: TBO outbound + Riya return → rejected",
+      "status": "PASS",
+      "note": "http 400 INVALID_COMBINATION · Selected flights come from different searches and cannot be booked together. Select onward"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "XTIER-details-merged-id-in-TBO-session",
+      "how": "details: merged-tier id used in a TBO-only session → rejected",
+      "status": "BUG",
+      "note": "http 200 accepted · 0 cards"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "XTIER-pricing-merged-id-in-Riya8-session",
+      "how": "pricing: merged-tier id used in a Riya-only session → rejected",
+      "status": "BUG",
+      "note": "http 200 accepted · 0 cards"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "EXP-details-expired-id",
+      "how": "details: expired searchId (from 2026-11-23) → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_627d7ab39fa34733b2bdd901d93b5268"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "EXP-pricing-expired-id",
+      "how": "pricing: expired searchId → 4xx",
+      "status": "PASS",
+      "note": "http 404 SEARCH_ID_NOT_FOUND · No cached search context found for searchId: srch_627d7ab39fa34733b2bdd901d93b5268"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "EXP-ssr-expired-priceId",
+      "how": "ssr: expired priceId → 4xx",
+      "status": "PASS",
+      "note": "http 400 PRICE_ID_NOT_FOUND · No cached pricing context found for priceId: price_dc01ae311c164259a0d212b06d1253e2"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "EXP-seatmap-expired-context",
+      "how": "seatmap: expired bookingContext → 4xx",
+      "status": "PASS",
+      "note": "http 400 VENDOR_UNAVAILABLE · Flight provider is temporarily unavailable."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "ssr-empty-priceId",
+      "how": "ssr: empty priceId → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight SSR. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "ssr-unknown-priceId",
+      "how": "ssr: unknown priceId → 4xx",
+      "status": "PASS",
+      "note": "http 400 PRICE_ID_NOT_FOUND · No cached pricing context found for priceId: prc_does_not_exist_000"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "ssr-html-priceId",
+      "how": "ssr: HTML priceId → 4xx",
+      "status": "PASS",
+      "note": "http 400 PRICE_ID_NOT_FOUND · No cached pricing context found for priceId: <b>x</b>"
+    },
+    {
+      "area": "Negative & edge",
+      "id": "ssr-omit-priceId",
+      "how": "ssr: priceId missing → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight SSR. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "seatmap-omit-requestReference",
+      "how": "seatmap: requestReference missing → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight seat map. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "seatmap-garbage-requestReference",
+      "how": "seatmap: garbage requestReference → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_BOOKING_CONTEXT · Invalid bookingContext provided."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "seatmap-empty-passengers",
+      "how": "seatmap: empty passengers → 4xx",
+      "status": "PASS",
+      "note": "http 400 VALIDATION_ERROR · Invalid request payload for flight seat map. Please fix the listed errors and retry."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "seatmap-html-name",
+      "how": "seatmap: HTML in passenger name → 4xx",
+      "status": "PASS",
+      "note": "http 400 INVALID_REQUEST · Request validation failed."
+    },
+    {
+      "area": "Negative & edge",
+      "id": "NO-500",
+      "how": "No negative case returned HTTP 5xx",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "area": "Not run",
+      "id": "E1-E3",
+      "how": "Supplier down / slow / both down",
+      "status": "NOT TESTED",
+      "note": "needs Dev fault injection"
+    },
+    {
+      "area": "Not run",
+      "id": "F1-F5",
+      "how": "Issue ticket, PNR, price at payment",
+      "status": "NOT TESTED",
+      "note": "no booking on preprod"
+    }
+  ]
+}

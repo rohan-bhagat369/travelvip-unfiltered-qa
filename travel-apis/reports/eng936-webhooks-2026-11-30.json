@@ -1,0 +1,253 @@
+{
+  "ranAt": "2026-11-30T09:24:51.793Z",
+  "task": "ENG-936",
+  "baseUrl": "https://theta-api.travelvip.ai",
+  "summary": {
+    "PASS": 7,
+    "BUG": 0,
+    "NOT_TESTED": 0
+  },
+  "rows": [
+    {
+      "caseId": "T3b-flight",
+      "br": "BR1796030574311364",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "Booked PENDING/charged path",
+          "status": "PASS",
+          "actual": "br=BR1796030574311364 http=200"
+        },
+        {
+          "name": "Webhook accepted (not 5xx)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "name": "Status FAILED after webhook",
+          "status": "PASS",
+          "actual": "status=Failed"
+        },
+        {
+          "name": "Wallet restored (±5)",
+          "status": "PASS",
+          "actual": "before=1370330.3 mid=1365573.3 after=1370330.3"
+        }
+      ],
+      "bookHttp": 200,
+      "webhookHttp": 200,
+      "statusAfter": "Failed",
+      "wallet": {
+        "before": 1370330.3,
+        "mid": 1365573.3,
+        "after": 1370330.3
+      },
+      "webhookSnippet": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingReference\":\"BR1796030574311364\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}"
+    },
+    {
+      "caseId": "T3b-hotel",
+      "br": "BR1796030587930334",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "Booked PENDING/charged path",
+          "status": "PASS",
+          "actual": "br=BR1796030587930334 http=200"
+        },
+        {
+          "name": "Webhook accepted (not 5xx)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "name": "Status FAILED after webhook",
+          "status": "PASS",
+          "actual": "status=Failed"
+        },
+        {
+          "name": "Wallet restored (±5)",
+          "status": "PASS",
+          "actual": "before=1370330.3 mid=1360664.83 after=1370330.3"
+        }
+      ],
+      "bookHttp": 200,
+      "webhookHttp": 200,
+      "statusAfter": "Failed",
+      "wallet": {
+        "before": 1370330.3,
+        "mid": 1360664.83,
+        "after": 1370330.3
+      },
+      "webhookSnippet": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingId\":\"6356\",\"bookingReference\":\"BR1796030587930334\",\"_meta\":{\"correlation_id\":\"5e05465d-9665-4a6a-9c0f-9dac09e7cbdb\"}}"
+    },
+    {
+      "caseId": "T3b-cab",
+      "br": "BR1796030605776065",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "Booked PENDING/charged path",
+          "status": "PASS",
+          "actual": "br=BR1796030605776065 http=200"
+        },
+        {
+          "name": "Webhook accepted (not 5xx)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "name": "Status FAILED after webhook",
+          "status": "PASS",
+          "actual": "status=Failed"
+        },
+        {
+          "name": "Wallet restored (±5)",
+          "status": "PASS",
+          "actual": "before=1370330.3 mid=1369689.8 after=1370330.3"
+        }
+      ],
+      "bookHttp": 200,
+      "webhookHttp": 200,
+      "statusAfter": "Failed",
+      "wallet": {
+        "before": 1370330.3,
+        "mid": 1369689.8,
+        "after": 1370330.3
+      },
+      "webhookSnippet": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingId\":\"6357\",\"bookingReference\":\"BR1796030605776065\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}"
+    },
+    {
+      "caseId": "T7a",
+      "br": "BR1796030630271016",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "Webhook not 5xx",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "name": "No automatic wallet credit",
+          "status": "PASS",
+          "actual": "mid=1355180.3 after=1355180.3"
+        },
+        {
+          "name": "Mattermost Supplier Cancelled No Refund",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        }
+      ],
+      "statusAfter": "Cancelled",
+      "wallet": {
+        "before": 1370330.3,
+        "mid": 1355180.3,
+        "after": 1355180.3
+      },
+      "webhookSnippet": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingReference\":\"BR1796030630271016\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}"
+    },
+    {
+      "caseId": "T7b",
+      "br": "BR1796030649823698",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "Partner cancel attempted",
+          "status": "PASS",
+          "actual": "http=422"
+        },
+        {
+          "name": "Webhook not 5xx",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "name": "No Supplier Cancelled No Refund alert",
+          "status": "NOT TESTED",
+          "actual": "check Mattermost — should NOT fire"
+        },
+        {
+          "name": "No second wallet credit on webhook",
+          "status": "PASS",
+          "actual": "mid=1350423.3 after=1350423.3"
+        }
+      ],
+      "cancelSnippet": "{\"error\":{\"code\":\"PNR_NOT_FOUND\",\"message\":\"No PNR found for this flight booking\",\"details\":\"Booking 'BR1796030649823698' carries no PNR, so it has nothing to cancel.\",\"timestamp\":\"2026-11-30T09:24:11Z\",\"request_id\":\"req-1796030651541\"},\"_meta\":{\"cor",
+      "webhookSnippet": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingReference\":\"BR1796030649823698\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}",
+      "wallet": {
+        "mid": 1350423.3,
+        "after": 1350423.3
+      }
+    },
+    {
+      "caseId": "T8",
+      "br": "BR1796030664111606",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "First FAILED webhook ok",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "name": "Second FAILED webhook ok (no double credit)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "name": "Status FAILED",
+          "status": "PASS",
+          "actual": "status=Failed"
+        },
+        {
+          "name": "Wallet restored once (±5)",
+          "status": "PASS",
+          "actual": "before=1350423.3 mid=1343841.3 after=1350423.3"
+        },
+        {
+          "name": "DB Q7 refunds=1",
+          "status": "NOT TESTED",
+          "actual": "run Q7 for BR1796030664111606"
+        }
+      ],
+      "amount": 4757,
+      "wallet": {
+        "before": 1350423.3,
+        "mid": 1343841.3,
+        "after": 1350423.3
+      },
+      "webhook1": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingReference\":\"BR1796030664111606\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}",
+      "webhook2": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingReference\":\"BR1796030664111606\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}",
+      "statusAfter": "Failed"
+    },
+    {
+      "caseId": "T9",
+      "br": "BR1796030684525878",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "Parallel webhooks not 5xx",
+          "status": "PASS",
+          "actual": "h1=200 h2=200"
+        },
+        {
+          "name": "Wallet restored once (±5)",
+          "status": "PASS",
+          "actual": "before=1350423.3 mid=1349782.8 after=1350423.3"
+        },
+        {
+          "name": "DB Q7 refunds=1",
+          "status": "NOT TESTED",
+          "actual": "run Q7 for BR1796030684525878"
+        }
+      ],
+      "wallet": {
+        "before": 1350423.3,
+        "mid": 1349782.8,
+        "after": 1350423.3
+      },
+      "statusAfter": "Failed",
+      "webhook1": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingId\":\"6364\",\"bookingReference\":\"BR1796030684525878\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}",
+      "webhook2": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingId\":\"6364\",\"bookingReference\":\"BR1796030684525878\",\"_meta\":{\"correlation_id\":\"4135d5a7-8d7b-4b71-ad74-cd9a0763576f\"}}"
+    }
+  ]
+}

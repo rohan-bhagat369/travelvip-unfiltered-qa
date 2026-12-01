@@ -1,30 +1,39 @@
 /**
  * Live book parity: Hotel + Cab + Flight on Node vs Canary.
+ * Creds: root .env (api-staging partner) preferred; Postman env as fallback.
+ * Node base defaults to https://dev-nova-api.travelvip.ai (not .env BASE_URL).
  * Usage: node other/_scratch/nova-live-book-compare.mjs
  */
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
+dotenv.config({ path: path.join(ROOT, '.env') });
 const POSTMAN_ENV = path.join(
   process.env.USERPROFILE || '',
   '.cursor/projects/d-Travel-VIP-API-Automation/attachments/9d27dee5-d0e7-4eb0-8b3a-c34ea217457a/nova-api_dev.json',
 );
 
-const env = {};
-{
+const pm = {};
+if (fs.existsSync(POSTMAN_ENV)) {
   const j = JSON.parse(fs.readFileSync(POSTMAN_ENV, 'utf8'));
-  for (const v of j.environments[0].variables) env[v.name] = v.value ?? v.initialValue ?? '';
+  for (const v of j.environments[0].variables) pm[v.name] = v.value ?? v.initialValue ?? '';
 }
-const PARTNER_ID = env.partner_id || 'vgm';
-const PARTNER_SECRET = env.partner_secret;
-const SIGNING_KEY = env.signing_key;
-const TIER_ID = Number(env.tier_id || 10546901);
-const NODE = 'https://dev-nova-api.travelvip.ai';
-const LEGACY = 'https://canary-api.travelvip.ai';
+const PARTNER_ID = process.env.PARTNER_ID || pm.partner_id || 'vgm';
+const PARTNER_SECRET = process.env.PARTNER_SECRET || pm.partner_secret;
+const SIGNING_KEY = process.env.SIGNING_KEY || pm.signing_key;
+const TIER_ID = Number(process.env.TIER_ID || pm.tier_id || 10546901);
+const NODE = process.env.NODE_BASE || 'https://dev-nova-api.travelvip.ai';
+const LEGACY = process.env.LEGACY_BASE || 'https://canary-api.travelvip.ai';
+
+if (!PARTNER_SECRET || !SIGNING_KEY) {
+  console.error('Missing PARTNER_SECRET / SIGNING_KEY (.env staging or Postman fallback)');
+  process.exit(1);
+}
 
 const PAN = { panCardNumber: 'EUIPB1672M', panCardName: 'Rohan Bhagat' };
 const GST = {
@@ -686,26 +695,54 @@ async function main() {
   console.log('NODE', NODE);
   console.log('LEGACY', LEGACY);
 
+  const nodeOnly = process.env.NODE_ONLY === '1';
   const legacyAuth = await authHop(LEGACY);
   const nodeAuthRaw = await authHop(NODE);
   const nodeAuth = {
     ...nodeAuthRaw,
     authToken: nodeAuthRaw.ok ? nodeAuthRaw.authToken : legacyAuth.authToken,
   };
-  const authNote = nodeAuthRaw.ok
+  let authNote = nodeAuthRaw.ok
     ? 'native'
     : `fallback_legacy_jwt (node session ${nodeAuthRaw.sessionStatus}: ${nodeAuthRaw.sessionMsg})`;
+  if (!legacyAuth.ok && nodeAuthRaw.ok) {
+    authNote += ' · canary_auth_skipped';
+  }
   console.log('Auth legacy', legacyAuth.sessionStatus, '| node', nodeAuthRaw.sessionStatus, authNote);
-  if (!legacyAuth.ok || !nodeAuth.access || !nodeAuth.authToken) {
-    console.error('Auth blocked');
+  if (!nodeAuth.access || !nodeAuth.authToken) {
+    console.error('Auth blocked — Node session required');
     process.exit(2);
   }
+  if (!legacyAuth.ok && !nodeOnly) {
+    console.warn('WARN: Canary auth failed — continuing Node-only live books (set NODE_ONLY=1 to silence)');
+  }
 
-  const hotelLegacy = await bookHotel('CANARY', LEGACY, legacyAuth);
+  const skipSide = (label, reason) => ({
+    product: label.toLowerCase().includes('hotel')
+      ? 'hotel'
+      : label.toLowerCase().includes('cab')
+        ? 'cab'
+        : 'flight',
+    label,
+    base: LEGACY,
+    ok: false,
+    skipped: true,
+    error: reason,
+    br: null,
+    finalStatus: null,
+  });
+
+  const hotelLegacy = legacyAuth.ok
+    ? await bookHotel('CANARY', LEGACY, legacyAuth)
+    : skipSide('CANARY_HOTEL', 'SKIPPED_CANARY_AUTH');
   const hotelNode = await bookHotel('NODE', NODE, nodeAuth);
-  const cabLegacy = await bookCab('CANARY', LEGACY, legacyAuth);
+  const cabLegacy = legacyAuth.ok
+    ? await bookCab('CANARY', LEGACY, legacyAuth)
+    : skipSide('CANARY_CAB', 'SKIPPED_CANARY_AUTH');
   const cabNode = await bookCab('NODE', NODE, nodeAuth);
-  const flightLegacy = await bookFlight('CANARY', LEGACY, legacyAuth);
+  const flightLegacy = legacyAuth.ok
+    ? await bookFlight('CANARY', LEGACY, legacyAuth)
+    : skipSide('CANARY_FLIGHT', 'SKIPPED_CANARY_AUTH');
   const flightNode = await bookFlight('NODE', NODE, nodeAuth);
 
   const pairs = [

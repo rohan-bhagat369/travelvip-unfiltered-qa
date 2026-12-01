@@ -1,0 +1,1608 @@
+{
+  "S-same-od": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "DEL",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-bad-iata": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_AIRPORT",
+    "message": "Unknown airport code: XQZ",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "XQZ",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-lowercase-iata": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 200,
+    "code": null,
+    "message": null,
+    "state": "INPROGRESS",
+    "options": 50,
+    "codes": [
+      "422R",
+      "402T"
+    ],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "del",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-past-date": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2026-11-01"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-date-bad-format": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "15-12-2026"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-date-400d": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-12-31"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-adults-0": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 0,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-adults-10": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 10,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-adults-string": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": "1",
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-infants-gt-adults": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 2
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-children-neg": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": -1,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-cabin-bad": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_REQUEST",
+    "message": "Unsupported cabinClass: CABIN_X",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "CABIN_X",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-fareType-bad": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_FARE_TYPE",
+    "message": "Unsupported fareType: GARBAGE. Supported: student, flexi_cancel, defence, NORMAL, senior_citizen, SME, corporate",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "GARBAGE"
+    }
+  },
+  "S-journeyType-bad": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONEWAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-multicity": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        },
+        {
+          "origin": "BOM",
+          "destination": "DXB",
+          "date": "2027-03-09"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "MULTI_CITY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-rt-one-leg": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ROUND_TRIP",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-rt-return-before": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        },
+        {
+          "origin": "BOM",
+          "destination": "DEL",
+          "date": "2026-12-10"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ROUND_TRIP",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-html-dest": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_AIRPORT",
+    "message": "Invalid airport code: <B>BOM</B>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "<b>BOM</b>",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-empty-body": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {}
+  },
+  "S-omit-itinerary": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight search. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "S-selection-unknown-id": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "selection is supported only for ROUND_TRIP journeyType.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "AUTH-no-bearer": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 403,
+    "code": "INVALID_PARTNER_KEY",
+    "message": "Invalid or missing partner key",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "AUTH-garbage-bearer": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 403,
+    "code": "INVALID_PARTNER_KEY",
+    "message": "Invalid or missing partner key",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "BOM",
+          "date": "2027-03-02"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ONE_WAY",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": []
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "details-empty-ids": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "ONE_WAY requires exactly 1 selectedSearchId.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": []
+      }
+    }
+  },
+  "details-unknown-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_00000000000000000000000000000000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      }
+    }
+  },
+  "details-html-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: <script>alert(1)</script>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "<script>alert(1)</script>"
+        ]
+      }
+    }
+  },
+  "details-comma-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_839c797db7b2473aaeea45d4a0266251,",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251,"
+        ]
+      }
+    }
+  },
+  "fareRules-empty-ids": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for fare rules. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": []
+      }
+    }
+  },
+  "fareRules-unknown-id": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_00000000000000000000000000000000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      }
+    }
+  },
+  "fareRules-html-id": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: <script>alert(1)</script>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "<script>alert(1)</script>"
+        ]
+      }
+    }
+  },
+  "fareRules-comma-id": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_839c797db7b2473aaeea45d4a0266251,",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251,"
+        ]
+      }
+    }
+  },
+  "pricing-empty-ids": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": []
+      }
+    }
+  },
+  "pricing-unknown-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_00000000000000000000000000000000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_00000000000000000000000000000000"
+        ]
+      }
+    }
+  },
+  "pricing-html-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: <script>alert(1)</script>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "<script>alert(1)</script>"
+        ]
+      }
+    }
+  },
+  "pricing-comma-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_839c797db7b2473aaeea45d4a0266251,",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251,"
+        ]
+      }
+    }
+  },
+  "pricing-ow-id-as-RT": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251"
+        ]
+      }
+    }
+  },
+  "pricing-dup-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251",
+          "srch_839c797db7b2473aaeea45d4a0266251"
+        ]
+      }
+    }
+  },
+  "pricing-bad-journeyType": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONEWAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251"
+        ]
+      }
+    }
+  },
+  "details-omit-journeyType": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_REQUEST",
+    "message": "Request validation failed.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251"
+        ]
+      }
+    }
+  },
+  "XTIER-details-merged-id-in-TBO-session": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 200,
+    "code": null,
+    "message": null,
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251"
+        ]
+      }
+    }
+  },
+  "XTIER-pricing-merged-id-in-Riya8-session": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 200,
+    "code": null,
+    "message": null,
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_839c797db7b2473aaeea45d4a0266251"
+        ]
+      }
+    }
+  },
+  "pricing-RT-onward-only": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight pricing. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_aa039174ee9f4997a2187c7bb808cff1"
+        ]
+      }
+    }
+  },
+  "pricing-RT-swapped-order": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "Selected flights are out of order: position 1 must be the ONWARD leg.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7b3b585858344ac1b3c58c93fb6c0e52",
+          "srch_aa039174ee9f4997a2187c7bb808cff1"
+        ]
+      }
+    }
+  },
+  "pricing-OW-with-return-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "Selected options do not belong to the requested journeyType.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7b3b585858344ac1b3c58c93fb6c0e52"
+        ]
+      }
+    }
+  },
+  "pricing-RT-two-onward-ids": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "ROUND_TRIP requires one ONWARD and one RETURN option.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_aa039174ee9f4997a2187c7bb808cff1",
+          "srch_9e152e22759344ac840f3ec1497e713f"
+        ]
+      }
+    }
+  },
+  "SEL-search-two-onward-ids": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 400,
+    "code": "INVALID_SELECTION",
+    "message": "search supports only a single selected searchId.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "DXB",
+          "date": "2027-03-02"
+        },
+        {
+          "origin": "DXB",
+          "destination": "DEL",
+          "date": "2027-03-09"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ROUND_TRIP",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": [
+          "srch_aa039174ee9f4997a2187c7bb808cff1",
+          "srch_9e152e22759344ac840f3ec1497e713f"
+        ]
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "SEL-search-return-id-as-onward": {
+    "path": "/v1/flights/search",
+    "query": "lang=en&currency=INR&page=0&perpage=50&sortby=fare,asc",
+    "http": 200,
+    "code": null,
+    "message": null,
+    "state": "COMPLETE",
+    "options": 55,
+    "codes": [
+      "402T"
+    ],
+    "request": {
+      "itinerary": [
+        {
+          "origin": "DEL",
+          "destination": "DXB",
+          "date": "2027-03-02"
+        },
+        {
+          "origin": "DXB",
+          "destination": "DEL",
+          "date": "2027-03-09"
+        }
+      ],
+      "travellers": {
+        "adults": 1,
+        "children": 0,
+        "infants": 0
+      },
+      "cabinClass": "ECONOMY",
+      "journeyType": "ROUND_TRIP",
+      "currency": "INR",
+      "language": "en",
+      "preferences": {
+        "airlines": [],
+        "maxStops": null,
+        "refundableOnly": false
+      },
+      "appliedFilters": {},
+      "selection": {
+        "selectedSearchIds": [
+          "srch_7b3b585858344ac1b3c58c93fb6c0e52"
+        ]
+      },
+      "fareType": "NORMAL"
+    }
+  },
+  "pricing-RT-mixed-TBO-onward-Riya-return": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_COMBINATION",
+    "message": "Selected flights come from different searches and cannot be booked together. Select onward and return from the same fare type.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_aa039174ee9f4997a2187c7bb808cff1",
+          "srch_fa2adb178ef14ca1b8e443f849435131"
+        ]
+      }
+    }
+  },
+  "fareRules-RT-mixed-vendors": {
+    "path": "/v1/flights/fareRules",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_COMBINATION",
+    "message": "Selected flights come from different searches and cannot be booked together. Select onward and return from the same fare type.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_aa039174ee9f4997a2187c7bb808cff1",
+          "srch_fa2adb178ef14ca1b8e443f849435131"
+        ]
+      }
+    }
+  },
+  "details-RT-mixed-vendors": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_COMBINATION",
+    "message": "Selected flights come from different searches and cannot be booked together. Select onward and return from the same fare type.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ROUND_TRIP",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_aa039174ee9f4997a2187c7bb808cff1",
+          "srch_fa2adb178ef14ca1b8e443f849435131"
+        ]
+      }
+    }
+  },
+  "EXP-details-expired-id": {
+    "path": "/v1/flights/details",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_627d7ab39fa34733b2bdd901d93b5268",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_627d7ab39fa34733b2bdd901d93b5268"
+        ]
+      }
+    }
+  },
+  "EXP-pricing-expired-id": {
+    "path": "/v1/flights/pricing",
+    "query": "lang=en&currency=INR",
+    "http": 404,
+    "code": "SEARCH_ID_NOT_FOUND",
+    "message": "No cached search context found for searchId: srch_627d7ab39fa34733b2bdd901d93b5268",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "journeyType": "ONE_WAY",
+      "selection": {
+        "selectedSearchIds": [
+          "srch_627d7ab39fa34733b2bdd901d93b5268"
+        ]
+      }
+    }
+  },
+  "EXP-ssr-expired-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "PRICE_ID_NOT_FOUND",
+    "message": "No cached pricing context found for priceId: price_dc01ae311c164259a0d212b06d1253e2",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": "price_dc01ae311c164259a0d212b06d1253e2"
+    }
+  },
+  "EXP-seatmap-expired-context": {
+    "path": "/v1/flights/seatmap",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VENDOR_UNAVAILABLE",
+    "message": "Flight provider is temporarily unavailable.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "currency": "INR",
+      "requestReference": "6ZRw60l04RNqT91A495M+m8lLORq7QgMGTZah/LK020iShYVruWGsFLZOHgIFJEHfEmSKpGfp/8YakxGrJdVYEZ7zXpFEiKMSBVQtxuaMEZW5bPaA2TJ7XIln4xxR03SK2t6zQGVQsJhuPVTcexGWnJK+qQJR4ESWCWCMYy2wrWqNJdz5fQcnR6bCblEMSO0m6v58m+w5th7P+yS124oN6D9AN3J2ppobmCyNt62upiV1+SUsuJB0UuzY1yF/zr9oxnA+mIe1frDphPvFN2RgNAFP+68B12a/v+riRc/jGZwM55i7LAw4FIxttM3g1C6ePAc0TrVikM5Fpa9SmQls5m7THPZF7kHKQ4Bad/2UcJqbfWMnv4Q5dZrSaM0h6Z7nrALCdHeL2k7kpIykaysikeC2NjVp14aJTdPXvKCxL2AkIUE3YfEMp93L+ah3aN1fkXbqmCDxd0PZHZ41ApB5SrpfvrLQH26+8CULf0YKcrnGWIAZ0redNQxNvP3WQa4fVb4RUtXLkCmWNRWwI6inw/Wbrx3WQwA9im6r1Rywskz0SORAui6pAH4Cun/cWItAJPBNot4lgXhLvxZ5yiWZg1MP+KNkwEK/8QdrUKgvgF57OzoZ5To/QK46h+hrbS/A9gOpB7Whw0YOXiSiJ5eB599Nl/FJaCAKRScCQo/x/uT3hroNQRi/KqqFN7Rl+fHOKu8cu9MU/dRjRnqJXAnv/DkIRAOlq7yjlW+trx07xH2SSaVLVUPCWn4JMf0xbaQwCpsy/huqlub2AlR9hEmzk5gdY2kDyB0lx8KFlc78snhwu4QfZ6+e01qFabCEpMRrqLW+o8o6xnRxr8QwO4hNoiOFmprxEmQIxVF/IdT4SJwHl4HJL28qnW/JYCNmdvEfAO6Vs3e8uj9WxAy6SGwNYqdqJQYRSlHP1yIuses7tWYzMmU2djAldo1+sk3CMYm0iLR1Dn6Y6ZmzTozLsovW6DcFuRAPqPAIfYFrEUHJ5grU5KU0oysesN7nfb7+Wr2dOy1HvpFAin5J6JrsPXERy/hcqPK48nEuBdlEa116hzvoAK101cXDOZCbR84UXgOe1dWwiKk8rJa/eC5k5EcHzq8CW74juwFKqYKNWCWv8I000b7aB5h4ca9G5AYzt6whsmga0HCA2qTcJBBCSVhzOStBg/RzUxHGmiGMiE0/MCiSuIJV/V0vS4qeHBZM3x/doXZkNKu2t03pXqHCDpky1EipDebEtdwupMce9e3xkQxLOBJBtu63KWRK2eOakPWOQO9MJ3I2KMlgvXqS1ZpSVJpVXn/wHiYHTwpx1Va+XArLHYWzCE8hk2H6mgVKjHvKWcwoy8xiSonOp1PYkJq+wYVFfScsh8Bsw09FCxRcOc=",
+      "passengers": [
+        {
+          "paxRefNumber": "1",
+          "passengerType": 1,
+          "gender": "Male",
+          "title": "Mr",
+          "firstName": "Aggqa",
+          "lastName": "Nobook"
+        }
+      ]
+    }
+  },
+  "ssr-empty-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight SSR. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": ""
+    }
+  },
+  "ssr-unknown-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "PRICE_ID_NOT_FOUND",
+    "message": "No cached pricing context found for priceId: prc_does_not_exist_000",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": "prc_does_not_exist_000"
+    }
+  },
+  "ssr-html-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "PRICE_ID_NOT_FOUND",
+    "message": "No cached pricing context found for priceId: <b>x</b>",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "priceId": "<b>x</b>"
+    }
+  },
+  "ssr-omit-priceId": {
+    "path": "/v1/flights/ssr",
+    "query": "currency=INR&lang=en",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight SSR. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {}
+  },
+  "seatmap-omit-requestReference": {
+    "path": "/v1/flights/seatmap",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight seat map. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "currency": "INR",
+      "passengers": [
+        {
+          "paxRefNumber": "1",
+          "passengerType": 1,
+          "gender": "Male",
+          "title": "Mr",
+          "firstName": "Aggqa",
+          "lastName": "Nobook"
+        }
+      ]
+    }
+  },
+  "seatmap-garbage-requestReference": {
+    "path": "/v1/flights/seatmap",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_BOOKING_CONTEXT",
+    "message": "Invalid bookingContext provided.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "currency": "INR",
+      "requestReference": "not-a-context,",
+      "passengers": [
+        {
+          "paxRefNumber": "1",
+          "passengerType": 1,
+          "gender": "Male",
+          "title": "Mr",
+          "firstName": "Aggqa",
+          "lastName": "Nobook"
+        }
+      ]
+    }
+  },
+  "seatmap-empty-passengers": {
+    "path": "/v1/flights/seatmap",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid request payload for flight seat map. Please fix the listed errors and retry.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "currency": "INR",
+      "requestReference": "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",
+      "passengers": []
+    }
+  },
+  "seatmap-html-name": {
+    "path": "/v1/flights/seatmap",
+    "query": "lang=en&currency=INR",
+    "http": 400,
+    "code": "INVALID_REQUEST",
+    "message": "Request validation failed.",
+    "state": null,
+    "options": 0,
+    "codes": [],
+    "request": {
+      "currency": "INR",
+      "requestReference": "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",
+      "passengers": [
+        {
+          "paxRefNumber": "1",
+          "passengerType": 1,
+          "gender": "Male",
+          "title": "Mr",
+          "firstName": "<script>x</script>",
+          "lastName": "Nobook"
+        }
+      ]
+    }
+  }
+}

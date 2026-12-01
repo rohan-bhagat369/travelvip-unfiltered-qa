@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-25T09:28:25.963Z",
+  "at": "2026-11-27T06:24:03.838Z",
   "nodeBase": "https://dev-nova-api.travelvip.ai",
   "legacyBase": "https://canary-api.travelvip.ai",
   "partner": "vgm",
@@ -17,10 +17,10 @@
   },
   "counts": {
     "total": 43,
-    "pass": 38,
+    "pass": 36,
     "warn": 1,
-    "diff": 1,
-    "skipped": 3
+    "diff": 2,
+    "skipped": 4
   },
   "results": [
     {
@@ -33,7 +33,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 356,
+        "ms": 304,
         "topKeys": [
           "status",
           "result",
@@ -46,7 +46,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 106,
+        "ms": 109,
         "topKeys": [
           "status",
           "result",
@@ -61,7 +61,7 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":0,\"result\":[{\"airportCode\":\"BOM\",\"airportName\":\"Chhatrapati Shivaji Maharaj International Airport\",\"city\":\"Mumbai\",\"country\":\"India\",\"aiportCodeCity\":null,\"preOrderEnabled\":null,\"latitude\":\"19.0886993408\",\"long",
+        "legacy": "{\"status\":0,\"result\":[{\"airportCode\":\"BOM\",\"airportName\":\"Chhatrapati Shivaji Maharaj International Airport\",\"city\":\"Mumbai\",\"country\":\"India\",\"aiportCodeCity\":\"BOM - Mumbai\",\"preOrderEnabled\":1,\"latitude\":\"19.0886993408",
         "node": "{\"status\":0,\"result\":[{\"airportCode\":\"BOM\",\"airportName\":\"Chhatrapati Shivaji Maharaj International Airport\",\"city\":\"Mumbai\",\"country\":\"India\",\"aiportCodeCity\":null,\"preOrderEnabled\":null,\"latitude\":\"19.0886993408\",\"long"
       }
     },
@@ -75,7 +75,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 215,
+        "ms": 160,
         "topKeys": [
           "status",
           "results",
@@ -87,7 +87,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 117,
+        "ms": 104,
         "topKeys": [
           "status",
           "results",
@@ -123,56 +123,34 @@
       ],
       "note": "live_dates",
       "legacy": {
-        "status": 200,
-        "ok": true,
-        "ms": 377,
+        "status": 400,
+        "ok": false,
+        "ms": 161,
         "topKeys": [
-          "journeyType",
-          "tripType",
-          "currency",
-          "currencyConversion",
-          "progress",
-          "timingReference",
-          "selection",
-          "results",
-          "totalResults",
-          "filters",
-          "sorts",
-          "cacheTimeStamp",
+          "error",
           "_meta"
         ],
-        "errorCode": null,
-        "errorMessage": null
+        "errorCode": "NO_FLIGHTS_FOUND",
+        "errorMessage": "No flights available for given criteria"
       },
       "node": {
-        "status": 200,
-        "ok": true,
-        "ms": 274,
+        "status": 400,
+        "ok": false,
+        "ms": 141,
         "topKeys": [
-          "journeyType",
-          "tripType",
-          "currency",
-          "currencyConversion",
-          "progress",
-          "timingReference",
-          "selection",
-          "results",
-          "totalResults",
-          "filters",
-          "sorts",
-          "cacheTimeStamp",
+          "error",
           "_meta"
         ],
-        "errorCode": null,
-        "errorMessage": null
+        "errorCode": "NO_FLIGHTS_FOUND",
+        "errorMessage": "No flights available for given criteria"
       },
       "statusMatch": true,
       "codeMatch": true,
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"journeyType\":\"ONE_WAY\",\"tripType\":\"domestic\",\"currency\":\"INR\",\"currencyConversion\":{\"source\":\"INR\",\"destination\":\"INR\",\"rate\":1},\"progress\":{\"partial\":false,\"state\":\"COMPLETE\",\"pollAfterMs\":0,\"message\":null,\"lanesTotal",
-        "node": "{\"journeyType\":\"ONE_WAY\",\"tripType\":\"domestic\",\"currency\":\"INR\",\"currencyConversion\":{\"source\":\"INR\",\"destination\":\"INR\",\"rate\":1},\"progress\":{\"partial\":false,\"state\":\"COMPLETE\",\"pollAfterMs\":0,\"message\":null,\"lanesTotal"
+        "legacy": "{\"error\":{\"code\":\"NO_FLIGHTS_FOUND\",\"message\":\"No flights available for given criteria\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:06Z\",\"request_id\":\"full-1795760586277-07o1f\"},\"_meta\":{\"correlation_id\":\"full-179576058",
+        "node": "{\"error\":{\"code\":\"NO_FLIGHTS_FOUND\",\"message\":\"No flights available for given criteria\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:06Z\",\"request_id\":\"full-1795760586438-4rwca\"},\"_meta\":{\"correlation_id\":\"full-179576058"
       }
     },
     {
@@ -184,51 +162,9 @@
         "journeyType",
         "selection"
       ],
-      "note": "chained_from_node_search",
-      "legacy": {
-        "status": 200,
-        "ok": true,
-        "ms": 365,
-        "topKeys": [
-          "journeyType",
-          "tripType",
-          "timingReference",
-          "selection",
-          "pricing",
-          "currencyConversion",
-          "passengerOptions",
-          "itinerary",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "node": {
-        "status": 200,
-        "ok": true,
-        "ms": 143,
-        "topKeys": [
-          "journeyType",
-          "tripType",
-          "timingReference",
-          "selection",
-          "pricing",
-          "currencyConversion",
-          "passengerOptions",
-          "itinerary",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"journeyType\":\"ONE_WAY\",\"tripType\":\"domestic\",\"timingReference\":\"/BKbgqJBOdpkEBf4ToboS6SKSGkulYV6MB8q0Jm4esDjDENona73k2zDscFvmF+EGHlVjjhYUZkEY1Fnm2GGPEzNM9xVjcUSEGD4ej+ooPnfB/nYu5vzpJIUsR5lQHWBTJbcKcP89Gs6TPcgtG7Q44XS8i",
-        "node": "{\"journeyType\":\"ONE_WAY\",\"tripType\":\"domestic\",\"timingReference\":\"IzNgIE0BU1eLOzorDUsZALyjMIJB0o4R87vG2HDO0/7qkaUzrLBfCrquusPxoa4t82F7jI3aV8DZdnnEy3VXSWCLFwhK2Q4Cf7tKR5iDoTuagKjD2PTkwWfdGwU09TAgUcfAMtoIFW3Osla/obyD/rjvbM"
-      }
+      "note": "collection_sample",
+      "status": "SKIPPED",
+      "skipReason": "no_flight_searchId (node search empty/failed)"
     },
     {
       "id": "Flight > Flight Fare Rules",
@@ -239,49 +175,9 @@
         "journeyType",
         "selection"
       ],
-      "note": "chained_from_node_search",
-      "legacy": {
-        "status": 200,
-        "ok": true,
-        "ms": 4884,
-        "topKeys": [
-          "journeyType",
-          "tripType",
-          "timingReference",
-          "selection",
-          "fareRules",
-          "cancellationPolicies",
-          "reschedulePolicies",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "node": {
-        "status": 200,
-        "ok": true,
-        "ms": 268,
-        "topKeys": [
-          "journeyType",
-          "tripType",
-          "timingReference",
-          "selection",
-          "fareRules",
-          "cancellationPolicies",
-          "reschedulePolicies",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"journeyType\":\"ONE_WAY\",\"tripType\":\"domestic\",\"timingReference\":\"TUK0flxwkLVXn2YC5iEVnrDVVcs82nY7TsjgJQLTdA1WWp1VRVTnX088E2MaIS3MITUTQCjKm/o6aCeDoUUhMWRwGPVd3482SoHgEEiaOm5CfIdTFlaC+Pfv9SM0Ofv0eiSsVCLVzCXQ8glGies8ECPZlb",
-        "node": "{\"journeyType\":\"ONE_WAY\",\"tripType\":\"domestic\",\"timingReference\":\"QJo9epqMS0X0we/ie9nZZsF8DoO/Q6ZmpbZIUTZontLphJj1TLWKYYu7nWQK9bf228qywO6ty6PXtdhD+MODE9rtKvc0GCYB+9LLhpg1ZnuVxjqlOdJqTYQB8lvBEM2sIM9Q9y/8A2S1dhVDv9zwUa51Pt"
-      }
+      "note": "collection_sample",
+      "status": "SKIPPED",
+      "skipReason": "no_flight_searchId (node search empty/failed)"
     },
     {
       "id": "Flight > Flight Pricing",
@@ -292,79 +188,9 @@
         "journeyType",
         "selection"
       ],
-      "note": "chained_from_node_search",
-      "legacy": {
-        "status": 200,
-        "ok": true,
-        "ms": 312,
-        "topKeys": [
-          "priceId",
-          "timingReference",
-          "journeyType",
-          "tripType",
-          "fareType",
-          "passportType",
-          "addGstInfo",
-          "selection",
-          "expiresAt",
-          "pricing",
-          "currencyConversion",
-          "gstBreakup",
-          "cancellationFee",
-          "itinerary",
-          "passengerOptions",
-          "descriptions",
-          "notices",
-          "priceChange",
-          "capabilities",
-          "bookingContext",
-          "vpricingReference",
-          "refreshToken",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "node": {
-        "status": 200,
-        "ok": true,
-        "ms": 136,
-        "topKeys": [
-          "priceId",
-          "timingReference",
-          "journeyType",
-          "tripType",
-          "fareType",
-          "passportType",
-          "addGstInfo",
-          "selection",
-          "expiresAt",
-          "pricing",
-          "currencyConversion",
-          "gstBreakup",
-          "cancellationFee",
-          "itinerary",
-          "passengerOptions",
-          "descriptions",
-          "notices",
-          "priceChange",
-          "capabilities",
-          "bookingContext",
-          "vpricingReference",
-          "refreshToken",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"priceId\":\"price_8072dade52654764b67d2304e9cdefc4\",\"timingReference\":\"EyepRwsy2cMeBzL+SZtjH6SKSGkulYV6MB8q0Jm4esA9y+1auorPKelJR+bO/vCwyR1XECCMdnsps2z0qTboxNPZh6b7F+Cctavukd8IdXSNwdOotJU5CKjHDmuTksw3ySF2n3fXhGwSY7vrOcPH4",
-        "node": "{\"priceId\":\"price_8072dade52654764b67d2304e9cdefc4\",\"timingReference\":\"IN9LuAbpzSM2lgI6PIxeMdnbilsl6eKXSR3R4VleDuYjrkyFj6ce6fE+Pr+utMrM82F7jI3aV8DZdnnEy3VXSWCLFwhK2Q4Cf7tKR5iDoTuagKjD2PTkwWfdGwU09TAgUcfAMtoIFW3Osla/obyD/"
-      }
+      "note": "collection_sample",
+      "status": "SKIPPED",
+      "skipReason": "no_flight_searchId (node search empty/failed)"
     },
     {
       "id": "Flight > City Search",
@@ -376,7 +202,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 223,
+        "ms": 118,
         "topKeys": [
           "status",
           "results",
@@ -388,7 +214,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 116,
+        "ms": 90,
         "topKeys": [
           "status",
           "results",
@@ -414,55 +240,9 @@
       "requestKeys": [
         "priceId"
       ],
-      "note": "chained_priceId",
-      "legacy": {
-        "status": 200,
-        "ok": true,
-        "ms": 224,
-        "topKeys": [
-          "priceId",
-          "timingReference",
-          "journeyType",
-          "tripType",
-          "expiresAt",
-          "currencyConversion",
-          "meal",
-          "baggage",
-          "MultipleBaggageAllowed",
-          "MultipleMealsAllowed",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "node": {
-        "status": 200,
-        "ok": true,
-        "ms": 188,
-        "topKeys": [
-          "priceId",
-          "timingReference",
-          "journeyType",
-          "tripType",
-          "expiresAt",
-          "currencyConversion",
-          "meal",
-          "baggage",
-          "MultipleBaggageAllowed",
-          "MultipleMealsAllowed",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"priceId\":\"price_8072dade52654764b67d2304e9cdefc4\",\"timingReference\":\"QWBVcHeDYFfK/mHQOxvn+Pw0DzjH1k54hkaGmhx4/oUjHFxYOfewbofI39kPvecivU6OHytKZtDnskYdxXylQ3u4t88qmRz41jQVF/lcaY4HFz0gsKdSl8PcrVSGgjelHvmIxRASm1/vef+PD848V",
-        "node": "{\"priceId\":\"price_8072dade52654764b67d2304e9cdefc4\",\"timingReference\":\"WSgQJNeIZYBAFh0dkMjvDBKR6GXgU908l37fQD9bRFcjHFxYOfewbofI39kPvecivU6OHytKZtDnskYdxXylQ3u4t88qmRz41jQVF/lcaY4HFz0gsKdSl8PcrVSGgjelHvmIxRASm1/vef+PD848V"
-      }
+      "note": "collection_sample",
+      "status": "SKIPPED",
+      "skipReason": "no_flight_searchId_for_ssr"
     },
     {
       "id": "Flight > Flight SeatMap",
@@ -478,32 +258,32 @@
       "legacy": {
         "status": 400,
         "ok": false,
-        "ms": 209,
+        "ms": 1695,
         "topKeys": [
           "error",
           "_meta"
         ],
-        "errorCode": "INVALID_BOOKING_CONTEXT",
-        "errorMessage": "Invalid bookingContext provided."
+        "errorCode": "VENDOR_UNAVAILABLE",
+        "errorMessage": "Flight provider is temporarily unavailable."
       },
       "node": {
         "status": 400,
         "ok": false,
-        "ms": 104,
+        "ms": 1096,
         "topKeys": [
           "error",
           "_meta"
         ],
-        "errorCode": "INVALID_BOOKING_CONTEXT",
-        "errorMessage": "Invalid bookingContext provided."
+        "errorCode": "VENDOR_UNAVAILABLE",
+        "errorMessage": "Flight provider is temporarily unavailable."
       },
       "statusMatch": true,
       "codeMatch": true,
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"INVALID_BOOKING_CONTEXT\",\"message\":\"Invalid bookingContext provided.\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:22Z\",\"request_id\":\"full-1795598842258-de3e0\"},\"_meta\":{\"correlation_id\":\"full-179559884",
-        "node": "{\"error\":{\"code\":\"INVALID_BOOKING_CONTEXT\",\"message\":\"Invalid bookingContext provided.\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:22Z\",\"request_id\":\"full-1795598842467-s0z0s\"},\"_meta\":{\"correlation_id\":\"full-179559884"
+        "legacy": "{\"error\":{\"code\":\"VENDOR_UNAVAILABLE\",\"message\":\"Flight provider is temporarily unavailable.\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:08Z\",\"request_id\":\"full-1795760586787-rbg4u\"},\"_meta\":{\"correlation_id\":\"full-179",
+        "node": "{\"error\":{\"code\":\"VENDOR_UNAVAILABLE\",\"message\":\"Flight provider is temporarily unavailable.\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:09Z\",\"request_id\":\"full-1795760588482-qhgdv\"},\"_meta\":{\"correlation_id\":\"full-179"
       }
     },
     {
@@ -522,8 +302,36 @@
         "data"
       ],
       "note": "collection_sample",
-      "status": "SKIPPED",
-      "skipReason": "destructive_book_skipped (set ALLOW_BOOK=1 to run)"
+      "legacy": {
+        "status": 400,
+        "ok": false,
+        "ms": 162,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "VALIDATION_ERROR",
+        "errorMessage": "Validation failed"
+      },
+      "node": {
+        "status": 400,
+        "ok": false,
+        "ms": 99,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "VALIDATION_ERROR",
+        "errorMessage": "Validation failed"
+      },
+      "statusMatch": true,
+      "codeMatch": true,
+      "shapeDiffs": [],
+      "verdict": "PASS",
+      "sample": {
+        "legacy": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'bookingReference' is invalid\"],\"timestamp\":\"2026-11-27T06:23:09Z\",\"request_id\":\"full-1795760589578-47tmt\"},\"_meta\":{\"correlation_id\":\"full-17",
+        "node": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'bookingReference' is invalid\"],\"timestamp\":\"2026-11-27T06:23:09Z\",\"request_id\":\"full-1795760589741-btfeu\"},\"_meta\":{\"correlation_id\":\"full-17"
+      }
     },
     {
       "id": "Flight > Fetch Flight Booking Status",
@@ -535,7 +343,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 595,
+        "ms": 299,
         "topKeys": [
           "status",
           "bookingResponse",
@@ -547,7 +355,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 148,
+        "ms": 91,
         "topKeys": [
           "status",
           "bookingResponse",
@@ -575,7 +383,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 324,
+        "ms": 152,
         "topKeys": [
           "status",
           "bookingResponse",
@@ -587,7 +395,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 109,
+        "ms": 108,
         "topKeys": [
           "status",
           "bookingResponse",
@@ -618,7 +426,7 @@
       "legacy": {
         "status": 404,
         "ok": false,
-        "ms": 225,
+        "ms": 135,
         "topKeys": [
           "error",
           "_meta"
@@ -629,7 +437,7 @@
       "node": {
         "status": 404,
         "ok": false,
-        "ms": 93,
+        "ms": 91,
         "topKeys": [
           "error",
           "_meta"
@@ -642,8 +450,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:23Z\",\"request_id\":\"full-1795598843747-4zn95\"},\"_meta\":{\"correlation_id\":\"full-1795598843747-eof6n\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:23Z\",\"request_id\":\"full-1795598843972-qjluq\"},\"_meta\":{\"correlation_id\":\"full-1795598843972-qy8uu\"}}"
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:10Z\",\"request_id\":\"full-1795760590490-f90up\"},\"_meta\":{\"correlation_id\":\"full-1795760590490-o8qcj\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:10Z\",\"request_id\":\"full-1795760590625-a0rj1\"},\"_meta\":{\"correlation_id\":\"full-1795760590625-6r2qo\"}}"
       }
     },
     {
@@ -656,7 +464,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 11282,
+        "ms": 9002,
         "topKeys": [
           "status",
           "totalCount",
@@ -671,7 +479,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 9309,
+        "ms": 10937,
         "topKeys": [
           "status",
           "totalCount",
@@ -688,8 +496,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":0,\"totalCount\":207,\"page\":1,\"perPage\":10,\"bookings\":[{\"bookingId\":\"BR1795418741978404\",\"status\":\"Confirmed\",\"tripType\":\"O\",\"bookingDate\":\"2026-11-23T07:25:41\",\"travelDate\":\"2026-12-15T05:45:00\",\"itinerary\":[{\"d",
-        "node": "{\"status\":0,\"totalCount\":207,\"page\":1,\"perPage\":10,\"bookings\":[{\"bookingId\":\"BR1795418741978404\",\"status\":\"Confirmed\",\"tripType\":\"O\",\"bookingDate\":\"2026-11-23T07:25:41\",\"travelDate\":\"2026-12-15T05:45:00\",\"itinerary\":[{\"d"
+        "legacy": "{\"status\":0,\"totalCount\":244,\"page\":1,\"perPage\":10,\"bookings\":[{\"bookingId\":\"BR1795694347587583\",\"status\":\"Confirmed\",\"tripType\":\"O\",\"bookingDate\":\"2026-11-26T17:29:07\",\"travelDate\":\"2026-12-24T06:25:00\",\"itinerary\":[{\"d",
+        "node": "{\"status\":0,\"totalCount\":244,\"page\":1,\"perPage\":10,\"bookings\":[{\"bookingId\":\"BR1795694347587583\",\"status\":\"Confirmed\",\"tripType\":\"O\",\"bookingDate\":\"2026-11-26T17:29:07\",\"travelDate\":\"2026-12-24T06:25:00\",\"itinerary\":[{\"d"
       }
     },
     {
@@ -702,7 +510,7 @@
       "legacy": {
         "status": 404,
         "ok": false,
-        "ms": 331,
+        "ms": 282,
         "topKeys": [
           "error",
           "_meta"
@@ -713,7 +521,7 @@
       "node": {
         "status": 404,
         "ok": false,
-        "ms": 80,
+        "ms": 97,
         "topKeys": [
           "error",
           "_meta"
@@ -726,8 +534,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:44Z\",\"request_id\":\"full-1795598864657-6dtl5\"},\"_meta\":{\"correlation_id\":\"full-1795598864657-ng8fz\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:44Z\",\"request_id\":\"full-1795598864988-sf0zf\"},\"_meta\":{\"correlation_id\":\"full-1795598864988-f7lqn\"}}"
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:30Z\",\"request_id\":\"full-1795760610656-06u2l\"},\"_meta\":{\"correlation_id\":\"full-1795760610656-ob08a\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:30Z\",\"request_id\":\"full-1795760610938-pe1vb\"},\"_meta\":{\"correlation_id\":\"full-1795760610938-v8jvy\"}}"
       }
     },
     {
@@ -743,7 +551,7 @@
       "legacy": {
         "status": 404,
         "ok": false,
-        "ms": 209,
+        "ms": 118,
         "topKeys": [
           "error",
           "_meta"
@@ -754,7 +562,7 @@
       "node": {
         "status": 404,
         "ok": false,
-        "ms": 80,
+        "ms": 95,
         "topKeys": [
           "error",
           "_meta"
@@ -767,8 +575,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:45Z\",\"request_id\":\"full-1795598865068-lqkud\"},\"_meta\":{\"correlation_id\":\"full-1795598865068-fo8ua\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:27:45Z\",\"request_id\":\"full-1795598865277-jckp3\"},\"_meta\":{\"correlation_id\":\"full-1795598865277-q5wb2\"}}"
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:30Z\",\"request_id\":\"full-1795760611035-et57w\"},\"_meta\":{\"correlation_id\":\"full-1795760611035-67kyj\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:23:30Z\",\"request_id\":\"full-1795760611153-dxvy7\"},\"_meta\":{\"correlation_id\":\"full-1795760611153-bbqob\"}}"
       }
     },
     {
@@ -784,7 +592,7 @@
       "legacy": {
         "status": 400,
         "ok": false,
-        "ms": 176,
+        "ms": 120,
         "topKeys": [
           "error",
           "_meta"
@@ -795,7 +603,7 @@
       "node": {
         "status": 400,
         "ok": false,
-        "ms": 78,
+        "ms": 103,
         "topKeys": [
           "error",
           "_meta"
@@ -808,8 +616,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid or missing action. Allowed values: PENALTY, CANCEL\",\"details\":\"Field 'action' must be one of: PENALTY, CANCEL\",\"timestamp\":\"2026-11-25T09:27:45Z\",\"request_id\":\"full-",
-        "node": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid or missing action. Allowed values: PENALTY, CANCEL\",\"details\":\"Field 'action' must be one of: PENALTY, CANCEL\",\"timestamp\":\"2026-11-25T09:27:45Z\",\"request_id\":\"full-"
+        "legacy": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid or missing action. Allowed values: PENALTY, CANCEL\",\"details\":\"Field 'action' must be one of: PENALTY, CANCEL\",\"timestamp\":\"2026-11-27T06:23:31Z\",\"request_id\":\"full-",
+        "node": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid or missing action. Allowed values: PENALTY, CANCEL\",\"details\":\"Field 'action' must be one of: PENALTY, CANCEL\",\"timestamp\":\"2026-11-27T06:23:31Z\",\"request_id\":\"full-"
       }
     },
     {
@@ -822,7 +630,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 214,
+        "ms": 146,
         "topKeys": [
           "content",
           "pageable",
@@ -831,7 +639,6 @@
           "first",
           "last",
           "empty",
-          "tripType",
           "_meta"
         ],
         "errorCode": null,
@@ -840,7 +647,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 115,
+        "ms": 124,
         "topKeys": [
           "content",
           "pageable",
@@ -857,8 +664,14 @@
       },
       "statusMatch": true,
       "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
+      "shapeDiffs": [
+        {
+          "path": "tripType",
+          "issue": "extra_in_node",
+          "node": "null"
+        }
+      ],
+      "verdict": "WARN",
       "sample": {
         "legacy": "{\"content\":[{\"type\":\"CITY\",\"title\":\"Mumbai\",\"city\":null,\"state\":\"Maharashtra\",\"country\":\"India\",\"address\":null,\"entityId\":\"357389:IN\",\"latitude\":\"19.075987\",\"longitude\":\"72.87766\",\"cityCountry\":null,\"lastUpdated\":null},{",
         "node": "{\"content\":[{\"type\":\"CITY\",\"title\":\"Mumbai\",\"city\":null,\"state\":\"Maharashtra\",\"country\":\"India\",\"address\":null,\"entityId\":\"357389:IN\",\"latitude\":\"19.075987\",\"longitude\":\"72.87766\",\"cityCountry\":null,\"lastUpdated\":null},{"
@@ -881,7 +694,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 1481,
+        "ms": 1492,
         "topKeys": [
           "page",
           "size",
@@ -891,7 +704,6 @@
           "availableResults",
           "last",
           "results",
-          "message",
           "currency",
           "fromCache",
           "cacheTimeStamp",
@@ -908,7 +720,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 7131,
+        "ms": 1422,
         "topKeys": [
           "page",
           "size",
@@ -933,23 +745,11 @@
       },
       "statusMatch": true,
       "codeMatch": true,
-      "shapeDiffs": [
-        {
-          "path": "message",
-          "issue": "missing_in_node",
-          "legacy": "string"
-        },
-        {
-          "path": "filters",
-          "issue": "type_mismatch",
-          "legacy": "null",
-          "node": "array"
-        }
-      ],
-      "verdict": "WARN",
+      "shapeDiffs": [],
+      "verdict": "PASS",
       "sample": {
-        "legacy": "{\"page\":0,\"size\":20,\"offset\":0,\"totalResults\":0,\"totalPages\":0,\"availableResults\":0,\"last\":true,\"results\":[],\"message\":\"No hotels found for this date range. Please try searching different dates.\",\"currency\":\"INR\",\"fromCa",
-        "node": "{\"page\":0,\"size\":20,\"offset\":0,\"totalResults\":499,\"totalPages\":25,\"availableResults\":499,\"last\":false,\"results\":[{\"id\":\"39624369\",\"name\":\"Sofitel Mumbai BKC Hotel\",\"address\":\"C-57, Bandra Kurla Complex\",\"distance\":null,\""
+        "legacy": "{\"page\":0,\"size\":20,\"offset\":0,\"totalResults\":513,\"totalPages\":26,\"availableResults\":513,\"last\":false,\"results\":[{\"id\":\"39624369\",\"name\":\"Sofitel Mumbai BKC Hotel\",\"address\":\"C-57, Bandra Kurla Complex\",\"distance\":null,\"",
+        "node": "{\"page\":0,\"size\":20,\"offset\":0,\"totalResults\":513,\"totalPages\":26,\"availableResults\":513,\"last\":false,\"results\":[{\"id\":\"39624369\",\"name\":\"Sofitel Mumbai BKC Hotel\",\"address\":\"C-57, Bandra Kurla Complex\",\"distance\":null,\""
       }
     },
     {
@@ -964,11 +764,11 @@
         "nationality",
         "rooms"
       ],
-      "note": "collection_entity",
+      "note": "chained_hotel_id",
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 2474,
+        "ms": 679,
         "topKeys": [
           "page",
           "size",
@@ -990,7 +790,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 145,
+        "ms": 469,
         "topKeys": [
           "page",
           "size",
@@ -1014,8 +814,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"page\":0,\"size\":1,\"totalResults\":0,\"totalPages\":0,\"availableResults\":0,\"results\":null,\"sorts\":[{\"name\":\"Price Low to High\",\"key\":\"price_ASC\"},{\"name\":\"Price High to Low\",\"key\":\"price_DESC\"}],\"fromCache\":false,\"cacheTime",
-        "node": "{\"page\":0,\"size\":1,\"totalResults\":0,\"totalPages\":0,\"availableResults\":0,\"results\":null,\"sorts\":[{\"name\":\"Price Low to High\",\"key\":\"price_ASC\"},{\"name\":\"Price High to Low\",\"key\":\"price_DESC\"}],\"fromCache\":false,\"cacheTime"
+        "legacy": "{\"page\":0,\"size\":1,\"totalResults\":1,\"totalPages\":1,\"availableResults\":1,\"results\":[{\"id\":\"39624369\",\"name\":\"Sofitel Mumbai BKC\",\"address\":\"C-57, Bandra Kurla Complex, Bandra East\",\"city\":\"Mumbai\",\"country\":\"India\",\"count",
+        "node": "{\"page\":0,\"size\":1,\"totalResults\":1,\"totalPages\":1,\"availableResults\":1,\"results\":[{\"id\":\"39624369\",\"name\":\"Sofitel Mumbai BKC\",\"address\":\"C-57, Bandra Kurla Complex, Bandra East\",\"city\":\"Mumbai\",\"country\":\"India\",\"count"
       }
     },
     {
@@ -1031,7 +831,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 274,
+        "ms": 211,
         "topKeys": [
           "code",
           "message",
@@ -1043,7 +843,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 131,
+        "ms": 196,
         "topKeys": [
           "code",
           "message",
@@ -1057,8 +857,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"code\":\"404\",\"message\":\"This room is no longer available\",\"_meta\":{\"correlation_id\":\"full-1795598877174-rvwrq\"}}",
-        "node": "{\"code\":\"404\",\"message\":\"This room is no longer available\",\"_meta\":{\"correlation_id\":\"full-1795598877448-cn1pb\"}}"
+        "legacy": "{\"code\":\"404\",\"message\":\"This room is no longer available\",\"_meta\":{\"correlation_id\":\"full-1795760615806-sht2m\"}}",
+        "node": "{\"code\":\"404\",\"message\":\"This room is no longer available\",\"_meta\":{\"correlation_id\":\"full-1795760616017-mvzna\"}}"
       }
     },
     {
@@ -1075,8 +875,36 @@
         "contact"
       ],
       "note": "collection_sample",
-      "status": "SKIPPED",
-      "skipReason": "destructive_book_skipped (set ALLOW_BOOK=1 to run)"
+      "legacy": {
+        "status": 400,
+        "ok": false,
+        "ms": 118,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "VALIDATION_ERROR",
+        "errorMessage": "Validation failed"
+      },
+      "node": {
+        "status": 400,
+        "ok": false,
+        "ms": 101,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "VALIDATION_ERROR",
+        "errorMessage": "Validation failed"
+      },
+      "statusMatch": true,
+      "codeMatch": true,
+      "shapeDiffs": [],
+      "verdict": "PASS",
+      "sample": {
+        "legacy": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'checkin' must not be in the past\"],\"timestamp\":\"2026-11-27T06:23:35Z\",\"request_id\":\"full-1795760616213-q76nb\"},\"_meta\":{\"correlation_id\":\"ful",
+        "node": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'checkin' must not be in the past\"],\"timestamp\":\"2026-11-27T06:23:36Z\",\"request_id\":\"full-1795760616332-8mro8\"},\"_meta\":{\"correlation_id\":\"ful"
+      }
     },
     {
       "id": "Hotel > Fetch Hotel Booking status",
@@ -1088,7 +916,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 195,
+        "ms": 132,
         "topKeys": [
           "status",
           "message",
@@ -1100,7 +928,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 95,
+        "ms": 113,
         "topKeys": [
           "status",
           "message",
@@ -1114,8 +942,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795598877579-nvx2o\"}}",
-        "node": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795598877774-tme25\"}}"
+        "legacy": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795760616433-2to9l\"}}",
+        "node": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795760616565-cciq5\"}}"
       }
     },
     {
@@ -1128,7 +956,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 192,
+        "ms": 118,
         "topKeys": [
           "status",
           "message",
@@ -1140,7 +968,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 74,
+        "ms": 89,
         "topKeys": [
           "status",
           "message",
@@ -1154,8 +982,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795598877869-02v00\"}}",
-        "node": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795598878061-5d8mx\"}}"
+        "legacy": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795760616678-wozyd\"}}",
+        "node": "{\"status\":404,\"message\":\"Booking not found\",\"_meta\":{\"correlation_id\":\"full-1795760616796-7ys3y\"}}"
       }
     },
     {
@@ -1168,7 +996,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 291,
+        "ms": 248,
         "topKeys": [
           "status",
           "totalCount",
@@ -1181,54 +1009,27 @@
         "errorMessage": null
       },
       "node": {
-        "status": 500,
-        "ok": false,
-        "ms": 99,
+        "status": 200,
+        "ok": true,
+        "ms": 173,
         "topKeys": [
           "status",
-          "info"
+          "totalCount",
+          "page",
+          "perPage",
+          "bookings",
+          "_meta"
         ],
         "errorCode": null,
         "errorMessage": null
       },
-      "statusMatch": false,
+      "statusMatch": true,
       "codeMatch": true,
-      "shapeDiffs": [
-        {
-          "path": "totalCount",
-          "issue": "missing_in_node",
-          "legacy": "number"
-        },
-        {
-          "path": "page",
-          "issue": "missing_in_node",
-          "legacy": "number"
-        },
-        {
-          "path": "perPage",
-          "issue": "missing_in_node",
-          "legacy": "number"
-        },
-        {
-          "path": "bookings",
-          "issue": "missing_in_node",
-          "legacy": "array"
-        },
-        {
-          "path": "_meta",
-          "issue": "missing_in_node",
-          "legacy": "object"
-        },
-        {
-          "path": "info",
-          "issue": "extra_in_node",
-          "node": "string"
-        }
-      ],
-      "verdict": "DIFF",
+      "shapeDiffs": [],
+      "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":0,\"totalCount\":135,\"page\":0,\"perPage\":10,\"bookings\":[{\"bookingId\":\"BR1795593272831470\",\"hotelName\":\"Hiltop Hotel\",\"hotelLocation\":\"43. Sir Pochkhanwala Road\",\"checkin\":\"2026-11-26\",\"checkout\":\"2026-11-27\",\"book",
-        "node": "{\"status\":500,\"info\":\"Internal Server Error\"}"
+        "legacy": "{\"status\":0,\"totalCount\":183,\"page\":0,\"perPage\":10,\"bookings\":[{\"bookingId\":\"BR1795759095796047\",\"hotelName\":\"Sheraton Grand Pune Bund Garden Hotel\",\"hotelLocation\":\"Raja Bahadur Mill Road\",\"checkin\":\"2026-11-28\",\"checko",
+        "node": "{\"status\":0,\"totalCount\":183,\"page\":0,\"perPage\":10,\"bookings\":[{\"bookingId\":\"BR1795759095796047\",\"hotelName\":\"Sheraton Grand Pune Bund Garden Hotel\",\"hotelLocation\":\"Raja Bahadur Mill Road\",\"checkin\":\"2026-11-28\",\"checko"
       }
     },
     {
@@ -1241,7 +1042,7 @@
       "legacy": {
         "status": 404,
         "ok": false,
-        "ms": 204,
+        "ms": 130,
         "topKeys": [
           "error",
           "_meta"
@@ -1252,7 +1053,7 @@
       "node": {
         "status": 404,
         "ok": false,
-        "ms": 84,
+        "ms": 96,
         "topKeys": [
           "error",
           "_meta"
@@ -1265,8 +1066,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":\"No booking exists for bookingId 'BR1786362382728480'\",\"timestamp\":\"2026-11-25T09:27:58Z\",\"request_id\":\"full-1795598878526-9culi\"},\"_meta\":{\"co",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":\"No booking exists for bookingId 'BR1786362382728480'\",\"timestamp\":\"2026-11-25T09:27:58Z\",\"request_id\":\"full-1795598878730-6l3v4\"},\"_meta\":{\"co"
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":\"No booking exists for bookingId 'BR1786362382728480'\",\"timestamp\":\"2026-11-27T06:23:37Z\",\"request_id\":\"full-1795760617306-8jv3y\"},\"_meta\":{\"co",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":\"No booking exists for bookingId 'BR1786362382728480'\",\"timestamp\":\"2026-11-27T06:23:37Z\",\"request_id\":\"full-1795760617436-35uu8\"},\"_meta\":{\"co"
       }
     },
     {
@@ -1279,7 +1080,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 192,
+        "ms": 133,
         "topKeys": [
           "locations",
           "_meta"
@@ -1290,7 +1091,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 96,
+        "ms": 99,
         "topKeys": [
           "locations",
           "_meta"
@@ -1325,7 +1126,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 10834,
+        "ms": 10709,
         "topKeys": [
           "currency",
           "cabs",
@@ -1337,7 +1138,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 10772,
+        "ms": 10801,
         "topKeys": [
           "currency",
           "cabs",
@@ -1351,8 +1152,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"currency\":\"INR\",\"cabs\":[{\"searchId\":\"3bc822b4-f768-400b-bf26-71fe508682cc|8b1c24b51d4fdc940942bcebb778bb7d20df9f0f484d6326046c618a34a54798\",\"cabId\":\"756418f7-90a3-4627-a9d0-a5f42a3ccc16\",\"fareId\":\"1\",\"vehicle\":{\"type\":",
-        "node": "{\"currency\":\"INR\",\"cabs\":[{\"searchId\":\"dc244370-a0dd-43e5-a795-9d1e9c6a4596|503eeb11fe010fd00b4e00b24c110b271cb7aad68b46229c737164a03d137942\",\"cabId\":\"245d1448-e26e-47b4-a800-f46978dcfea2\",\"fareId\":\"1\",\"vehicle\":{\"type\":"
+        "legacy": "{\"currency\":\"INR\",\"cabs\":[{\"searchId\":\"cfd38ce4-d51e-4ecc-a608-731f7034054e|e1ea7ce9f8be6f7554352da10f285bdb600f82cb70f216cf7ce04e29710be4be\",\"cabId\":\"00ce8fcb-dd11-4137-af49-9754166ce714\",\"fareId\":\"1\",\"vehicle\":{\"type\":",
+        "node": "{\"currency\":\"INR\",\"cabs\":[{\"searchId\":\"59e710f9-8102-4cb9-a17f-74743c55812b|dde4c3b623c99910fabb625320bc4f7139a6ea8ee23630bd9fc55d1a0679e4fc\",\"cabId\":\"6267df08-4240-419a-a5af-cb91ffdb4a17\",\"fareId\":\"1\",\"vehicle\":{\"type\":"
       }
     },
     {
@@ -1367,7 +1168,7 @@
       "legacy": {
         "status": 200,
         "ok": true,
-        "ms": 521,
+        "ms": 537,
         "topKeys": [
           "bookingReference",
           "priceId",
@@ -1389,7 +1190,7 @@
       "node": {
         "status": 200,
         "ok": true,
-        "ms": 243,
+        "ms": 327,
         "topKeys": [
           "bookingReference",
           "priceId",
@@ -1413,8 +1214,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"bookingReference\":\"n6oPgv2Bjdnfip2BIz7asrthnJEcPM9s/9k25rYFU45Yf1jC4NPfbpTSZ82WbREk+D3RGWOs65yObfB50Tea5Vu7ozV2aNse3dg7CB5qy6UoyfIXkg5dZcvsg0GX5ahD384NSZ46hVZr8oAh2bmGZZV/cI3gUhKX3YBcmJEwnNX5GtsFjCZz8tOT1eUiZAeIvOuwP8V",
-        "node": "{\"bookingReference\":\"n6oPgv2Bjdnfip2BIz7asrthnJEcPM9s/9k25rYFU45Yf1jC4NPfbpTSZ82WbREk+D3RGWOs65yObfB50Tea5Vu7ozV2aNse3dg7CB5qy6UoyfIXkg5dZcvsg0GX5ahD384NSZ46hVZr8oAh2bmGZZV/cI3gUhKX3YBcmJEwnNX5GtsFjCZz8tOT1eUiZAeIvOuwP8V"
+        "legacy": "{\"bookingReference\":\"C4v5Lu2lVAl1O6HANUFNLm+On+6VjmS3PhBEonjlmOdLAmbypTF8mGWh8vb4uoJgphST+V1CoPoBVxwmDt1uiYZzVI9bm9ZRsyRihdHs5jZ+m4bvEzKDw/OE2Tl0kmJQyhGLUGTLlVxy+i9WKi03Ya6g5JuRozf+L6J9Ht0zdJv5GtsFjCZz8tOT1eUiZAeIvOuwP8V",
+        "node": "{\"bookingReference\":\"C4v5Lu2lVAl1O6HANUFNLm+On+6VjmS3PhBEonjlmOdLAmbypTF8mGWh8vb4uoJgphST+V1CoPoBVxwmDt1uiYZzVI9bm9ZRsyRihdHs5jZ+m4bvEzKDw/OE2Tl0kmJQyhGLUGTLlVxy+i9WKi03Ya6g5JuRozf+L6J9Ht0zdJv5GtsFjCZz8tOT1eUiZAeIvOuwP8V"
       }
     },
     {
@@ -1430,8 +1231,36 @@
         "otherDetails"
       ],
       "note": "collection_sample",
-      "status": "SKIPPED",
-      "skipReason": "destructive_book_skipped (set ALLOW_BOOK=1 to run)"
+      "legacy": {
+        "status": 400,
+        "ok": false,
+        "ms": 170,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "VALIDATION_ERROR",
+        "errorMessage": "Invalid pickupDatetime: 2026-07-24T18:35:58Z is in the past. Pickup must be the current date and time or later (now is 2026-11-27T06:23:59Z)."
+      },
+      "node": {
+        "status": 400,
+        "ok": false,
+        "ms": 166,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "VALIDATION_ERROR",
+        "errorMessage": "Invalid pickupDatetime: 2026-07-24T18:35:58Z is in the past. Pickup must be the current date and time or later (now is 2026-11-27T06:24:00Z)."
+      },
+      "statusMatch": true,
+      "codeMatch": true,
+      "shapeDiffs": [],
+      "verdict": "PASS",
+      "sample": {
+        "legacy": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid pickupDatetime: 2026-07-24T18:35:58Z is in the past. Pickup must be the current date and time or later (now is 2026-11-27T06:23:59Z).\",\"details\":null,\"timestamp\":\"20",
+        "node": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid pickupDatetime: 2026-07-24T18:35:58Z is in the past. Pickup must be the current date and time or later (now is 2026-11-27T06:24:00Z).\",\"details\":null,\"timestamp\":\"20"
+      }
     },
     {
       "id": "Cabs > Fetch Booking Status",
@@ -1443,7 +1272,239 @@
       "legacy": {
         "status": 404,
         "ok": false,
-        "ms": 172,
+        "ms": 175,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "node": {
+        "status": 404,
+        "ok": false,
+        "ms": 163,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "statusMatch": true,
+      "codeMatch": true,
+      "shapeDiffs": [],
+      "verdict": "PASS",
+      "sample": {
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:00Z\",\"request_id\":\"full-1795760640476-kfoja\"},\"_meta\":{\"correlation_id\":\"full-1795760640476-gtfgl\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:00Z\",\"request_id\":\"full-1795760640651-i60fv\"},\"_meta\":{\"correlation_id\":\"full-1795760640651-hiq1u\"}}"
+      }
+    },
+    {
+      "id": "Cabs > Fetch Booking History",
+      "folder": "Cab",
+      "method": "GET",
+      "path": "/v1/airportServices/cabs/booking/history",
+      "requestKeys": [],
+      "note": "collection_sample",
+      "legacy": {
+        "status": 500,
+        "ok": false,
+        "ms": 489,
+        "topKeys": [
+          "status",
+          "info"
+        ],
+        "errorCode": null,
+        "errorMessage": null
+      },
+      "node": {
+        "status": 200,
+        "ok": true,
+        "ms": 199,
+        "topKeys": [
+          "status",
+          "totalCount",
+          "page",
+          "perPage",
+          "bookings",
+          "_meta"
+        ],
+        "errorCode": null,
+        "errorMessage": null
+      },
+      "statusMatch": false,
+      "codeMatch": true,
+      "shapeDiffs": [
+        {
+          "path": "info",
+          "issue": "missing_in_node",
+          "legacy": "string"
+        },
+        {
+          "path": "totalCount",
+          "issue": "extra_in_node",
+          "node": "number"
+        },
+        {
+          "path": "page",
+          "issue": "extra_in_node",
+          "node": "number"
+        },
+        {
+          "path": "perPage",
+          "issue": "extra_in_node",
+          "node": "number"
+        },
+        {
+          "path": "bookings",
+          "issue": "extra_in_node",
+          "node": "array"
+        },
+        {
+          "path": "_meta",
+          "issue": "extra_in_node",
+          "node": "object"
+        }
+      ],
+      "verdict": "DIFF",
+      "sample": {
+        "legacy": "{\"status\":500,\"info\":\"Internal Server Error\"}",
+        "node": "{\"status\":0,\"totalCount\":80,\"page\":0,\"perPage\":10,\"bookings\":[{\"bookingReferenceId\":\"BR1795694152851057\",\"status\":\"Confirmed\",\"contact\":{\"name\":\"Rohan Bhagat\",\"email\":\"nova.cab.1795694152254@travelvip.ai\",\"countryCode\":\""
+      }
+    },
+    {
+      "id": "Cabs > Fetch Booking Details",
+      "folder": "Cab",
+      "method": "GET",
+      "path": "/v1/airportServices/cabs/booking/BR1783685806152267",
+      "requestKeys": [],
+      "note": "collection_sample",
+      "legacy": {
+        "status": 404,
+        "ok": false,
+        "ms": 102,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "node": {
+        "status": 404,
+        "ok": false,
+        "ms": 96,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "statusMatch": true,
+      "codeMatch": true,
+      "shapeDiffs": [],
+      "verdict": "PASS",
+      "sample": {
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760641504-apr1a\"},\"_meta\":{\"correlation_id\":\"full-1795760641504-oul78\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760641606-lcsb1\"},\"_meta\":{\"correlation_id\":\"full-1795760641606-ueiwp\"}}"
+      }
+    },
+    {
+      "id": "Cabs > Fetch Cab Location",
+      "folder": "Cab",
+      "method": "GET",
+      "path": "/v1/airportServices/cabs/tracking/BR1783677028336676/location",
+      "requestKeys": [],
+      "note": "collection_sample",
+      "legacy": {
+        "status": 404,
+        "ok": false,
+        "ms": 114,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "node": {
+        "status": 404,
+        "ok": false,
+        "ms": 83,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "statusMatch": true,
+      "codeMatch": true,
+      "shapeDiffs": [],
+      "verdict": "PASS",
+      "sample": {
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760641702-5spvy\"},\"_meta\":{\"correlation_id\":\"full-1795760641702-ysct0\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760641816-unjlv\"},\"_meta\":{\"correlation_id\":\"full-1795760641816-plffl\"}}"
+      }
+    },
+    {
+      "id": "Cabs > Cancel Booking",
+      "folder": "Cab",
+      "method": "GET",
+      "path": "/v1/airportServices/cabs/bookings/BR1783955419703179/cancel",
+      "requestKeys": [],
+      "note": "collection_sample",
+      "legacy": {
+        "status": 404,
+        "ok": false,
+        "ms": 118,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "node": {
+        "status": 404,
+        "ok": false,
+        "ms": 111,
+        "topKeys": [
+          "error",
+          "_meta"
+        ],
+        "errorCode": "BOOKING_NOT_FOUND",
+        "errorMessage": "Booking not found"
+      },
+      "statusMatch": true,
+      "codeMatch": true,
+      "shapeDiffs": [],
+      "verdict": "PASS",
+      "sample": {
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760641899-acobs\"},\"_meta\":{\"correlation_id\":\"full-1795760641899-7v7sx\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760642017-xqgpb\"},\"_meta\":{\"correlation_id\":\"full-1795760642017-waayf\"}}"
+      }
+    },
+    {
+      "id": "Callbacks, ops & health > Flight booking update (backend callback)",
+      "folder": "Flight",
+      "method": "POST",
+      "path": "/v1/flight/updateBooking",
+      "requestKeys": [
+        "bookingRefId",
+        "status",
+        "pnr",
+        "onwardPNR",
+        "returnPNR",
+        "bookingId"
+      ],
+      "note": "callback_ops_sample",
+      "legacy": {
+        "status": 404,
+        "ok": false,
+        "ms": 106,
         "topKeys": [
           "error",
           "_meta"
@@ -1467,213 +1528,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:21Z\",\"request_id\":\"full-1795598901473-eh57v\"},\"_meta\":{\"correlation_id\":\"full-1795598901473-gwnx4\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:21Z\",\"request_id\":\"full-1795598901645-1barp\"},\"_meta\":{\"correlation_id\":\"full-1795598901645-f1weg\"}}"
-      }
-    },
-    {
-      "id": "Cabs > Fetch Booking History",
-      "folder": "Cab",
-      "method": "GET",
-      "path": "/v1/airportServices/cabs/booking/history",
-      "requestKeys": [],
-      "note": "collection_sample",
-      "legacy": {
-        "status": 200,
-        "ok": true,
-        "ms": 431,
-        "topKeys": [
-          "status",
-          "totalCount",
-          "page",
-          "perPage",
-          "bookings",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "node": {
-        "status": 200,
-        "ok": true,
-        "ms": 206,
-        "topKeys": [
-          "status",
-          "totalCount",
-          "page",
-          "perPage",
-          "bookings",
-          "_meta"
-        ],
-        "errorCode": null,
-        "errorMessage": null
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"status\":0,\"totalCount\":60,\"page\":0,\"perPage\":10,\"bookings\":[{\"bookingReferenceId\":\"BR1795086981255119\",\"status\":\"Failed\",\"contact\":{\"name\":\"Chaitu Patil\",\"email\":\"chaitanya@travelvip.ai\",\"countryCode\":\"+91\",\"mobile\":\"9",
-        "node": "{\"status\":0,\"totalCount\":60,\"page\":0,\"perPage\":10,\"bookings\":[{\"bookingReferenceId\":\"BR1795086981255119\",\"status\":\"Failed\",\"contact\":{\"name\":\"Chaitu Patil\",\"email\":\"chaitanya@travelvip.ai\",\"countryCode\":\"+91\",\"mobile\":\"9"
-      }
-    },
-    {
-      "id": "Cabs > Fetch Booking Details",
-      "folder": "Cab",
-      "method": "GET",
-      "path": "/v1/airportServices/cabs/booking/BR1783685806152267",
-      "requestKeys": [],
-      "note": "collection_sample",
-      "legacy": {
-        "status": 404,
-        "ok": false,
-        "ms": 163,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "node": {
-        "status": 404,
-        "ok": false,
-        "ms": 108,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:22Z\",\"request_id\":\"full-1795598902376-xorpr\"},\"_meta\":{\"correlation_id\":\"full-1795598902376-ex954\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:22Z\",\"request_id\":\"full-1795598902539-kb5lr\"},\"_meta\":{\"correlation_id\":\"full-1795598902539-fxsef\"}}"
-      }
-    },
-    {
-      "id": "Cabs > Fetch Cab Location",
-      "folder": "Cab",
-      "method": "GET",
-      "path": "/v1/airportServices/cabs/tracking/BR1783677028336676/location",
-      "requestKeys": [],
-      "note": "collection_sample",
-      "legacy": {
-        "status": 404,
-        "ok": false,
-        "ms": 180,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "node": {
-        "status": 404,
-        "ok": false,
-        "ms": 110,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:22Z\",\"request_id\":\"full-1795598902647-74n6i\"},\"_meta\":{\"correlation_id\":\"full-1795598902647-swrbt\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:22Z\",\"request_id\":\"full-1795598902827-4380d\"},\"_meta\":{\"correlation_id\":\"full-1795598902827-i1anr\"}}"
-      }
-    },
-    {
-      "id": "Cabs > Cancel Booking",
-      "folder": "Cab",
-      "method": "GET",
-      "path": "/v1/airportServices/cabs/bookings/BR1783955419703179/cancel",
-      "requestKeys": [],
-      "note": "collection_sample",
-      "legacy": {
-        "status": 404,
-        "ok": false,
-        "ms": 187,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "node": {
-        "status": 404,
-        "ok": false,
-        "ms": 103,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:22Z\",\"request_id\":\"full-1795598902937-civcs\"},\"_meta\":{\"correlation_id\":\"full-1795598902937-noh2k\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-1795598903124-3a7ac\"},\"_meta\":{\"correlation_id\":\"full-1795598903124-fn8to\"}}"
-      }
-    },
-    {
-      "id": "Callbacks, ops & health > Flight booking update (backend callback)",
-      "folder": "Flight",
-      "method": "POST",
-      "path": "/v1/flight/updateBooking",
-      "requestKeys": [
-        "bookingRefId",
-        "status",
-        "pnr",
-        "onwardPNR",
-        "returnPNR",
-        "bookingId"
-      ],
-      "note": "callback_ops_sample",
-      "legacy": {
-        "status": 404,
-        "ok": false,
-        "ms": 154,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "node": {
-        "status": 404,
-        "ok": false,
-        "ms": 83,
-        "topKeys": [
-          "error",
-          "_meta"
-        ],
-        "errorCode": "BOOKING_NOT_FOUND",
-        "errorMessage": "Booking not found"
-      },
-      "statusMatch": true,
-      "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
-      "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-1795598903227-fzh57\"},\"_meta\":{\"correlation_id\":\"full-1795598903227-umovl\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-1795598903381-1gxmp\"},\"_meta\":{\"correlation_id\":\"full-1795598903381-ki5y1\"}}"
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760642130-1m8oj\"},\"_meta\":{\"correlation_id\":\"full-1795760642130-0uvnp\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:01Z\",\"request_id\":\"full-1795760642236-5jxn3\"},\"_meta\":{\"correlation_id\":\"full-1795760642236-y2peh\"}}"
       }
     },
     {
@@ -1691,7 +1547,7 @@
       "legacy": {
         "status": 400,
         "ok": false,
-        "ms": 132,
+        "ms": 94,
         "topKeys": [
           "error",
           "_meta"
@@ -1702,7 +1558,7 @@
       "node": {
         "status": 400,
         "ok": false,
-        "ms": 88,
+        "ms": 91,
         "topKeys": [
           "error",
           "_meta"
@@ -1715,8 +1571,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'bookingId' is required\"],\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-1795598903464-dpwqk\"},\"_meta\":{\"correlation_id\":\"full-17955989",
-        "node": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'bookingId' is required\"],\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-1795598903596-f9x42\"},\"_meta\":{\"correlation_id\":\"full-17955989"
+        "legacy": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'bookingId' is required\"],\"timestamp\":\"2026-11-27T06:24:02Z\",\"request_id\":\"full-1795760642331-otbfo\"},\"_meta\":{\"correlation_id\":\"full-17957606",
+        "node": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'bookingId' is required\"],\"timestamp\":\"2026-11-27T06:24:02Z\",\"request_id\":\"full-1795760642425-i6aqg\"},\"_meta\":{\"correlation_id\":\"full-17957606"
       }
     },
     {
@@ -1735,7 +1591,7 @@
       "legacy": {
         "status": 404,
         "ok": false,
-        "ms": 150,
+        "ms": 113,
         "topKeys": [
           "error",
           "_meta"
@@ -1746,7 +1602,7 @@
       "node": {
         "status": 404,
         "ok": false,
-        "ms": 87,
+        "ms": 86,
         "topKeys": [
           "error",
           "_meta"
@@ -1759,8 +1615,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-1795598903684-jihyn\"},\"_meta\":{\"correlation_id\":\"full-1795598903684-r9j8e\"}}",
-        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-1795598903834-klfsy\"},\"_meta\":{\"correlation_id\":\"full-1795598903834-i9dhg\"}}"
+        "legacy": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:02Z\",\"request_id\":\"full-1795760642516-f3xxc\"},\"_meta\":{\"correlation_id\":\"full-1795760642516-cw1r1\"}}",
+        "node": "{\"error\":{\"code\":\"BOOKING_NOT_FOUND\",\"message\":\"Booking not found\",\"details\":null,\"timestamp\":\"2026-11-27T06:24:02Z\",\"request_id\":\"full-1795760642629-6u4qd\"},\"_meta\":{\"correlation_id\":\"full-1795760642629-y65hg\"}}"
       }
     },
     {
@@ -1777,7 +1633,7 @@
       "legacy": {
         "status": 401,
         "ok": false,
-        "ms": 187,
+        "ms": 149,
         "topKeys": [
           "error",
           "_meta"
@@ -1801,8 +1657,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"error\":{\"code\":\"INVALID_WEBHOOK_CREDENTIALS\",\"message\":\"Invalid webhook credentials\",\"details\":\"Webhook Basic Auth credentials are missing or incorrect\",\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-17955989039",
-        "node": "{\"error\":{\"code\":\"INVALID_WEBHOOK_CREDENTIALS\",\"message\":\"Invalid webhook credentials\",\"details\":\"Webhook Basic Auth credentials are missing or incorrect\",\"timestamp\":\"2026-11-25T09:28:23Z\",\"request_id\":\"full-17955989041"
+        "legacy": "{\"error\":{\"code\":\"INVALID_WEBHOOK_CREDENTIALS\",\"message\":\"Invalid webhook credentials\",\"details\":\"Webhook Basic Auth credentials are missing or incorrect\",\"timestamp\":\"2026-11-27T06:24:02Z\",\"request_id\":\"full-17957606427",
+        "node": "{\"error\":{\"code\":\"INVALID_WEBHOOK_CREDENTIALS\",\"message\":\"Invalid webhook credentials\",\"details\":\"Webhook Basic Auth credentials are missing or incorrect\",\"timestamp\":\"2026-11-27T06:24:02Z\",\"request_id\":\"full-17957606428"
       }
     },
     {
@@ -1821,7 +1677,7 @@
       "legacy": {
         "status": 401,
         "ok": false,
-        "ms": 171,
+        "ms": 177,
         "topKeys": [
           "status",
           "info",
@@ -1833,7 +1689,7 @@
       "node": {
         "status": 401,
         "ok": false,
-        "ms": 83,
+        "ms": 74,
         "topKeys": [
           "status",
           "info",
@@ -1847,8 +1703,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598904187-1asfb\"}}",
-        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598904358-ecjes\"}}"
+        "legacy": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795760642944-0dikd\"}}",
+        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795760643121-v16bt\"}}"
       }
     },
     {
@@ -1868,7 +1724,7 @@
       "legacy": {
         "status": 401,
         "ok": false,
-        "ms": 146,
+        "ms": 157,
         "topKeys": [
           "status",
           "info",
@@ -1880,7 +1736,7 @@
       "node": {
         "status": 401,
         "ok": false,
-        "ms": 123,
+        "ms": 82,
         "topKeys": [
           "status",
           "info",
@@ -1894,8 +1750,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598904441-cv2eg\"}}",
-        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598904587-nhg8v\"}}"
+        "legacy": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795760643195-axrng\"}}",
+        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795760643352-kzh2r\"}}"
       }
     },
     {
@@ -1914,7 +1770,7 @@
       "legacy": {
         "status": 401,
         "ok": false,
-        "ms": 162,
+        "ms": 168,
         "topKeys": [
           "status",
           "info",
@@ -1926,7 +1782,7 @@
       "node": {
         "status": 401,
         "ok": false,
-        "ms": 827,
+        "ms": 82,
         "topKeys": [
           "status",
           "info",
@@ -1940,8 +1796,8 @@
       "shapeDiffs": [],
       "verdict": "PASS",
       "sample": {
-        "legacy": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598904711-jcmsn\"}}",
-        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598904873-z9w3i\"}}"
+        "legacy": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795760643434-0gzc9\"}}",
+        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795760643602-lxunq\"}}"
       }
     },
     {
@@ -1958,13 +1814,12 @@
       ],
       "note": "collection_sample",
       "legacy": {
-        "status": 401,
+        "status": 404,
         "ok": false,
-        "ms": 175,
+        "ms": 83,
         "topKeys": [
           "status",
-          "info",
-          "_meta"
+          "info"
         ],
         "errorCode": null,
         "errorMessage": null
@@ -1972,7 +1827,7 @@
       "node": {
         "status": 401,
         "ok": false,
-        "ms": 88,
+        "ms": 70,
         "topKeys": [
           "status",
           "info",
@@ -1981,13 +1836,19 @@
         "errorCode": null,
         "errorMessage": null
       },
-      "statusMatch": true,
+      "statusMatch": false,
       "codeMatch": true,
-      "shapeDiffs": [],
-      "verdict": "PASS",
+      "shapeDiffs": [
+        {
+          "path": "_meta",
+          "issue": "extra_in_node",
+          "node": "object"
+        }
+      ],
+      "verdict": "DIFF",
       "sample": {
-        "legacy": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598905700-5rq9r\"}}",
-        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795598905875-2pv8b\"}}"
+        "legacy": "{\"status\":404,\"info\":\"Page not found\"}",
+        "node": "{\"status\":401,\"info\":\"Invalid API key\",\"_meta\":{\"correlation_id\":\"full-1795760643767-ryqmz\"}}"
       }
     }
   ]

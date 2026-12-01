@@ -119,9 +119,14 @@ async function main() {
             },
           };
           if (isPANMandatory || true) {
-            // include PAN when mandatory; safe to send when optional
-            body.contact.panCardNumber = 'ABCDE1234F';
-            body.contact.panCardName = `${config.hotel.guestFirstName} ${config.hotel.guestLastName}`;
+            // Real seeded PAN — fake ABCDE1234F → Riya "Aadhaar Seeding is UnSuccessful"
+            body.contact.panCardNumber = process.env.HOTEL_PAN || 'EUIPB1672M';
+            body.contact.panCardName = process.env.HOTEL_PAN_NAME
+              || `${config.hotel.guestFirstName} ${config.hotel.guestLastName}`;
+            // Lead guest must match PAN name (supplier rejects mismatch)
+            const panParts = String(body.contact.panCardName).trim().split(/\s+/);
+            body.rooms[0].guests[0].firstName = panParts[0] || config.hotel.guestFirstName;
+            body.rooms[0].guests[0].lastName = panParts.slice(1).join(' ') || config.hotel.guestLastName;
           }
           if (isGSTClaimable) {
             body.gstDetails = { ...VALID_GST };

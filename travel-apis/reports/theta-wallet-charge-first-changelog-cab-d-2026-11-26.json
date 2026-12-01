@@ -1,0 +1,101 @@
+{
+  "ranAt": "2026-11-26T11:30:26.907Z",
+  "baseUrl": "https://theta-api.travelvip.ai",
+  "partnerId": "vgm",
+  "tierId": 10546901,
+  "products": [
+    "cab"
+  ],
+  "cases": [
+    "D"
+  ],
+  "walletStart": {
+    "currency": "INR",
+    "cashBalance": 1478686.77,
+    "reserved": 20492.99,
+    "creditAvailable": 148.96,
+    "available": 1478835.73
+  },
+  "happyBrStore": {},
+  "summary": {
+    "PASS": 1,
+    "BUG": 0,
+    "NOT_TESTED": 2
+  },
+  "rows": [
+    {
+      "product": "cab",
+      "caseId": "D",
+      "header": "provider_no_response",
+      "br": "BR1795692618713405",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Confirmed",
+      "initialStatus": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795692618713405\",\"_meta\":{\"correlation_id\":\"c5e757a4-9ac1-4326-a1d1-2e6c69c9e83f\"}}",
+      "walletFeedHttp": {
+        "before": 200,
+        "after": 200
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Stays PENDING (not FAILED)",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged (no refund)",
+          "status": "PASS",
+          "actual": "before=1478835.73 after=1468523.24 delta=-10312.48999999999"
+        },
+        {
+          "rule": "DB tables",
+          "status": "NOT TESTED",
+          "actual": "no DB access from this runner"
+        },
+        {
+          "rule": "Mattermost alerts",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev manually"
+        }
+      ],
+      "delta": -10312.48999999999,
+      "balBefore": 1478835.73,
+      "balAfter": 1468523.24
+    },
+    {
+      "product": "all",
+      "caseId": "B",
+      "verdict": "NOT TESTED",
+      "note": "needs low-balance partner; not forced in this run",
+      "checks": [
+        {
+          "rule": "INSUFFICIENT_BALANCE",
+          "status": "NOT TESTED",
+          "actual": "no low-balance partner"
+        }
+      ]
+    },
+    {
+      "product": "all",
+      "caseId": "K",
+      "verdict": "NOT TESTED",
+      "note": "Blocked: vgm B2B is wallet-only; Card/Stripe is web path — need shop/Stripe or non-wallet partner",
+      "checks": [
+        {
+          "rule": "card regression",
+          "status": "NOT TESTED",
+          "actual": "no Stripe/web partner or card finalize path in this runner"
+        }
+      ]
+    }
+  ]
+}

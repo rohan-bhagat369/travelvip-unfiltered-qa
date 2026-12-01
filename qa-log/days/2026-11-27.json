@@ -1,0 +1,285 @@
+{
+  "date": "2026-11-27",
+  "entries": [
+    {
+      "task": "ENG-935",
+      "title": "Hotel fresh correlation ID retest still agent balance Failed",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [],
+      "evidence": [
+        "BR1795760719755070",
+        "BR1795760761259020"
+      ],
+      "notes": "Fresh CIDs a798d205 / d79e2ff6 / bbd21f3f — still Failed Agent balance insufficient; PAN mismatch attempt BR1795760657960302 got past agent balance but failed PAN name"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova changelog retest (staging creds, nova base)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NOVA-HTL-03"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-FULL-RETEST-2026-11-27.md",
+        "other/_scratch/NOVA-FULL-PAYLOAD-REPORT.md",
+        "other/_scratch/NOVA-LIVE-BOOK-REPORT.md"
+      ],
+      "notes": "Finalize 200 then Failed agent balance; history 200; request-action 401 vs 404"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova changelog retest (staging creds, nova base)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NOVA-FLT-01"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-FULL-RETEST-2026-11-27.md",
+        "other/_scratch/NOVA-LIVE-BOOK-REPORT.md",
+        "other/_scratch/nova-flight-retry.json"
+      ],
+      "notes": "Stuck Pending reproduced BR1795760792486772; retry Confirmed BR1795760892269697; seed search inventory flake"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova changelog retest (staging creds, nova base)",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "other/_scratch/NOVA-FULL-RETEST-2026-11-27.md",
+        "other/_scratch/NOVA-LIVE-BOOK-REPORT.md"
+      ],
+      "notes": "Confirmed BR1795760721521021"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova flight Pending BR — Mattermost same-passenger; unique pax retry Confirmed",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "NOVA-FLT-01"
+      ],
+      "evidence": [
+        "other/_scratch/nova-flight-retry-unique.json"
+      ],
+      "notes": "BR1795760792486772 Pending = Riya duplicate Rohan Bhagat PNR BX27HK0004 (Canary booked first). Unique Kabir MehtaEMUBJ BLR-HYD Confirmed BR1795761481385115"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova DB checks for 2026-11-27 live BRs",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NOVA-FLT-01"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-DB-CHECKS-2026-11-27.md"
+      ],
+      "notes": "Hotel Failed+refunded PASS; Cab Confirmed PASS; unique flight Confirmed+PNR 9DRIPG PASS; stuck flight Pending+captured no PNR CHECK (same-passenger)"
+    },
+    {
+      "task": "ENG-893",
+      "title": "Flight aggregation pending cases: cross-tier RT, post-search flow, fare types, multipax (no book)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev status doc",
+      "result": "Fail",
+      "bugs": [
+        "AGG-11",
+        "AGG-12",
+        "AGG-15",
+        "AGG-06"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-PENDING-2027-02-02.md"
+      ],
+      "notes": ""
+    },
+    {
+      "task": "ENG-893",
+      "title": "Flight aggregation Riya retry: cross-tier with Riya, Riya flow, Riya fare types, multipax (no book)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev status doc",
+      "result": "Fail",
+      "bugs": [
+        "AGG-01",
+        "AGG-11",
+        "AGG-12",
+        "AGG-15"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/AGG-PENDING-2027-02-02.md"
+      ],
+      "notes": ""
+    },
+    {
+      "task": "ENG-822",
+      "title": "Elevated booking.status header lag to High",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [
+        "NOVA-DB-01"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-DB-CHECKS-2026-11-27.md",
+        "other/_scratch/NOVA-DEV-STATUS-2026-11-27.md"
+      ],
+      "notes": "Header booking.status=pending for Confirmed cab/flight and Failed hotel; item mapping + confirmed_at/cancelled_at correct; API status OK"
+    },
+    {
+      "task": "ENG-822",
+      "title": "booking.status pending vs item — same on Canary and Nova",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [
+        "NOVA-DB-01"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-DB-CHECKS-2026-11-27.md"
+      ],
+      "notes": "Canary flight/hotel also header pending while item Confirmed/Failed; Nova same. Shared travelx behaviour, not Node-only."
+    },
+    {
+      "task": "ENG-822",
+      "title": "NOVA-DB-01 left as wontfix — shared Canary+Nova",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "NOVA-DB-01"
+      ],
+      "evidence": [
+        "other/_scratch/NOVA-DEV-STATUS-2026-11-27.md"
+      ],
+      "notes": "Header pending vs item Confirmed/Failed exists on Canary too; not Nova regression; leaving"
+    },
+    {
+      "task": "ENG-822",
+      "title": "Nova + beta-shop QA Passed (API, DB, lounge/eSIM/FT)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "other/_scratch/NOVA-COMBINED-PASS-REPORT-2026-11-27.md",
+        "other/_scratch/BETA-SHOP-DB-CHECKS-2026-11-27.md"
+      ],
+      "notes": "QA Passed on tracker; @Amaan; Cab+Flight E2E OK; Hotel agent balance env; beta-shop Confirmed + fail/refund OK"
+    },
+    {
+      "task": "ENG-936",
+      "title": "T7b extra alert fix retest (partner cancel then CANCELLED)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-t7b-retest-2026-11-27.md",
+        "travel-apis/reports/eng936-t7b-retest-2026-11-27.json"
+      ],
+      "notes": "PASS on Confirmed BR1795773791491952 PNR W51F9L — no Supplier Cancelled alert after cancel+CANCELLED. Pending no-PNR BR1795773938457174 still alerts (cancel PNR_NOT_FOUND, expected)."
+    },
+    {
+      "task": "ENG-936",
+      "title": "T7b Pending no-PNR CANCELLED alert still fires",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/eng936-t7b-pending-nopnr-retest-2026-11-27.md"
+      ],
+      "notes": "BR1795774355501595: cancel PNR_NOT_FOUND then CANCELLED still posts Supplier Cancelled No Refund at 15:42:40 IST — same as BR1795699539636345"
+    },
+    {
+      "task": "ENG-893",
+      "title": "Flight aggregation smoke test of B1-B19 fixes on preprod (no book): B15/B16/B17/B10 live; B18 not fixed; TBO absent from every search (COMPLETE, not COMPLETE_PARTIAL_SOURCES); TBO checks blocked",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Sharayu status doc B1-B19",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/SMOKE-NOBOOK-RESULTS-2027-02-16.json"
+      ],
+      "notes": ""
+    },
+    {
+      "task": "ENG-893",
+      "title": "Flight aggregation smoke rerun (11:16Z, fresh date 02-18): TBO absent again in every search with state COMPLETE; Riya fare rules B13/B14 unchanged; TBO fixes still unverifiable",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Sharayu status doc B1-B19",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/SMOKE-NOBOOK-RESULTS-2027-02-18.json"
+      ],
+      "notes": ""
+    },
+    {
+      "task": "ENG-893",
+      "title": "Flight aggregation smoke with TBO present (merged session only): B10,B15,B16,B17 fixed; B18 not fixed; B8 CORPORATE returns TBO null-category fares; B5 TBO +469.44 still; seat map/legId partly fixed; earlier TBO-absent runs were a session-order artifact",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Sharayu status doc B1-B19",
+      "result": "Partial",
+      "bugs": [
+        "AGG-18",
+        "AGG-19",
+        "AGG-06"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/SMOKE-NOBOOK-RESULTS-2027-02-26.json"
+      ],
+      "notes": ""
+    },
+    {
+      "task": "ENG-893",
+      "title": "Flight aggregation final retest after fixes (no book): full suite 451 PASS / 27 BUG, extended smoke; fixed B4,B10,B15,B16,B17; open B1,B2,B5,B7,B8,B11,B12,B13,B18,B19-SSR",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Sharayu status doc B1-B19",
+      "result": "Partial",
+      "bugs": [
+        "AGG-01",
+        "AGG-02",
+        "AGG-06",
+        "AGG-11",
+        "AGG-16",
+        "AGG-17",
+        "AGG-18",
+        "AGG-19"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/aggregation-tbo-riya-preprod/ENG-893-FINAL-RETEST-2026-11-27.md"
+      ],
+      "notes": ""
+    }
+  ]
+}

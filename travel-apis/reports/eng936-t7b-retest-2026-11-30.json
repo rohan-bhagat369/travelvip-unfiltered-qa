@@ -1,0 +1,82 @@
+{
+  "ranAt": "2026-11-30T09:13:37.943Z",
+  "baseUrl": "https://theta-api.travelvip.ai",
+  "caseId": "T7b",
+  "mode": "pending-no-pnr",
+  "expect": "After partner cancel attempt + CANCELLED webhook → NO Supplier Cancelled, No Refund alert (fix for extra alert)",
+  "book": {
+    "http": 200,
+    "br": "BR1796030042218154",
+    "status": "pending",
+    "amount": 4757,
+    "snippet": "{\"bookingReference\":\"BR1796030042218154\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"403098ad-b663-4e9f-823d-afdff9f30bb6\"}}"
+  },
+  "br": "BR1796030042218154",
+  "cancel": {
+    "http": 422,
+    "pnr": null,
+    "detailStatusBefore": "Pending",
+    "body": {
+      "error": {
+        "code": "PNR_NOT_FOUND",
+        "message": "No PNR found for this flight booking",
+        "details": "Booking 'BR1796030042218154' carries no PNR, so it has nothing to cancel.",
+        "timestamp": "2026-11-30T09:14:05Z",
+        "request_id": "req-1796030044716"
+      },
+      "_meta": {
+        "correlation_id": "403098ad-b663-4e9f-823d-afdff9f30bb6"
+      }
+    },
+    "snippet": "{\"error\":{\"code\":\"PNR_NOT_FOUND\",\"message\":\"No PNR found for this flight booking\",\"details\":\"Booking 'BR1796030042218154' carries no PNR, so it has nothing to cancel.\",\"timestamp\":\"2026-11-30T09:14:05Z\",\"request_id\":\"req-1796030044716\"},\"_meta\":{\"correlation_id\":\"403098ad-b663-4e9f-823d-afdff9f30bb6"
+  },
+  "webhook": {
+    "startedAt": "2026-11-30T09:14:07.451Z",
+    "http": 200,
+    "body": {
+      "status": 200,
+      "message": "Booking updated successfully",
+      "bookingReference": "BR1796030042218154",
+      "_meta": {
+        "correlation_id": "403098ad-b663-4e9f-823d-afdff9f30bb6"
+      }
+    },
+    "snippet": "{\"status\":200,\"message\":\"Booking updated successfully\",\"bookingReference\":\"BR1796030042218154\",\"_meta\":{\"correlation_id\":\"403098ad-b663-4e9f-823d-afdff9f30bb6\"}}"
+  },
+  "statusAfter": "Cancelled",
+  "alertCheck": {
+    "channel": "critical-partner-alerts-dev",
+    "lookFor": "Supplier Cancelled, No Refund",
+    "event": "wallet.supplier_cancelled_no_request",
+    "br": "BR1796030042218154",
+    "after": "2026-11-30T09:14:07.451Z",
+    "passIf": "NO matching Mattermost post for this BR after webhook (extra alert fixed)"
+  },
+  "verdict": "PASS",
+  "mattermost": {
+    "critical-partner-alerts-dev": "NO Supplier Cancelled, No Refund for BR1796030042218154",
+    "flight-alerts-dev": "Ticket Request + Ticket Confirmed (TrackStatus race PNR X468TB) — separate from wallet alert under test"
+  },
+  "checks": [
+    {
+      "name": "Pending book (no/empty PNR path)",
+      "status": "PASS",
+      "actual": "BR1796030042218154 detailPnr=none"
+    },
+    {
+      "name": "Partner cancel called",
+      "status": "PASS",
+      "actual": "http=422 PNR_NOT_FOUND"
+    },
+    {
+      "name": "CANCELLED webhook accepted",
+      "status": "PASS",
+      "actual": "http=200 statusAfter=Cancelled"
+    },
+    {
+      "name": "No Supplier Cancelled No Refund alert",
+      "status": "PASS",
+      "actual": "critical-partner-alerts-dev empty for this BR after webhook"
+    }
+  ]
+}

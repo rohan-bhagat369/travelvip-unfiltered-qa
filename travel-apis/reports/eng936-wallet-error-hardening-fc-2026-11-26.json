@@ -1,0 +1,564 @@
+{
+  "ranAt": "2026-11-26T13:01:24.198Z",
+  "task": "ENG-936",
+  "baseUrl": "https://theta-api.travelvip.ai",
+  "partnerId": "vgm",
+  "tierId": 10546901,
+  "products": [
+    "flight",
+    "cab"
+  ],
+  "tests": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "1"
+  ],
+  "walletStart": {
+    "currency": "INR",
+    "cashBalance": 1466176.76,
+    "reserved": 0,
+    "creditAvailable": 148.96,
+    "available": 1466325.72
+  },
+  "summary": {
+    "PASS": 8,
+    "BUG": 2,
+    "NOT_TESTED": 0
+  },
+  "rows": [
+    {
+      "product": "flight",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": null,
+      "amount": 1825,
+      "http": 502,
+      "code": "TICKET_ISSUANCE_FAILED",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 1825,
+        "currency": "INR",
+        "referenceId": "BR1795697964841407",
+        "walletTransactionId": "23c42ef8-14c7-4141-ae84-d1e32b894a57"
+      },
+      "responseSnippet": "{\"error\":{\"code\":\"TICKET_ISSUANCE_FAILED\",\"message\":\"Ticket issuance failed\",\"details\":null,\"timestamp\":\"2026-11-26T12:59:24Z\",\"request_id\":\"req-1795697965140\",\"bookingReference\":\"BR1795697964841407\",\"providerResponse\":{\"status\":400,\"bookingReferenceId\":\"BR1795697964841407\",\"message\":\"SIMULATED supplier validation error (provider_http_4xx)\",\"error\":\"SIMULATED supplier validation error (provider_http_4xx)\"},\"refund\":{\"status\":\"SUCCESS\",\"amount\":1825,\"currency\":\"INR\",\"referenceId\":\"BR1795697964841407\",\"walletTransactionId\":\"23c42ef8-14c7-4141-ae84-d1e32b894a57\"}},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Booking failed response",
+          "status": "PASS",
+          "actual": "http=502 code=TICKET_ISSUANCE_FAILED status="
+        },
+        {
+          "rule": "refund.status SUCCESS + walletTxnId",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":1825,\"currency\":\"INR\",\"referenceId\":\"BR1795697964841407\",\"walletTransactionId\":\"23c42ef8-14c7-4141-ae84-d1e32b894a57\"}"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1466325.72,
+      "balAfter": 1466325.72
+    },
+    {
+      "product": "flight",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1795697968326510",
+      "amount": 1825,
+      "http": 200,
+      "code": null,
+      "status": "pending",
+      "refund": null,
+      "responseSnippet": "{\"bookingReference\":\"BR1795697968326510\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Stays PENDING (not FAILED)",
+          "status": "PASS",
+          "actual": "status=pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1795697968326510"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged (no refund yet)",
+          "status": "PASS",
+          "actual": "delta=-1825"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -1825,
+      "balBefore": 1466325.72,
+      "balAfter": 1464500.72
+    },
+    {
+      "product": "flight",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795697979889573",
+      "amount": 1825,
+      "http": 200,
+      "code": null,
+      "status": "PENDING",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is processing\",\"bookingRefId\":\"BR1795697979889573\",\"bookingReference\":\"BR1795697979889573\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is processing\",\"bookingRefId\":\"BR1795697979889573\",\"bookingReference\":\"BR1795697979889573\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate payload — returning previously processed response.\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": "BR1795697979889573",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP 200 (not 500)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795697979889573"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged once",
+          "status": "PASS",
+          "actual": "delta=-1825"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "PASS",
+          "actual": "first=BR1795697979889573 retry=BR1795697979889573"
+        },
+        {
+          "rule": "Retry did not re-charge (±5)",
+          "status": "PASS",
+          "actual": "after=1462675.72 retryAfter=1462675.72"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -1825,
+      "balBefore": 1464500.72,
+      "balAfter": 1462675.72
+    },
+    {
+      "product": "flight",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": null,
+      "amount": 1825,
+      "http": 502,
+      "code": "TICKET_ISSUANCE_FAILED",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 1825,
+        "currency": "INR",
+        "referenceId": "BR1795697995732418",
+        "walletTransactionId": "30901642-54d4-4b16-8ef6-01b1db209a68"
+      },
+      "responseSnippet": "{\"error\":{\"code\":\"TICKET_ISSUANCE_FAILED\",\"message\":\"Ticket issuance failed\",\"details\":null,\"timestamp\":\"2026-11-26T12:59:55Z\",\"request_id\":\"req-1795697996362\",\"bookingReference\":\"BR1795697995732418\",\"providerResponse\":{\"bookingReferenceId\":\"BR1795697995732418\",\"data\":{\"bookingStatus\":\"FAILED\",\"message\":\"SIMULATED supplier failure (wallet_failure_simulation)\"}},\"refund\":{\"status\":\"SUCCESS\",\"amount\":1825,\"currency\":\"INR\",\"referenceId\":\"BR1795697995732418\",\"walletTransactionId\":\"30901642-54d4-4b16-8ef6-01b1db209a68\"}},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Failure response",
+          "status": "PASS",
+          "actual": "http=502 code=TICKET_ISSUANCE_FAILED status="
+        },
+        {
+          "rule": "refund.status SUCCESS (wallet credited)",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":1825,\"currency\":\"INR\",\"referenceId\":\"BR1795697995732418\",\"walletTransactionId\":\"30901642-54d4-4b16-8ef6-01b1db209a68\"}"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "BUG",
+          "actual": "delta=3650"
+        },
+        {
+          "rule": "DB payment stays captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "confirm in travelx: payment captured, no refund_transaction"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 3650,
+      "balBefore": 1462675.72,
+      "balAfter": 1466325.72
+    },
+    {
+      "product": "flight",
+      "testId": "1",
+      "header": null,
+      "br": "BR1795698000667077",
+      "amount": 1825,
+      "http": 200,
+      "code": null,
+      "status": "pending",
+      "refund": null,
+      "responseSnippet": "{\"bookingReference\":\"BR1795698000667077\",\"status\":\"pending\",\"message\":\"Booking is processing\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1795698000667077 code=null status=pending"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Wallet charged or hold",
+          "status": "PASS",
+          "actual": "delta=-1825"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -1825,
+      "balBefore": 1466325.72,
+      "balAfter": 1464500.72
+    },
+    {
+      "product": "cab",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1795698016102444",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 640.5,
+        "currency": "INR",
+        "referenceId": "BR1795698016102444",
+        "walletTransactionId": "1eb0f203-db9c-4bb8-bd1a-1091a72b462b"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795698016102444\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":640.5,\"currency\":\"INR\",\"referenceId\":\"BR1795698016102444\",\"walletTransactionId\":\"1eb0f203-db9c-4bb8-bd1a-1091a72b462b\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Booking failed response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund.status SUCCESS + walletTxnId",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":640.5,\"currency\":\"INR\",\"referenceId\":\"BR1795698016102444\",\"walletTransactionId\":\"1eb0f203-db9c-4bb8-bd1a-1091a72b462b\"}"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1464500.72,
+      "balAfter": 1464500.72
+    },
+    {
+      "product": "cab",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1795698030831595",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795698030831595\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "Stays PENDING (not FAILED)",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1795698030831595"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged (no refund yet)",
+          "status": "BUG",
+          "actual": "delta=1184.5"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 1184.5,
+      "balBefore": 1464500.72,
+      "balAfter": 1465685.22
+    },
+    {
+      "product": "cab",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795698045613003",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "PENDING",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795698045613003\",\"bookingReference\":\"BR1795698045613003\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795698045613003\",\"bookingReference\":\"BR1795698045613003\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate payload — returning previously processed response.\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": "BR1795698045613003",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP 200 (not 500)",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795698045613003"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Charged once",
+          "status": "PASS",
+          "actual": "delta=-640.5"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "PASS",
+          "actual": "first=BR1795698045613003 retry=BR1795698045613003"
+        },
+        {
+          "rule": "Retry did not re-charge (±5)",
+          "status": "PASS",
+          "actual": "after=1465044.72 retryAfter=1465044.72"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1465685.22,
+      "balAfter": 1465044.72
+    },
+    {
+      "product": "cab",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1795698064622157",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 640.5,
+        "currency": "INR",
+        "referenceId": "BR1795698064622157",
+        "walletTransactionId": "368f130c-02df-4d3f-9cf1-5e84750db97e"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795698064622157\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":640.5,\"currency\":\"INR\",\"referenceId\":\"BR1795698064622157\",\"walletTransactionId\":\"368f130c-02df-4d3f-9cf1-5e84750db97e\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failure response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund.status SUCCESS (wallet credited)",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":640.5,\"currency\":\"INR\",\"referenceId\":\"BR1795698064622157\",\"walletTransactionId\":\"368f130c-02df-4d3f-9cf1-5e84750db97e\"}"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        },
+        {
+          "rule": "DB payment stays captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "confirm in travelx: payment captured, no refund_transaction"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1465044.72,
+      "balAfter": 1465044.72
+    },
+    {
+      "product": "cab",
+      "testId": "1",
+      "header": null,
+      "br": "BR1795698079444851",
+      "amount": 640.5,
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795698079444851\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retrySnippet": null,
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1795698079444851 code=null status=Pending"
+        },
+        {
+          "rule": "No refund section",
+          "status": "PASS",
+          "actual": "refund=null"
+        },
+        {
+          "rule": "Wallet charged or hold",
+          "status": "PASS",
+          "actual": "delta=-640.5"
+        },
+        {
+          "rule": "Mattermost",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev"
+        },
+        {
+          "rule": "DB Q1-Q8",
+          "status": "NOT TESTED",
+          "actual": "paste queries later"
+        }
+      ],
+      "delta": -640.5,
+      "balBefore": 1465044.72,
+      "balAfter": 1464404.22
+    }
+  ]
+}

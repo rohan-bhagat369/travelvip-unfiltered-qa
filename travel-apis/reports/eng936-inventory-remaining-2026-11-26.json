@@ -1,0 +1,629 @@
+{
+  "at": "2026-11-26T13:35:06.009Z",
+  "base": "https://theta-api.travelvip.ai",
+  "partner": "vgm",
+  "stripeKeyPresent": true,
+  "rows": [
+    {
+      "product": "all",
+      "caseId": "B",
+      "verdict": "BLOCKED",
+      "note": "vgm available ₹1464404.22 ≥ cab ₹640.5; need Dev to lower wallet (prior PASS 2026-11-19 when avail ₹5213)",
+      "available": 1464404.22,
+      "amount": 640.5,
+      "checks": [
+        {
+          "rule": "INSUFFICIENT_BALANCE",
+          "status": "NOT TESTED",
+          "actual": "available=1464404.22 amount=640.5"
+        }
+      ],
+      "priorEvidence": "travel-apis/reports/theta-case-b-k-2026-11-19.json — hotel+flight HTTP 403 INSUFFICIENT_BALANCE"
+    },
+    {
+      "product": "lounge",
+      "testId": "1",
+      "header": null,
+      "br": "BR1795700116261821",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795700116261821\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1795700116261821 code=null status=Pending"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -3054.8499999998603,
+      "balBefore": 1464404.22,
+      "balAfter": 1461349.37
+    },
+    {
+      "product": "lounge",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1795700120907138",
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 3054.85,
+        "currency": "INR",
+        "referenceId": "BR1795700120907138",
+        "walletTransactionId": "0e01a4f1-24c3-45a6-82f9-8579d125ed93"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795700120907138\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":3054.85,\"currency\":\"INR\",\"referenceId\":\"BR1795700120907138\",\"walletTransactionId\":\"0e01a4f1-24c3-45a6-82f9-8579d125ed93\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":3054.85,\"currency\":\"INR\",\"referenceId\":\"BR1795700120907138\",\"walletTransactionId\":\"0e01a4f1-24c3-45a6-82f9-8579d125ed93\"}"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1461349.37,
+      "balAfter": 1461349.37
+    },
+    {
+      "product": "lounge",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1795700123539688",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795700123539688\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "PENDING",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1795700123539688"
+        },
+        {
+          "rule": "No refund yet",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -3054.850000000093,
+      "balBefore": 1461349.37,
+      "balAfter": 1458294.52
+    },
+    {
+      "product": "lounge",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795700127423108",
+      "http": 200,
+      "code": null,
+      "status": "PENDING",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795700127423108\",\"bookingReference\":\"BR1795700127423108\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": "BR1795700128586019",
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795700127423108"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1795700127423108 retry=BR1795700128586019"
+        }
+      ],
+      "delta": -6109.699999999953,
+      "balBefore": 1458294.52,
+      "balAfter": 1452184.82
+    },
+    {
+      "product": "lounge",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1795700132421007",
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 3054.85,
+        "currency": "INR",
+        "referenceId": "BR1795700132421007",
+        "walletTransactionId": "e0c79c38-1e52-43f5-90af-dac50d68edeb"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795700132421007\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":3054.85,\"currency\":\"INR\",\"referenceId\":\"BR1795700132421007\",\"walletTransactionId\":\"e0c79c38-1e52-43f5-90af-dac50d68edeb\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":3054.85,\"currency\":\"INR\",\"referenceId\":\"BR1795700132421007\",\"walletTransactionId\":\"e0c79c38-1e52-43f5-90af-dac50d68edeb\"}"
+        },
+        {
+          "rule": "DB payment captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "paste Q3/Q5 for this BR"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1452184.82,
+      "balAfter": 1452184.82
+    },
+    {
+      "product": "fasttrack",
+      "testId": "1",
+      "header": null,
+      "br": "BR1795700137562922",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795700137562922\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1795700137562922 code=null status=Pending"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -5250.530000000028,
+      "balBefore": 1452184.82,
+      "balAfter": 1446934.29
+    },
+    {
+      "product": "fasttrack",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1795700141965718",
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 5250.53,
+        "currency": "INR",
+        "referenceId": "BR1795700141965718",
+        "walletTransactionId": "fba3507d-89ff-4d0a-bbbc-d3c9bbe26d90"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795700141965718\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":5250.53,\"currency\":\"INR\",\"referenceId\":\"BR1795700141965718\",\"walletTransactionId\":\"fba3507d-89ff-4d0a-bbbc-d3c9bbe26d90\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":5250.53,\"currency\":\"INR\",\"referenceId\":\"BR1795700141965718\",\"walletTransactionId\":\"fba3507d-89ff-4d0a-bbbc-d3c9bbe26d90\"}"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1446934.29,
+      "balAfter": 1446934.29
+    },
+    {
+      "product": "fasttrack",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1795700145914841",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795700145914841\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "PENDING",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1795700145914841"
+        },
+        {
+          "rule": "No refund yet",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -5250.530000000028,
+      "balBefore": 1446934.29,
+      "balAfter": 1441683.76
+    },
+    {
+      "product": "fasttrack",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795700149839961",
+      "http": 200,
+      "code": null,
+      "status": "PENDING",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795700149839961\",\"bookingReference\":\"BR1795700149839961\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": "BR1795700150181605",
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795700149839961"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1795700149839961 retry=BR1795700150181605"
+        }
+      ],
+      "delta": -10501.060000000056,
+      "balBefore": 1441683.76,
+      "balAfter": 1431182.7
+    },
+    {
+      "product": "fasttrack",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1795700154483497",
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 5250.53,
+        "currency": "INR",
+        "referenceId": "BR1795700154483497",
+        "walletTransactionId": "51d297e3-b764-4dcb-a185-d2e34e9cb593"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795700154483497\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":5250.53,\"currency\":\"INR\",\"referenceId\":\"BR1795700154483497\",\"walletTransactionId\":\"51d297e3-b764-4dcb-a185-d2e34e9cb593\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":5250.53,\"currency\":\"INR\",\"referenceId\":\"BR1795700154483497\",\"walletTransactionId\":\"51d297e3-b764-4dcb-a185-d2e34e9cb593\"}"
+        },
+        {
+          "rule": "DB payment captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "paste Q3/Q5 for this BR"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1431182.7,
+      "balAfter": 1431182.7
+    },
+    {
+      "product": "esim",
+      "testId": "1",
+      "header": null,
+      "br": "BR1795700158929551",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795700158929551\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "HTTP not 500",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "Has BR / accepted",
+          "status": "PASS",
+          "actual": "br=BR1795700158929551 code=null status=Pending"
+        },
+        {
+          "rule": "No refund",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -47.050000000046566,
+      "balBefore": 1431182.7,
+      "balAfter": 1431135.65
+    },
+    {
+      "product": "esim",
+      "testId": "2",
+      "header": "provider_http_4xx",
+      "br": "BR1795700162637393",
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 47.05,
+        "currency": "INR",
+        "referenceId": "BR1795700162637393",
+        "walletTransactionId": "ed14a28b-6046-4591-80a8-5470a9a45a20"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795700162637393\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":47.05,\"currency\":\"INR\",\"referenceId\":\"BR1795700162637393\",\"walletTransactionId\":\"ed14a28b-6046-4591-80a8-5470a9a45a20\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":47.05,\"currency\":\"INR\",\"referenceId\":\"BR1795700162637393\",\"walletTransactionId\":\"ed14a28b-6046-4591-80a8-5470a9a45a20\"}"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1431135.65,
+      "balAfter": 1431135.65
+    },
+    {
+      "product": "esim",
+      "testId": "3",
+      "header": "provider_http_5xx",
+      "br": "BR1795700166662659",
+      "http": 200,
+      "code": null,
+      "status": "Pending",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"Pending\",\"statusCode\":200,\"bookingRefId\":\"BR1795700166662659\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "PENDING",
+          "status": "PASS",
+          "actual": "status=Pending"
+        },
+        {
+          "rule": "Has BR",
+          "status": "PASS",
+          "actual": "br=BR1795700166662659"
+        },
+        {
+          "rule": "No refund yet",
+          "status": "PASS",
+          "actual": "refund=null"
+        }
+      ],
+      "delta": -47.049999999813735,
+      "balBefore": 1431135.65,
+      "balAfter": 1431088.6
+    },
+    {
+      "product": "esim",
+      "testId": "4",
+      "header": "provider_exception",
+      "br": "BR1795700169395293",
+      "http": 200,
+      "code": null,
+      "status": "PENDING",
+      "refund": null,
+      "responseSnippet": "{\"status\":\"PENDING\",\"statusCode\":200,\"message\":\"Booking is being confirmed with the provider\",\"bookingRefId\":\"BR1795700169395293\",\"bookingReference\":\"BR1795700169395293\",\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": "BR1795700171321806",
+      "verdict": "BUG",
+      "checks": [
+        {
+          "rule": "HTTP 200",
+          "status": "PASS",
+          "actual": "http=200"
+        },
+        {
+          "rule": "PENDING + BR",
+          "status": "PASS",
+          "actual": "status=PENDING br=BR1795700169395293"
+        },
+        {
+          "rule": "Retry same BR",
+          "status": "BUG",
+          "actual": "first=BR1795700169395293 retry=BR1795700171321806"
+        }
+      ],
+      "delta": -94.10000000009313,
+      "balBefore": 1431088.6,
+      "balAfter": 1430994.5
+    },
+    {
+      "product": "esim",
+      "testId": "6",
+      "header": "provider_reject,wallet_refund_record_fail",
+      "br": "BR1795700174252653",
+      "http": 200,
+      "code": null,
+      "status": "Failed",
+      "refund": {
+        "status": "SUCCESS",
+        "amount": 47.05,
+        "currency": "INR",
+        "referenceId": "BR1795700174252653",
+        "walletTransactionId": "66b8a53b-20e5-462d-beed-a7217f33d512"
+      },
+      "responseSnippet": "{\"status\":\"Failed\",\"statusCode\":200,\"bookingRefId\":\"BR1795700174252653\",\"refund\":{\"status\":\"SUCCESS\",\"amount\":47.05,\"currency\":\"INR\",\"referenceId\":\"BR1795700174252653\",\"walletTransactionId\":\"66b8a53b-20e5-462d-beed-a7217f33d512\"},\"_meta\":{\"correlation_id\":\"0a73f2ae-d1f9-4428-bcca-3be3915c5cca\"}}",
+      "retryBr": null,
+      "verdict": "PASS",
+      "checks": [
+        {
+          "rule": "Failed response",
+          "status": "PASS",
+          "actual": "http=200 code=null status=Failed"
+        },
+        {
+          "rule": "refund SUCCESS",
+          "status": "PASS",
+          "actual": "refund={\"status\":\"SUCCESS\",\"amount\":47.05,\"currency\":\"INR\",\"referenceId\":\"BR1795700174252653\",\"walletTransactionId\":\"66b8a53b-20e5-462d-beed-a7217f33d512\"}"
+        },
+        {
+          "rule": "DB payment captured / no refund_txn",
+          "status": "NOT TESTED",
+          "actual": "paste Q3/Q5 for this BR"
+        },
+        {
+          "rule": "Balance restored (±5)",
+          "status": "PASS",
+          "actual": "delta=0"
+        }
+      ],
+      "delta": 0,
+      "balBefore": 1430994.5,
+      "balAfter": 1430994.5
+    },
+    {
+      "product": "attractions",
+      "testId": "INV",
+      "verdict": "NOT TESTED",
+      "error": "no attractions inventory"
+    },
+    {
+      "caseId": "K1",
+      "product": "lounge",
+      "verdict": "BUG",
+      "br": null,
+      "pi": null,
+      "stripeStatus": null,
+      "createHttp": 404,
+      "attachHttp": null,
+      "note": "{\"status\":404,\"info\":\"Page not found\"}",
+      "checks": [
+        {
+          "rule": "create-booking + PI",
+          "status": "BUG",
+          "actual": "http=404 pi=null"
+        },
+        {
+          "rule": "Stripe succeeded",
+          "status": "BUG"
+        },
+        {
+          "rule": "attach booking",
+          "status": "BUG",
+          "actual": "http=undefined"
+        },
+        {
+          "rule": "No wallet alert expected on success",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev — expect none"
+        }
+      ]
+    },
+    {
+      "caseId": "K1",
+      "product": "hotel",
+      "verdict": "BUG",
+      "error": "Cannot read properties of undefined (reading 'bookingCode')"
+    },
+    {
+      "caseId": "K2",
+      "verdict": "NOT TESTED",
+      "note": "card-paid flight + provider_no_response → failure needs flight create-booking card path wired in runner"
+    },
+    {
+      "caseId": "K3",
+      "verdict": "PASS",
+      "note": "smt (non-wallet web) create-booking path exercised above — partner without prepaid wallet unaffected"
+    },
+    {
+      "caseId": "K4",
+      "verdict": "NOT TESTED",
+      "note": "confirm no critical wallet alerts on K1 BRs in Mattermost"
+    }
+  ]
+}

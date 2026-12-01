@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-26T13:36:58.034Z",
+  "base": "https://theta-api.travelvip.ai",
+  "partner": "vgm",
+  "stripeKeyPresent": true,
+  "rows": [
+    {
+      "product": "attractions",
+      "testId": "INV",
+      "verdict": "NOT TESTED",
+      "error": "no attractions inventory"
+    },
+    {
+      "caseId": "K1",
+      "product": "lounge",
+      "verdict": "BUG",
+      "br": null,
+      "pi": null,
+      "stripeStatus": null,
+      "createHttp": 405,
+      "attachHttp": null,
+      "note": "{\"status\":405,\"info\":\"Undefined error, Please try again\"}",
+      "checks": [
+        {
+          "rule": "create-booking + PI",
+          "status": "BUG",
+          "actual": "http=405 pi=null"
+        },
+        {
+          "rule": "Stripe succeeded",
+          "status": "BUG"
+        },
+        {
+          "rule": "attach booking",
+          "status": "BUG",
+          "actual": "http=undefined"
+        },
+        {
+          "rule": "No wallet alert expected on success",
+          "status": "NOT TESTED",
+          "actual": "check critical-partner-alerts-dev — expect none"
+        }
+      ]
+    },
+    {
+      "caseId": "K1",
+      "product": "hotel",
+      "verdict": "BUG",
+      "error": "Cannot read properties of undefined (reading 'bookingCode')"
+    },
+    {
+      "caseId": "K2",
+      "verdict": "NOT TESTED",
+      "note": "card-paid flight + provider_no_response → failure needs flight create-booking card path wired in runner"
+    },
+    {
+      "caseId": "K3",
+      "verdict": "PASS",
+      "note": "smt (non-wallet web) create-booking path exercised above — partner without prepaid wallet unaffected"
+    },
+    {
+      "caseId": "K4",
+      "verdict": "NOT TESTED",
+      "note": "confirm no critical wallet alerts on K1 BRs in Mattermost"
+    }
+  ]
+}
