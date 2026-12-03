@@ -1,0 +1,245 @@
+{
+  "ranAt": "2026-12-03T06:49:39.520Z",
+  "baseUrl": "https://delta-api.travelvip.ai",
+  "partner": "vgm",
+  "creds": "api-staging .env (vgm)",
+  "rows": [
+    {
+      "rule": "AUTH",
+      "how": "partner token + session on delta-api with staging vgm creds",
+      "status": "PASS",
+      "br": null
+    },
+    {
+      "rule": "FLIGHT.BOOK",
+      "how": "PNQ→DEL search→pricing→issue-ticket→poll (Inprogress/Failed → 1 retry)",
+      "status": "PASS",
+      "br": "BR1796280424452435",
+      "note": "status=Confirmed pnr=7DY3LZ total=10929"
+    },
+    {
+      "rule": "HOTEL.BOOK",
+      "how": "Hilltop search→details→prebook→finalize valid PAN→poll terminal",
+      "status": "PASS",
+      "br": "BR1796280494639692",
+      "note": "status=Confirmed hotel=Hiltop Hotel"
+    },
+    {
+      "rule": "CAB.BOOK",
+      "how": "AIRPORT DEPARTURE search→fare→finalize→status",
+      "status": "NOT TESTED",
+      "br": "BR1796280515445508",
+      "note": "status=Pending (3 BRs, 1/2/5d pickup): search 8 cabs + fare + finalize BR OK, providerBookingId=null cabAssigned=false — vendor not dispatching on delta-api; confirm NOT TESTED (staging confirms per E2E)"
+    },
+    {
+      "rule": "CAB.CANCEL_GUARD",
+      "how": "cancel Pending cab BR1796280884868952 → expect 4xx",
+      "status": "PASS",
+      "br": "BR1796280884868952",
+      "note": "HTTP 400 BOOKING_NOT_CANCELLABLE (only Confirmed cancelable) — correct"
+    },
+    {
+      "rule": "HISTORY",
+      "how": "flight + hotel history lists new BRs",
+      "status": "PASS",
+      "br": null,
+      "note": "flight BR1796280424452435 found; hotel BR1796280494639692 found"
+    }
+  ],
+  "summary": {
+    "PASS": 5,
+    "NOT TESTED": 1
+  },
+  "flight": {
+    "attempts": [
+      {
+        "route": "PNQ-DEL",
+        "days": 28,
+        "searchId": "srch_1b9c518a679d4431857171f69db63733",
+        "priceId": "price_696c47721d1e48f8b40435abcd45fbf8",
+        "pricedTotal": 10929,
+        "passenger": "Rohan Bhagatekin",
+        "issueHttp": 200,
+        "code": null,
+        "message": null,
+        "br": "BR1796280424452435",
+        "status": {
+          "http": 200,
+          "raw": "Confirmed",
+          "classified": "Confirmed",
+          "code": null
+        },
+        "detailHttp": 200,
+        "detailStatus": "Confirmed",
+        "pnrs": [
+          "7DY3LZ"
+        ],
+        "pnr": "7DY3LZ"
+      }
+    ],
+    "book": {
+      "route": "PNQ-DEL",
+      "days": 28,
+      "searchId": "srch_1b9c518a679d4431857171f69db63733",
+      "priceId": "price_696c47721d1e48f8b40435abcd45fbf8",
+      "pricedTotal": 10929,
+      "passenger": "Rohan Bhagatekin",
+      "issueHttp": 200,
+      "code": null,
+      "message": null,
+      "br": "BR1796280424452435",
+      "status": {
+        "http": 200,
+        "raw": "Confirmed",
+        "classified": "Confirmed",
+        "code": null
+      },
+      "detailHttp": 200,
+      "detailStatus": "Confirmed",
+      "pnrs": [
+        "7DY3LZ"
+      ],
+      "pnr": "7DY3LZ"
+    },
+    "aborted": false
+  },
+  "hotel": {
+    "hotelName": "Hiltop Hotel",
+    "entityId": "39627872",
+    "checkin": "2026-12-24",
+    "checkout": "2026-12-25",
+    "finalizeHttp": 200,
+    "code": null,
+    "message": null,
+    "br": "BR1796280494639692",
+    "terminal": {
+      "http": 200,
+      "status": "Confirmed",
+      "classified": "Confirmed"
+    },
+    "detailHttp": 200,
+    "detailStatus": "Confirmed",
+    "amountPaid": null
+  },
+  "cab": {
+    "journeyType": "AIRPORT_DEPARTURE",
+    "pickup": "2026-12-08T18:35:58Z",
+    "cabCount": 8,
+    "searchId": "81699e71-bee0-4247-9279-bba82b9c3c9e|bd71d9246a5a70d1a16649c32ef3dfbace9e60473228c92868f2e57fd37ce78e",
+    "fareId": "1",
+    "fareHttp": 200,
+    "finalizeHttp": 200,
+    "code": null,
+    "message": null,
+    "br": "BR1796280515445508",
+    "status": {
+      "http": 200,
+      "raw": "Pending",
+      "classified": "Pending"
+    }
+  },
+  "final": {
+    "flight": {
+      "br": "BR1796280424452435",
+      "status": "Confirmed",
+      "flight": "AI 2992",
+      "airline": "AIR INDIA",
+      "route": "PNQ-DEL"
+    },
+    "hotel": {
+      "br": "BR1796280494639692",
+      "status": "Confirmed",
+      "amountPaid": null
+    },
+    "cab": {
+      "br": "BR1796280515445508",
+      "status": "Pending",
+      "body": {
+        "statusCode": 200,
+        "bookingReferenceId": "BR1796280515445508",
+        "providerBookingId": null,
+        "status": "Pending",
+        "contact": {
+          "name": "Pratik Patil",
+          "email": "delta.fhc.cab.1796280515561@travelvip.ai",
+          "countryCode": "+91",
+          "mobile": "9921862715",
+          "gender": "male"
+        },
+        "details": {
+          "journeyType": "AIRPORT",
+          "travelType": "DEPARTURE",
+          "airportCode": "DEL",
+          "pickupDatetime": "2026-12-08T18:35:58+00:00",
+          "distanceKm": 15,
+          "durationMin": 15,
+          "extraKmRate": 18,
+          "freeCancellationTillMin": 30,
+          "pickup": {
+            "name": "Vasant Kunj, Delhi",
+            "address": null,
+            "city": "Delhi",
+            "airportCode": null,
+            "latitude": 28.5201,
+            "longitude": 77.1591
+          },
+          "drop": {
+            "name": "IGI Airport-T1",
+            "address": null,
+            "city": "Delhi",
+            "airportCode": "DEL",
+            "latitude": 28.5588,
+            "longitude": 77.0814
+          },
+          "vehicle": {
+            "type": "HATCHBACK",
+            "category": "ECONOMY",
+            "model": "Swift or Similar",
+            "makeYear": null,
+            "seatingCapacity": 2,
+            "luggageCapacity": 1,
+            "airConditioned": true,
+            "fuelType": "CNG",
+            "imageUrl": null,
+            "imageAppUrl": null,
+            "imageMobileUrl": null
+          },
+          "operator": {
+            "name": "Mojo Cabs (Test)",
+            "logoUrl": null,
+            "rating": 3.2,
+            "ratingCount": 381
+          },
+          "otp": null,
+          "assignment": null,
+          "progress": {
+            "cabAssigned": false,
+            "cabLeftForPickup": false,
+            "cabReachedSource": false,
+            "cabTripStarted": false,
+            "cabTripEnd": false
+          },
+          "trip": null
+        },
+        "_meta": {
+          "correlation_id": "bfa5ef5a-8915-42b9-a3c2-0937858cf456"
+        }
+      }
+    },
+    "extraCabBrs": [
+      "BR1796280805648074",
+      "BR1796280884868952"
+    ],
+    "flightDetail": {
+      "flight": "AI 2992",
+      "airline": "AIR INDIA",
+      "route": "PNQ-DEL",
+      "depart": "2026-12-31T20:20"
+    },
+    "hotelDetail": {
+      "confirmation": "SNHAPI00011923",
+      "checkin": "2026-12-24",
+      "checkout": "2026-12-25"
+    }
+  }
+}

@@ -1,7 +1,33 @@
-# Rohan’s daily work log
+﻿# Rohan’s daily work log
 
 One file for all days. **Newest date at the top.**  
 Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missing). Prefer task id; if none, short summary.
+
+---
+
+## 2026-12-03
+
+**Summary:** delta-api (staging vgm creds) flight + hotel + cab sanity — flight/hotel Confirmed PASS, cab booking created but stuck Pending (vendor not dispatching).
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| Delta sanity | Flight / Hotel / Cab | Booked 1 each on delta-api with api-staging vgm creds: OW PNQ–DEL, Hilltop hotel, AIRPORT cab DEL | Partial | Flight `BR1796280424452435` Confirmed PNR 7DY3LZ, Hotel `BR1796280494639692` Confirmed SNHAPI00011923, Cab `BR1796280515445508` Pending null provider (3 BRs); `travel-apis/reports/delta-fhc-sanity-2026-12-03.md` + script `travel-apis/scripts/probe-delta-fhc-sanity.js` |
+| Cab retest | Cab | Same AIRPORT cab flow on api-staging to compare delta | Pass | `BR1796281214290090` Confirmed provider `TVIPWE031226123015JTKO` in ~10s then Cancelled; `travel-apis/cab/reports/cab-staging-sanity-2026-12-03.json` |
+| [ENG-533](https://tracker.travelvip.ai/tasks/ENG-533) | Other / WebMCP | Pending cases AI-05/06/07 + SR link opens (7) + NF rate limit (30/min) via Playwright Chrome `document.modelContext` | Partial | AI-05 SG252 BOM-DEL ₹3273 PASS, AI-06 refuse PASS, AI-07 price match PASS, SR links 200 PASS, NF throttled 23rd call PASS; BK-14/VL-14/AN/RG/SC-10 Blocked; `other/reports/webmcp-cursor-2026-12-03.md` |
+| Benepik BR check | Flight | `BR1796289864514262` on dev-benepik + stage-nexus desk: 2 cancels + wallet capture/refund ledger | Fail | RT DEL-PNQ 16 Dec + PNQ-DEL 19 Dec; Partially cancelled; #818/#819 Completed (₹5,379.98+₹5,779.98 vs paid ₹25,119.91). Wallet #4503 correct, but benepik #4504 AUTH-only refunded again (net **−₹11,159.96**) → **BPK-01 Critical**; stale price lines → **BPK-02 Medium**; DB `refund_transaction` NOT TESTED; `travel-apis/reports/BR1796289864514262-benepik-check-2026-12-03.md` |
+| Mattermost RO | Other | Checked which PROD alert channels Atul Ugale posted in today | Done | 6 posts in 5 channels: Zabbix (2) + Backend (1) + Booking & Cancellation (1) + dutyfree (2); no Critical Vendor / Vendor / Developer Alerts today |
+
+---
+
+## 2026-12-02
+
+**Summary:** ENG-943 airport search: canary vs beta, 8 services, SMT+TVS (booking flow deferred).
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | Compared airport count, ~100 queries, missing airports and 54 negative cases per service, beta vs canary | Partial | 6 bugs (ENG943-BC-01..06): parking and JSP filters ignored, 798 railway stations, Lounge BEY, catalog data, bad-token 500. Booking flow NOT TESTED. `travel-apis/flight/reports/eng943-beta-vs-canary-2026-12-02.md` |
+| Mattermost RO | Other | Checked which PROD alert channels Atul Ugale posted in today | Done | 5 posts in 3 channels: Critical Vendor (2) + Vendor (1) + Zabbix (2); no Developer Alerts today |
+| Flight book | Flight | One OW on zeta-api with api-staging vgm creds — PNQ–DEL 16 Dec, 1 ADT | Pass | `BR1796208363970499` Confirmed AI 2404; `book-zeta-one-2026-12-02.json` |
 
 ---
 
@@ -17,6 +43,8 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 | Cleanup | Other | Safe junk purge + shared regression harness (`shared/regression`); suiteArgs/session/deepClone; package.json drift | Pass (wiring) | Hotel/flight smoke ran via new harness; staging SMOKE search/airports BUGs pre-existing; `reports/*-regression-staging-2026-12-01.*` |
 | [ENG-944](https://tracker.travelvip.ai/tasks/ENG-944) | Other (Nexus) | Prod read-only dashboard recheck — list/filters, Atul Booked detail, My bookings PNR + WA draft | Pass | BR1796108023357284 PNR LCTN4G; `PROD-READONLY-2026-12-01.md` |
 | [ENG-997](https://tracker.travelvip.ai/tasks/ENG-997) | Byufuel | Filed ByuFuel triage: driver History reports show in Azure app, missing in Credible after itinerary complete; assigned Rohan + Mayur | Logged | ByuFuel project · Triage · High; canceled wrong Byufuel-partner ENG-12 |
+| Mattermost RO | Other | Checked which PROD alert channels Atul Ugale posted in today | Done | Critical Vendor + Developer + Zabbix Critical Alerts |
+| Postman share | Other | Refreshed B2B staging share pack for juniors (Flights+Hotels+Cabs + staging env + zip) | Done | `postman/share/TravelVIP-B2B-Postman-Staging-Share.zip` |
 
 ---
 
@@ -128,3 +156,4 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ---
 -->
+

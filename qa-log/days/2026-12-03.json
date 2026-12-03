@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-03",
+  "entries": [
+    {
+      "task": "ENG-290",
+      "title": "delta-api flight booking sanity (PNQ-DEL OW)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/delta-fhc-sanity-2026-12-03.md"
+      ],
+      "notes": "BR1796280424452435 Confirmed PNR 7DY3LZ AI 2992 PNQ-DEL"
+    },
+    {
+      "task": "ENG-290",
+      "title": "delta-api hotel booking sanity (Hilltop)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/delta-fhc-sanity-2026-12-03.md"
+      ],
+      "notes": "BR1796280494639692 Confirmed SNHAPI00011923 Hiltop 24-25 Dec valid PAN"
+    },
+    {
+      "task": "ENG-290",
+      "title": "delta-api cab booking sanity (AIRPORT DEL)",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/reports/delta-fhc-sanity-2026-12-03.md"
+      ],
+      "notes": "BR1796280515445508 BR created search/fare/finalize OK stuck Pending providerBookingId null across 3 BRs; cancel guard 400 BOOKING_NOT_CANCELLABLE correct; vendor confirm NOT TESTED on delta"
+    },
+    {
+      "task": "ENG-290",
+      "title": "api-staging cab booking sanity (AIRPORT DEL)",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/cab/reports/cab-staging-sanity-2026-12-03.json"
+      ],
+      "notes": "BR1796281214290090 Confirmed provider TVIPWE031226123015JTKO then Cancelled refund 590.5/640.5"
+    },
+    {
+      "task": "ENG-533",
+      "title": "WebMCP pending cases AI-05/06/07 SR links NF",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "other/reports/webmcp-cursor-2026-12-03.md"
+      ],
+      "notes": "AI-05 flight PASS, AI-06 PASS, AI-07 PASS, SR links PASS, NF PASS; BK-14 VL-14 AN RG SC-10 BLOCKED"
+    },
+    {
+      "task": "",
+      "title": "BR1796289864514262 Benepik wallet capture/refund check (Stage-nexus + benepik-api + UI)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "BR check",
+      "result": "Fail",
+      "bugs": [
+        "BPK-01",
+        "BPK-02"
+      ],
+      "evidence": [
+        "travel-apis/reports/BR1796289864514262-benepik-check-2026-12-03.md"
+      ],
+      "notes": "2 completed PAX2 cancels. Wallet side correct (capture 25119.91, refunds 11159.96 net 13959.95) but benepik #4504 AUTH-only refunded again (net -11159.96); desk double-counts. DB refund_transaction NOT TESTED - needs travelx stamp."
+    }
+  ]
+}

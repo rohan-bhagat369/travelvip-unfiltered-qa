@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "entries": [
+    {
+      "task": "ENG-943",
+      "title": "Airport search canary vs beta: count, queries, missing airports, negative cases (8 services, SMT+TVS)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "ENG943-BC-01",
+        "ENG943-BC-02",
+        "ENG943-BC-03",
+        "ENG943-BC-04",
+        "ENG943-BC-05",
+        "ENG943-BC-06"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-beta-vs-canary-2026-12-02.md",
+        "travel-apis/flight/reports/eng943-beta-vs-canary/results.json"
+      ],
+      "notes": "Search/count/missing/negative compared on SMT+TVS. SY/IL/LB hidden except Lounge BEY. Booking flow NOT TESTED (deferred)."
+    },
+    {
+      "task": "ENG-943",
+      "title": "Removed fields impact: aiportCodeCity, address, preOrderEnabled, tag - API plus shop bundle read",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-fields-impact-2026-12-02.md"
+      ],
+      "notes": "Canary drops all 4 fields on every service incl dutyfree. Bundle normaliser rebuilds label and address client-side; tag chip and pre-order analytics stay absent. DutyFree pre-order comes from discountConfig, unaffected. Left for UI: Local Offers badge, header address, recent label, preorder purchase."
+    },
+    {
+      "task": "ENG-943",
+      "title": "Removed fields UI check: label, address, pre-order, Local Offers badge (Playwright beta vs canary)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-fields-impact-2026-12-02.md"
+      ],
+      "notes": "UI: lists, selected label, recent searches identical; Local Offers chip absent on both flights pickers (type-gated), never on canary - confirm intended; dutyfree pre-order browse+discounts work on canary. Booking confirmation NOT TESTED."
+    },
+    {
+      "task": "ENG-533",
+      "title": "WebMCP Cursor read-only + validation + security execution",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "WMC-01"
+      ],
+      "evidence": [
+        "other/reports/webmcp-cursor-2026-12-02.md"
+      ],
+      "notes": "28 tools PASS; VL/SC PASS except VL-13 leak; BK/AI/RG manual NOT TESTED"
+    }
+  ]
+}
