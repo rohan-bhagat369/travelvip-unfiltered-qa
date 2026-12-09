@@ -62,20 +62,25 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 | ID | Priority | Status | Notes |
 |----|----------|--------|-------|
 | DF-01 | P1 | **NOT TESTED** | Migrations |
-| DF-02 | P1 | **NOT TESTED** | Skipped for now — prepaid DutyFree WA |
-| DF-03 | P2 | **NOT TESTED** | Pay-at-store WA |
+| DF-02 | P1 | **PASS** | QA manual 2026-12-09 — prepaid DutyFree order → WhatsApp “order placed” with charged amount OK |
+| DF-03 | P2 | **PASS** | QA manual 2026-12-09 — pay-at-store order → WhatsApp quotes final price OK |
 | DF-04 | P1 | **PASS** | 2026-12-08 retest: dashboard status change works (`order_confirmed`, `order_ready`, `order_collected`) — unblocks prior “no usable status” block |
-| DF-05 … DF-10 | P1/P2 | **NOT TESTED** | Status edit unblocked (DF-04/11); WA send paths still not retested |
+| DF-05 | P2 | **PASS** | QA manual 2026-12-09 — save with no status change + Received/Partial → no WhatsApp |
+| DF-06 | P1 | **PASS** | QA manual 2026-12-09 — status change save succeeds **immediately** (Nexus not blocked by slow/notify path) |
+| DF-07 | P2 | **FAIL** | QA manual 2026-12-09 — fast Confirmed then Cancelled: customer got **both** Confirmed **and** Cancelled WhatsApp (expected: only Cancelled). Bug **DF-07-WA-RACE** |
+| DF-08 | P1 | **PASS** | Agent 2026-12-09: `POST https://api.travelvip.ai/api/dutyfree/notifyOrderStatus` — no key → **401**; wrong key → **401** `Invalid API key` |
+| DF-09 | P2 | **BLOCKED** | 2026-12-09 — needs eng console `app:whatsapp:retry-failed` + failed log row |
+| DF-10 | P2 | **BLOCKED** | 2026-12-09 — no access to `whatsapp_config.yml` kill switches |
 | DF-11 | P1 | **PASS** | 2026-12-08 retest: dashboard → **order_confirmed / order_ready / order_collected**; app `#TX1796666861614338` Delivered + Collected stepper · `DF-11-order-delivered-collected-app.png`. **DF-11-STATUS** closed. **DF-11-COPY** retest **PASS** + closed (Delivered copy OK) |
-| DF-27 | P2 | **PARTIAL** | Cancelled+refunded order 7236 detail OK (refund banner, net refund, provider id); failed/completed set not fully checked |
+| DF-27 | P2 | **PASS** | QA manual 2026-12-09 — Cancelled OK (prior); **Completed** + **Order history** PASS. **Failed:** status **removed** from Nexus dashboard · `DF-27-nexus-status-no-failed.png` |
 | DF-20 | P1 | **PASS** | QA manual 2026-12-07 — airport/terminal/destination sheet; back; switch airports; store list matches last airport |
 | DF-21 | P2 | **PASS** | QA manual 2026-12-07 — offer chips, offers view, filter/sort, search, scroll OK |
 | DF-22 | P1 | **PASS** | QA manual 2026-12-07 — replace-bag prompt when adding from another store |
-| DF-23 | P1 | **FAIL** | **Bug DF-23-CUSTOMS:** Cart has Glenlivet 100Cl ×3 (3 L) but Customs limits “Liquor” shows **0 L / 2** and “Nothing in your bag yet”. Evidence: https://prnt.sc/pJ2kHFeYVcXO · `DF-23-customs-fail.png`. **2026-12-08:** pending **backend changes** — retest after BE fix |
-| DF-24 | P1 | **PARTIAL** | QA manual 2026-12-07 — validation / issue chips work before checkout; not all force cases (unavailable / sold out / price change) fully exercised |
-| DF-25 … DF-26 | P1 | **NOT TESTED** | Place order (manual QA only) |
+| DF-23 | P1 | **PASS** | 2026-12-09 retest: Botanist Gin 20cl shows Customs **Liquor 0.2 of 1 L** · `DF-23-customs-liquor-0.2L-ok.jpg`. Prior fail SS kept: `DF-23-customs-fail.png`. Bug **DF-23-CUSTOMS** closed |
+| DF-24 | P1 | **PASS** | QA manual 2026-12-09 — validation chips + force cases (unavailable / sold out / price change) verified; no pay |
+| DF-25 … DF-26 | P1 | **NOT TESTED** | Place order (manual QA only) — no prod book |
 | DF-28 | P2 | **PARTIAL** | 2026-12-08 — verified on **PWA** (back / sheets / safe-area OK). **Native app** recheck **after release** still pending |
-| DF-29 | P3 | **NOT TESTED** | |
+| DF-29 | P3 | **FAIL** | QA manual 2026-12-09 Arabic: raw i18n keys on home (`dutyfree.dutyfree_home.cold.*`); store mixed EN/AR + footer key. Bug **DF-29-I18N** · `DF-29-ar-*.png` |
 
 ### 3) Booking assign + customer tier (TIER-*)
 
@@ -180,36 +185,37 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 
 ---
 
-## Verdict (as of 2026-12-08 evening)
+## Verdict (merged main + session as of 2026-12-09)
 
 | Metric | Count |
 |--------|------:|
-| **PASS** | **~49** matrix IDs (incl. full FLT-01…14, GL/HIS, TIER-01/02/04/06/07, DF-04/11/20–22, WAL-03/04, etc.) |
-| **FAIL** | **1** (DF-23 — waiting backend) |
-| **BLOCKED** | **0** |
-| **PARTIAL** | **3** (DF-24/27/28 only) |
-| **N/A** | **1** (GL-06 obsolete) |
-| **NOT TESTED** | remaining DF WA/place-order, TIER-03/05, SSR-02+, DUE/DC, ops smoke (REC-12 Pass) |
+| **PASS** | **most matrix** — REC-01…12 · FLT-01…14 · GL/HIS · TIER-01/02/04/06/07 · WAL-01…05 · SSR-01 · CAN-01 · BOB · DF-02…06/08/11/20–24/27 |
+| **FAIL** | **2** — **DF-07-WA-RACE** · **DF-29-I18N** |
+| **BLOCKED** | **2** — DF-09 · DF-10 (eng access) |
+| **PARTIAL** | **1** — DF-28 (native app after release) |
+| **N/A** | **1** — GL-06 |
+| **NOT TESTED** | DF-01/25/26 · TIER-03/05 · SSR-02…05 · DUE · DC · ops smoke |
 | **Release sign-off** | **No** |
 
 | Area | Verdict |
 |------|---------|
-| Nexus rec → flight book | **PASS path** — BR1796652917847659 · PNR K8IWGV · wallet captured → later **Cancelled + refunded** |
-| Flight offers / seat / logos / guest+history | **PASS** (FLT + GL/HIS complete except GL-06 N/A) |
-| DutyFree browse + status edit | **Mostly PASS**; customs **FAIL** (BE); WA/place-order NT |
-| Desktop BOB / Delay Care / cancel / many money paths | Cancel+refund **PASS** (CAN-01); BOB-01…06 **PASS**; Delay Care still NT |
+| Nexus rec → flight book | **PASS** — BR1796652917847659 · later **CAN-01 Cancelled + refunded** |
+| Flight offers / guest+history / BOB | **PASS** |
+| DutyFree | **Mostly PASS**; open **DF-07** WA race + **DF-29** AR i18n; DF-09/10 blocked; DF-28 native pending |
+| SSR / Delay Care / dues | **NOT TESTED** (SSR catalogue empty) |
 
-**Open bugs:** DF-23-CUSTOMS (Medium, pending backend) · **REL1207-TIMELINE-01** (Medium) — My bookings Timeline empty for **BR1796652917847659** while booking-detail timeline has 4 events · Closed: DF-11-STATUS, DF-11-COPY
+**Open bugs:** DF-07-WA-RACE (Medium) · DF-29-I18N (Medium) · **REL1207-TIMELINE-01** (Medium) · Closed: DF-11-STATUS, DF-11-COPY, **DF-23-CUSTOMS**
 
 ---
 
 ## Remaining high-value (if continuing later)
 
-**FAIL:** DF-23-CUSTOMS  
-**BLOCKED:** —  
-**PARTIAL:** DF-24/27/28 · (smoke E2E flight)  
-**NOT TESTED (high):** DF-01/02/03/05–10/25/26/29 · TIER-03/05 · SSR-02 (catalogue empty) / SSR-03–05 · DUE/DC · ops smoke  
-**N/A:** GL-06 · **Closed:** DF-11-STATUS · **PASS late:** FLT-01…04 · FLT-08  
+**FAIL:** DF-07-WA-RACE · DF-29-I18N · REL1207-TIMELINE-01  
+**BLOCKED:** DF-09 · DF-10  
+**PARTIAL:** DF-28  
+**NOT TESTED (high):** DF-01/25/26 · TIER-03/05 · SSR-02…05 · DUE/DC · ops smoke  
+**N/A:** GL-06 · **Closed:** DF-11-STATUS · DF-11-COPY · DF-23-CUSTOMS  
+
 
 
 

@@ -7,10 +7,11 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ## 2026-12-09
 
-**Summary:** Release 2026-12-07 wallet — WAL-03 PASS via Mattermost PROD smt `wallet.low_balance` (2026-12-07 18:38 UTC).
+**Summary:** Release 2026-12-07 — merged main REC/WAL/TIER/CAN/BOB Pass + Atul DF session (WA/customs/i18n).
 
 | Task | Product | What I did | Result | Evidence / notes |
 |------|---------|------------|--------|------------------|
+| REL-2026-12-07 | Other (DF) | DF-02/03/05/06/08/23/24/27 Pass; DF-07 Fail (both WA); DF-29 Fail (AR keys); DF-09/10 Blocked | Partial | Bugs DF-07-WA-RACE + DF-29-I18N; DF-23 closed; `CHANGELOG-QA-REPORT.md` |
 | REL-2026-12-07 | Other (Wallet) | WAL-03 low-balance alert on Mattermost Critical Partner Alerts (smt PROD) | Pass | Post `be813rqegffb5dma6rgz53juar`; `WAL-03-mattermost-smt-low-balance.md` |
 | REL-2026-12-07 | Other (Wallet) | WAL-04 Nexus Wallet alerts section visible with all filters | Pass | Assisted booking → `/wallets/alerts`; wallet pack complete (WAL-01…05 PASS) |
 | REL-2026-12-07 | Other (Tier) | TIER-03 benefits → agent ledger | Not tested | No Benefits UI on flight BR1796652917847659; User ledger Dec filter empty / only old rows |
