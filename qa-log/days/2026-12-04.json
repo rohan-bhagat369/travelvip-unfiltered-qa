@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-04",
+  "entries": [
+    {
+      "task": "ENG-290",
+      "title": "SMT hotel B2B cases on preprod-edge (no book)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "SMT hotel regression",
+      "result": "Fail",
+      "bugs": [
+        "SMT-HOTEL-SORT-01",
+        "SMT-HOTEL-VAL-01",
+        "SMT-HOTEL-FLOW-01",
+        "SMT-HOTEL-PAGE-01",
+        "SMT-HOTEL-UN-01",
+        "SMT-HOTEL-LAST-01",
+        "SMT-HOTEL-ENC-01"
+      ],
+      "evidence": [
+        "travel-apis/hotel/reports/smt-hotel-regression-2026-12-04.md",
+        "travel-apis/hotel/reports/smt-hotel-regression-2026-12-04.json"
+      ],
+      "notes": "122 rows: 59 PASS, 47 BUG, 16 NOT TESTED. Cities Delhi/Mumbai/Jaipur/Pune/Dubai/Singapore resolved via autocomplete; filter cities Mumbai+Dubai. Chain brand NOT TESTED (no chain facet). NEGPRICE details rooms=0 for many 2nd/3rd hotels -> NOT TESTED."
+    },
+    {
+      "task": "",
+      "title": "BR1796369652685037 Benepik wallet capture/refund check (Stage-nexus + benepik-api + UI)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "BR check",
+      "result": "Fail",
+      "bugs": [
+        "BPK-03",
+        "BPK-04"
+      ],
+      "evidence": [
+        "travel-apis/reports/BR1796369652685037-benepik-check-2026-12-04.md",
+        "travel-apis/reports/BR1796369652685037-benepik-deep-2026-12-04.json"
+      ],
+      "notes": "OW DEL-PNQ 30 Dec, Partially cancelled; #822 Completed PAX2 refund 3683.47 charge 1700 vs paid 10766.94. Wallet #4516 + benepik #4517 both Captured full (BPK-01 AUTH-only NOT reproduced). Desk double-counts to 7366.94 Kept 0 Net 14166.94 -> BPK-03. Reschedule originals 8412/8413 still Confirmed -> BPK-04. DB refund_transaction NOT TESTED."
+    },
+    {
+      "task": "ENG-290",
+      "title": "SMT hotel rerun post-deployment (no book)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "SMT hotel regression rerun",
+      "result": "Fail",
+      "bugs": [
+        "SMT-HOTEL-SORT-01",
+        "SMT-HOTEL-VAL-01",
+        "SMT-HOTEL-FLOW-01",
+        "SMT-HOTEL-PAGE-01",
+        "SMT-HOTEL-UN-01",
+        "SMT-HOTEL-LAST-01",
+        "SMT-HOTEL-ENC-01"
+      ],
+      "evidence": [
+        "travel-apis/hotel/reports/smt-hotel-regression-2026-12-04.md",
+        "travel-apis/hotel/reports/smt-hotel-detailed-report-2026-12-04.md"
+      ],
+      "notes": "Post-deployment rerun 122 rows: 58 PASS, 50 BUG, 14 NOT TESTED (prev 59/47/16). All 7 root causes still failing. Delta is inventory total drift (filter cities now Delhi+Dubai; Dubai F6/P4 and P5 flips). NEGPRICE improved (Mumbai D2/D3 now PASS with rooms). Bugs remain open; not closed."
+    }
+  ]
+}

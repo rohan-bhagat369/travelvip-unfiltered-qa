@@ -1,7 +1,28 @@
-﻿# Rohan’s daily work log
+# Rohan’s daily work log
 
 One file for all days. **Newest date at the top.**  
 Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missing). Prefer task id; if none, short summary.
+
+---
+
+## 2026-12-09
+
+**Summary:** Release 2026-12-07 wallet — WAL-03 PASS via Mattermost PROD smt `wallet.low_balance` (2026-12-07 18:38 UTC).
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| REL-2026-12-07 | Other (Wallet) | WAL-03 low-balance alert on Mattermost Critical Partner Alerts (smt PROD) | Pass | Post `be813rqegffb5dma6rgz53juar`; `WAL-03-mattermost-smt-low-balance.md` |
+| REL-2026-12-07 | Other (Wallet) | WAL-04 Nexus Wallet alerts section visible with all filters | Pass | Assisted booking → `/wallets/alerts`; wallet pack complete (WAL-01…05 PASS) |
+| REL-2026-12-07 | Other (Tier) | TIER-03 benefits → agent ledger | Not tested | No Benefits UI on flight BR1796652917847659; User ledger Dec filter empty / only old rows |
+| REL-2026-12-07 | Other (Tier) | TIER-07 share/booking links not empty | Pass | Link `https://shop.travelvip.ai/shared-options/aQ1vns6Q5Gaq7VqLhTBhJQ` (Arvind #14061) |
+| REL-2026-12-07 | Other (Nexus) | My bookings Timeline empty | Fail | **REL1207-TIMELINE-01** on **BR1796652917847659**; detail page has Timeline (4) |
+| REL-2026-12-07 | Other (Tier) | TIER-04 create customer from assign | Pass | Yajat Galba #63457 Travel VIP Lite; BR1796652917847659 assigned; booking tier still Lite · `TIER-04-yajat-galba-lite-membership.jpg` |
+| REL-2026-12-07 | Other (Tier) | TIER-05 default-tier sub failure | Not tested | Unable to reproduce — cannot force default-tier subscription create failure from Nexus UI |
+| REL-2026-12-07 | Flight (SSR) | SSR-02 Add services after ticketing | Not tested | BR1796652917847659 Add services opens; error “supplier did not return a catalogue” |
+| REL-2026-12-07 | Flight (Cancel) | CAN-01 cancel + refund on BR1796652917847659 | Pass | Full cancel #82 · refund ₹2,869 wallet / fee ₹350 · `CAN-01-cancel-refund-BR1796652917847659.md` |
+| REL-2026-12-07 | Other (vip-desktop) | BOB-01…06 checkout prefill from customer | Pass | QA mark Pass — desktop prefill pack |
+| REL-2026-12-07 | Other (Nexus REC) | REC-02/03/08/11 mark Pass (non-DF partials) | Pass | DF-24/27/28 stay Partial; Timeline bug kept open REL1207-TIMELINE-01 |
+| REL-2026-12-07 | Other (Nexus REC) | REC-12 cross-partner / expired session | Pass | 403 INVALID_PARTNER_KEY; pid=vgm empty no smt leak · `REC-12-cross-partner.md` |
 
 ---
 

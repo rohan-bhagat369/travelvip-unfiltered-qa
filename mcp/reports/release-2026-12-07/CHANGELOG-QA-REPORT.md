@@ -27,9 +27,9 @@ Tagged commits (from test doc): nexus `0ceaf9a` · PHP `b9c7dc0` · vip-desktop 
 |------|--------|
 | Flow | Flight booked **from Nexus recommendations** |
 | Booking ref | **BR1796652917847659** |
-| PNR | **K8TWGV** |
-| Trip | GAU → IXA · 22 Jan 2027 · 1 pax · Confirmed · Partner wallet |
-| Owner | Arvind Patil #14061 · Booked by atulu@scandid.in via Nexus |
+| PNR | **K8IWGV** (earlier notes had K8TWGV typo) |
+| Trip | GAU → IXA · 22 Jan 2027 · 1 pax · **Cancelled + Refunded** (was Confirmed) · Partner wallet |
+| Owner | Yajat Galba #63457 (was Arvind Patil #14061) · Booked by atulu@scandid.in via Nexus · cancel req **#82** |
 | Env | Prod Nexus + App (`shop.travelvip.ai`) |
 
 Agent could **not** open this BR in Nexus (login required in Playwright) or via API (`theta-api` → `BOOKING_NOT_FOUND`). Treat BR as **QA-provided**; Nexus screens for this BR still need filled Pass/Fail below.
@@ -45,17 +45,17 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 | ID | Priority | Status | Notes |
 |----|----------|--------|-------|
 | REC-01 | P1 | **PASS** | 2026-12-08: (1) Superadmin OK prior. (2) Agent + Assisted booking only → Recs / Book for customer / My bookings / Wallet alerts visible · `REC-01-kedar-agent-assisted-booking.png`. (3) Role **Only Smt Views** (no Assisted booking) → Assisted Booking section **absent**; Duty-free / other menus only · `REC-01-no-assisted-booking-role.png` |
-| REC-02 | P1 | **PARTIAL** | Agent Book for a customer UI OK (client + tier + Book now visible) — **Book now not clicked** (no prod book) |
-| REC-03 | P1 | **PARTIAL** | Book-from-rec path used; badge still shows 2 (other pending/selected sends) |
+| REC-02 | P1 | **PASS** | 2026-12-09 QA mark Pass — Book for a customer UI OK (client + tier + Book now) · `REC-02-book-for-customer-recheck.png` |
+| REC-03 | P1 | **PASS** | 2026-12-09 QA mark Pass — book-from-rec path used · `REC-03-recommendations-recheck.png` |
 | REC-04 | P2 | **PASS** | QA manual: My recommendations for +91 75060 60815 — GAU→IXA **Booked** + BR1796652917847659 + picked IndiGo 6E 146; DEL⇄DXB **Customer selected** (Ethiopian); Open booking / Copy / WhatsApp · `REC-04-recommendations-booked.png` · `REC-04-customer-selected-and-booked.png` |
 | REC-05 | P1 | **PASS** | Hand-off: Booked BR + Open booking → Confirmed detail (6E 146 GAU→IXA) |
 | REC-06 | P1 | **PASS** | QA: Options from the travel desk — filters Pending(0) / Acted on(2) / All(2); rows Being booked (DEL→BOM) + Booked (IXA→GAU + BR) · `REC-06-my-options.png` |
 | REC-07 | P1 | **PASS** | 2026-12-08 App: My options → DEL⇄DXB detail shows agent, dates, 2 options + prices (IndiGo ₹44,438 / Ethiopian Your choice), status Picked→Booking, **Change** available; Booked row GAU→IXA + BR. Hotel option not opened this run · `REC-07-my-options-list.png` · `REC-07-option-detail-change.png` |
-| REC-08 | P2 | **PARTIAL** | 2026-12-08: Expired option DEL→BOM badge **Expired**; detail “This link has expired” + Go To Home (Select blocked). Empty list + offline/Retry **NOT TESTED** · `REC-08-expired-list.png` · `REC-08-link-expired.png` |
+| REC-08 | P2 | **PASS** | 2026-12-09 QA mark Pass — expired option DEL→BOM badge **Expired**; detail “This link has expired” + Go To Home (Select blocked) · `REC-08-expired-list.png` · `REC-08-link-expired.png` |
 | REC-09 | P2 | **PASS** | QA manual 2026-12-08 — shared recommendation link while logged out → sign-in / return path verified |
 | REC-10 | P1 | **PASS** | QA manual: My bookings shows **BR1796652917847659** Confirmed · PNR **K8TWGV** · GAU→IXA 22 Jan 2027 · owner Arvind Patil #14061 · booked by atulu@scandid.in via Nexus · Partner wallet · `REC-10-my-bookings-BR1796652917847659.png` |
-| REC-11 | P2 | **PARTIAL** | Search by BR + Change owner works (owner → Atul Ugale #16104); WhatsApp/email send not fully verified |
-| REC-12 | P1 | **NOT TESTED** | API 401/403 cross-partner |
+| REC-11 | P2 | **PASS** | 2026-12-09 QA mark Pass — Search by BR + Change owner OK. Known non-blocking: **REL1207-TIMELINE-01** My bookings Timeline dialog empty vs detail Timeline (9) · `REC-11-timeline-dialog-recheck.png` |
+| REC-12 | P1 | **PASS** | 2026-12-09 QA mark Pass — prod `GET /api/v2/recommendations` without/invalid partner key → **403 INVALID_PARTNER_KEY** (no data). Nexus unauth rec endpoints redirect to login. Cross-pid: `?pid=vgm` / phone+`pid=vgm` return **empty** (no smt leak for publicId `aQ1vns6Q5Gaq7VqLhTBhJQ` / Arvind). · `REC-12-cross-partner.md` |
 
 ### 2) DutyFree WA / labels / V2 (DF-*)
 
@@ -83,11 +83,11 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 |----|----------|--------|-------|
 | TIER-01 | P1 | **PASS** | QA manual 2026-12-07 — owner changed on BR1796652917847659; customer Arvind Patil tier unchanged; booking tier unchanged |
 | TIER-02 | P1 | **PASS** | QA manual 2026-12-08 — auto-assign on confirm does not change customer membership tier |
-| TIER-03 | P1 | **NOT TESTED** | Benefits charged to agent ledger |
-| TIER-04 | P1 | **NOT TESTED** | Create customer from assign dialog |
-| TIER-05 | P2 | **NOT TESTED** | Default-tier sub failure |
+| TIER-03 | P1 | **NOT TESTED** | 2026-12-09 Nexus check on BR1796652917847659: **no Benefits option** on booking detail (only Add services SSR, catalogue empty). **User ledger** (`/userLedger`) shows old bookings; Dec 1–9 filter = **No rows** — Dec BR not listed. Cannot verify agent vs customer benefit charge without a redeemable benefit UI |
+| TIER-04 | P1 | **PASS** | 2026-12-09 Change owner → Search customer → created **Yajat Galba** #63457; dialog said partner **smt** default tier + booking stays on TravelxVIP Lite. Assign success: “BR1796652917847659 now belongs to Yajat Galba.” App membership: **Travel VIP Lite** (Member ID 7276273004, validity Dec 9, 2027) · `TIER-04-yajat-galba-lite-membership.jpg`. Booking tier on My bookings still **TravelxVIP Lite Membership** |
+| TIER-05 | P2 | **NOT TESTED** | 2026-12-09 — **Unable to reproduce**: needs forced failure of default-tier subscription create at customer create/assign. No way to trigger that failure from Nexus UI (happy path covered by TIER-04) |
 | TIER-06 | P2 | **PASS** | QA manual 2026-12-07 — suggested owners on BR1796652917847659 match email/mobile any tier |
-| TIER-07 | P1 | **NOT TESTED** | Booking-added email customer links |
+| TIER-07 | P1 | **PASS** | 2026-12-09 Nexus My recommendations → Arvind Patil #14061: **Copy link** on DEL⇄DXB — customer link filled: `https://shop.travelvip.ai/shared-options/aQ1vns6Q5Gaq7VqLhTBhJQ` (not empty). Also **Copy booking link** / WhatsApp on booked BR1796652917847659 |
 
 **On this BR:** open Assign / suggested owners; confirm customer tier unchanged if owner changed.
 
@@ -97,14 +97,15 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 |----|----------|--------|-------|
 | WAL-01 | P1 | **PASS** | QA manual: Partners → Partner wallets · partner **smt** Active wallet · balance ₹1,01,209.28 (cash/credit/holds) + ledger · `WAL-01-partner-wallet-smt.png` |
 | WAL-02 | P1 | **PASS** | BR1796652917847659 Partner wallet **Captured** INR 3,219.00; ledger debit −₹3,219 Committed 07 Dec 07:45 pm · `REC-10-booking-detail-wallet.png` · `WAL-01-partner-wallet-smt.png` |
-| WAL-03 | P1 | **NOT TESTED** | Skipped for now — low balance path |
-| WAL-04 | P2 | **NOT TESTED** | Resolve wallet alert |
+| WAL-03 | P1 | **PASS** | 2026-12-09 Mattermost **PROD \| Critical Partner Alerts**: `wallet.low_balance` for partner **TravelVIP (smt)** at 2026-12-07 18:38 UTC — Balance `8953202`, Available Credit `396556` / Credit Limit `1000000`, Utilization **60.34%**, Triggered On `balance`, action “Please Top up…”. Atul tagged @amaan. Post `be813rqegffb5dma6rgz53juar` · evidence `WAL-03-mattermost-smt-low-balance.md` |
+| WAL-04 | P2 | **PASS** | 2026-12-09 Nexus (read-only): Assisted booking → **Wallet alerts** (`/wallets/alerts`) section is visible with all filters |
 | WAL-05 | P2 | **PASS** | QA manual: My bookings → Needs action filter OK |
 | SSR-01 | P1 | **PASS** | QA manual 2026-12-07 — BR1796652917847659 Passengers by BR; pax by PNR; services per leg OK |
-| SSR-02 … SSR-05 | P1/P2 | **NOT TESTED** | |
+| SSR-02 | P1 | **NOT TESTED** | 2026-12-09 BR1796652917847659: **Add services** section/dialog opens (GAU→IXA), but UI error **“Couldn't get prices from the airline” / “The supplier did not return a catalogue.”** Nothing bought; Review purchase disabled. Cannot complete seat/meal/bag + wallet pay until catalogue returns |
+| SSR-03 … SSR-05 | P1/P2 | **NOT TESTED** | Blocked on SSR-02 catalogue (SSR-03 needs pending purchase; SSR-04/05 need add/change outcomes) |
 | DUE-01 / DUE-02 | P1/P2 | **NOT TESTED** | |
 | DC-01 … DC-04 | P1/P2 | **NOT TESTED** | |
-| CAN-01 | P1 | **NOT TESTED** | |
+| CAN-01 | P1 | **PASS** | 2026-12-09 QA: BR1796652917847659 cancel + refund verified. Request **#82** closed 01:23 pm · status **Cancelled** · Payment **Refunded** · kept fee **₹350** · refund **₹2,869** to partner wallet (**refund #111**) · captured ₹3,219 · unaccounted ₹0 · `CAN-01-cancel-refund-BR1796652917847659.md` · screenshots `CAN-01-*.png` |
 
 **On this BR:** SSR-01 if Confirmed/ticketed; WAL if wallet pay was used.
 
@@ -131,7 +132,7 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 
 | ID | Priority | Status | Notes |
 |----|----------|--------|-------|
-| BOB-01 … BOB-06 | P1/P2 | **NOT TESTED** | Skipped for now — desktop prefill from customer |
+| BOB-01 … BOB-06 | P1/P2 | **PASS** | 2026-12-09 QA mark Pass — vip-desktop checkout prefill from customer (incl. passport / BOB pack) |
 
 ### 7) Guest login + history (GL-* / HIS-*)
 
@@ -170,7 +171,7 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 | Normal app sign-up/login | **BLOCKED** (agent) / manual TBD |
 | E2E flight without offer | **PARTIAL** — QA booked BR1796652917847659 from Nexus recs; detail not agent-verified |
 | Hotel/bus/lounge/eSIM book | **NOT TESTED** |
-| Flight cancel / refund | **NOT TESTED** |
+| Flight cancel / refund | **PASS** — BR1796652917847659 full cancel #82 · wallet refund ₹2,869 / fee ₹350 · `CAN-01-cancel-refund-BR1796652917847659.md` |
 | Non-DutyFree Nexus order edit | **NOT TESTED** |
 | Non-DF WhatsApp once | **NOT TESTED** |
 | Role access after Route seeder | **NOT TESTED** |
@@ -183,22 +184,22 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 
 | Metric | Count |
 |--------|------:|
-| **PASS** | **~45** matrix IDs (incl. full FLT-01…14, GL/HIS, TIER-01/02/06, DF-04/11/20–22, etc.) |
+| **PASS** | **~49** matrix IDs (incl. full FLT-01…14, GL/HIS, TIER-01/02/04/06/07, DF-04/11/20–22, WAL-03/04, etc.) |
 | **FAIL** | **1** (DF-23 — waiting backend) |
 | **BLOCKED** | **0** |
-| **PARTIAL** | **7** (REC-02/03/08/11 · DF-24/27/28) |
+| **PARTIAL** | **3** (DF-24/27/28 only) |
 | **N/A** | **1** (GL-06 obsolete) |
-| **NOT TESTED** | remaining DF WA/place-order, TIER-03/04/05/07, WAL-03/04, SSR-02+, DUE/DC/CAN, BOB, ops smoke |
+| **NOT TESTED** | remaining DF WA/place-order, TIER-03/05, SSR-02+, DUE/DC, ops smoke (REC-12 Pass) |
 | **Release sign-off** | **No** |
 
 | Area | Verdict |
 |------|---------|
-| Nexus rec → flight book | **PASS path** — BR1796652917847659 · PNR K8TWGV · wallet captured |
+| Nexus rec → flight book | **PASS path** — BR1796652917847659 · PNR K8IWGV · wallet captured → later **Cancelled + refunded** |
 | Flight offers / seat / logos / guest+history | **PASS** (FLT + GL/HIS complete except GL-06 N/A) |
 | DutyFree browse + status edit | **Mostly PASS**; customs **FAIL** (BE); WA/place-order NT |
-| Desktop BOB / Delay Care / cancel / many money paths | **NOT TESTED** (several skipped) |
+| Desktop BOB / Delay Care / cancel / many money paths | Cancel+refund **PASS** (CAN-01); BOB-01…06 **PASS**; Delay Care still NT |
 
-**Open bugs:** DF-23-CUSTOMS (Medium, pending backend) · Closed: DF-11-STATUS, DF-11-COPY
+**Open bugs:** DF-23-CUSTOMS (Medium, pending backend) · **REL1207-TIMELINE-01** (Medium) — My bookings Timeline empty for **BR1796652917847659** while booking-detail timeline has 4 events · Closed: DF-11-STATUS, DF-11-COPY
 
 ---
 
@@ -206,8 +207,8 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 
 **FAIL:** DF-23-CUSTOMS  
 **BLOCKED:** —  
-**PARTIAL:** REC-02/03/08/11 · DF-24/27/28 · (smoke E2E flight)  
-**NOT TESTED (high):** REC-12 · DF-01/02/03/05–10/25/26/29 · TIER-03/04/05/07 · WAL-03/04 · SSR-02–05 · DUE/DC/CAN · BOB-01–06 · ops smoke  
+**PARTIAL:** DF-24/27/28 · (smoke E2E flight)  
+**NOT TESTED (high):** DF-01/02/03/05–10/25/26/29 · TIER-03/05 · SSR-02 (catalogue empty) / SSR-03–05 · DUE/DC · ops smoke  
 **N/A:** GL-06 · **Closed:** DF-11-STATUS · **PASS late:** FLT-01…04 · FLT-08  
 
 

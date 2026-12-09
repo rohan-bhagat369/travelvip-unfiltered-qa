@@ -125,12 +125,24 @@ async function sendCallback(bookingId, status, extra = {}) {
   return { status: r.status, ok: r.ok, data, message: msgOf({ data }) };
 }
 
+// Avoid gamma finalize 500 from reusing the same hotel+stay (cache collision).
+const usedStayKeys = new Set();
+function stayKey(entityId, checkinDays, nights) {
+  return `${entityId}|d${checkinDays}|n${nights}`;
+}
+
 async function findBookable(hotel, { preferFreeCancel = null, preferNonRefundable = false } = {}) {
-  const entityIds = ['39627872', config.hotel.defaultEntityId, '2869073'].filter(Boolean);
-  const dayCandidates = [21, 28, 35, 14, 45, 60];
+  const entityIds = [...new Set(['39627872', config.hotel.defaultEntityId, '2869073', '39657625'].filter(Boolean))];
+  // Unique offsets so each Part A book hits a fresh search/date.
+  const dayCandidates = [
+    22, 24, 26, 28, 30, 32, 34, 36, 38, 40,
+    42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 63, 66,
+  ];
   for (const entityId of entityIds) {
     for (const checkinDays of dayCandidates) {
       for (const nights of [1, 2]) {
+        const key = stayKey(entityId, checkinDays, nights);
+        if (usedStayKeys.has(key)) continue;
         const searchBody = buildSearchBody({
           entityId,
           checkinDays,
@@ -163,8 +175,13 @@ async function findBookable(hotel, { preferFreeCancel = null, preferNonRefundabl
         for (const room of rooms.slice(0, 10)) {
           const prebook = await hotel.prebook({ bookingCode: room.bookingCode, requestId });
           if (!isPrebookSuccess(prebook)) continue;
+          usedStayKeys.add(key);
+          console.log(`  stay ${key} ${searchBody.checkin}→${searchBody.checkout}`);
           return {
             entityId,
+            checkinDays,
+            nights,
+            stayKey: key,
             searchBody,
             details,
             prebook,
@@ -216,10 +233,10 @@ function buildFinalizeBody({ prebook, details, searchBody, bookingCode, requestI
   return body;
 }
 
-async function createPendingBooking(hotel, suffix = '', attempts = 4) {
+async function createPendingBooking(hotel, suffix = '', attempts = 6) {
   let lastErr = null;
   for (let i = 0; i < attempts; i += 1) {
-    if (i > 0) await sleep(4000 + i * 2000);
+    if (i > 0) await sleep(2000 + i * 1000);
     const found = await findBookable(hotel, { preferFreeCancel: true });
     if (!found) {
       lastErr = 'no inventory';
@@ -239,6 +256,7 @@ async function createPendingBooking(hotel, suffix = '', attempts = 4) {
     }
     lastErr = `finalize HTTP ${finalize.status}`;
     console.log('  finalize fail', finalize.status, brief(finalize.data, 280));
+    // Stay already reserved in usedStayKeys — next loop picks a different date.
     if (finalize.status !== 500) break;
   }
   return { error: lastErr || 'finalize failed' };
@@ -637,27 +655,21 @@ async function runPartA(hotel, accessToken) {
   // A1.4 immediate CONFIRMED (no status poll before callback)
   console.log('\n--- A1.4 just-created → CONFIRMED ---');
   {
-    const found = await findBookable(hotel, { preferFreeCancel: true });
-    if (!found) {
-      results['A1.4'] = { status: 'NOT TESTED', note: 'no inventory' };
+    const created = await createPendingBooking(hotel, 'Four');
+    const br = created.br;
+    console.log('finalize', created.finalize?.status, br, created.status);
+    if (!br) {
+      results['A1.4'] = { status: 'NOT TESTED', note: created.error || 'no BR', detail: brief(created.finalize?.data) };
     } else {
-      const body = buildFinalizeBody({ ...found, pan: VALID_PAN, guestSuffix: 'Four' });
-      const finalize = await hotel.finalizeBooking(body);
-      const br = finalize.data?.bookingRefId || finalize.data?.bookingReferenceId;
-      console.log('finalize', finalize.status, br, finalize.data?.status);
-      if (!br) {
-        results['A1.4'] = { status: 'NOT TESTED', note: 'no BR', detail: brief(finalize.data) };
-      } else {
-        const cb = await sendCallback(br, 'CONFIRMED');
-        const after = await waitStatus(hotel, br, { want: 'Confirmed|Failed', max: 12 });
-        results['A1.4'] = {
-          status: /Confirmed/i.test(String(after?.status || '')) ? 'PASS' : 'BUG',
-          br,
-          finalizeStatus: finalize.data?.status,
-          callbackMsg: cb.message,
-          after: after?.status,
-        };
-      }
+      const cb = await sendCallback(br, 'CONFIRMED');
+      const after = await waitStatus(hotel, br, { want: 'Confirmed|Failed', max: 12 });
+      results['A1.4'] = {
+        status: /Confirmed/i.test(String(after?.status || '')) ? 'PASS' : 'BUG',
+        br,
+        finalizeStatus: created.status,
+        callbackMsg: cb.message,
+        after: after?.status,
+      };
     }
   }
 
@@ -734,16 +746,23 @@ async function runPartA(hotel, accessToken) {
   // A4.1 non-refundable cancel then CANCELLED
   console.log('\n--- A4.1 non-refundable cancel → CANCELLED callback ---');
   {
-    const found = await findBookable(hotel, { preferNonRefundable: true });
+    let found = null;
+    let finalize = null;
+    let br = null;
+    for (let i = 0; i < 6 && !br; i += 1) {
+      found = await findBookable(hotel, { preferNonRefundable: true });
+      if (!found) break;
+      const body = buildFinalizeBody({ ...found, pan: VALID_PAN, guestSuffix: `Nonref${i}` });
+      finalize = await hotel.finalizeBooking(body);
+      br = finalize.data?.bookingRefId || finalize.data?.bookingReferenceId || null;
+      if (!br) console.log('  A4.1 finalize fail', finalize.status, brief(finalize.data, 200));
+      if (!br && finalize.status !== 500) break;
+    }
     if (!found) {
       results['A4.1'] = { status: 'NOT TESTED', note: 'no non-refundable inventory' };
+    } else if (!br) {
+      results['A4.1'] = { status: 'NOT TESTED', note: 'finalize failed', detail: brief(finalize?.data) };
     } else {
-      const body = buildFinalizeBody({ ...found, pan: VALID_PAN, guestSuffix: 'Nonref' });
-      const finalize = await hotel.finalizeBooking(body);
-      const br = finalize.data?.bookingRefId || finalize.data?.bookingReferenceId;
-      if (!br) {
-        results['A4.1'] = { status: 'NOT TESTED', note: 'finalize failed', detail: brief(finalize.data) };
-      } else {
         await sendCallback(br, 'CONFIRMED');
         const conf = await waitStatus(hotel, br, { want: 'Confirmed', max: 12 });
         if (!/Confirmed/i.test(String(conf?.status || ''))) {
@@ -779,7 +798,6 @@ async function runPartA(hotel, accessToken) {
             walletDeltaCancel: bal0 != null && bal1 != null ? Number(bal1) - Number(bal0) : null,
           };
         }
-      }
     }
   }
 

@@ -1,0 +1,1328 @@
+{
+  "suite": "SMT hotel regression (B2B cases mapped)",
+  "ranAt": "2026-12-04T08:14:10.343Z",
+  "base": "https://preprod-edge-api.travelvip.ai",
+  "pid": "smt",
+  "stay": {
+    "checkin": "2026-12-17",
+    "checkout": "2026-12-18"
+  },
+  "cities": {
+    "Delhi": {
+      "name": "Delhi",
+      "entityId": "131679",
+      "title": "Delhi",
+      "http": 200,
+      "hits": 20
+    },
+    "Mumbai": {
+      "name": "Mumbai",
+      "entityId": "133024",
+      "title": "Mumbai",
+      "http": 200,
+      "hits": 20
+    },
+    "Jaipur": {
+      "name": "Jaipur",
+      "entityId": "132201",
+      "title": "Jaipur",
+      "http": 200,
+      "hits": 20
+    },
+    "Pune": {
+      "name": "Pune",
+      "entityId": "133504",
+      "title": "Pune",
+      "http": 200,
+      "hits": 20
+    },
+    "Dubai": {
+      "name": "Dubai",
+      "entityId": "32",
+      "title": "Dubai",
+      "http": 200,
+      "hits": 20
+    },
+    "Singapore": {
+      "name": "Singapore",
+      "entityId": "104057",
+      "title": "Singapore",
+      "http": 200,
+      "hits": 20
+    }
+  },
+  "filterCities": [
+    "Delhi",
+    "Dubai"
+  ],
+  "totals": {
+    "Delhi": 20,
+    "Mumbai": 488,
+    "Jaipur": 34,
+    "Pune": 21,
+    "Dubai": 29,
+    "Singapore": 29
+  },
+  "tally": {
+    "PASS": 58,
+    "BUG": 50,
+    "NOT TESTED": 14,
+    "total": 122
+  },
+  "rows": [
+    {
+      "tag": "SMOKE",
+      "section": "catalog",
+      "n": 1,
+      "rule": "Autocomplete city q=Pune",
+      "how": "GET /api/hotelbooking/search?q=Pune",
+      "expected": "HTTP 200, content[] incl. TBOCITY Pune",
+      "actual": "HTTP 200 content=20 tbocity=3",
+      "status": "PASS"
+    },
+    {
+      "tag": "SMOKE",
+      "section": "catalog",
+      "n": 2,
+      "rule": "Autocomplete hotel name q=Hilltop",
+      "how": "GET /api/hotelbooking/search?q=Hilltop",
+      "expected": "HTTP 200, HOTEL hit with entityId",
+      "actual": "HTTP 200 hits=19 first=Hilltop entityId=3892790",
+      "status": "PASS"
+    },
+    {
+      "tag": "SMOKE",
+      "section": "catalog",
+      "n": 3,
+      "rule": "City search with pid=smt (Mumbai)",
+      "how": "POST getHotelResults rt=compact type=TBOCITY entityId=from autocomplete",
+      "expected": "HTTP 200 availability after autocomplete city entityId",
+      "actual": "HTTP 200 total=17 len=5 requestId=yes",
+      "status": "PASS"
+    },
+    {
+      "tag": "SMOKE",
+      "section": "listing",
+      "n": 4,
+      "rule": "Spec listing URL still optional/404",
+      "how": "POST /api/hotels/v2/availability/listing",
+      "expected": "HTTP 200 or documented 404 (not 500)",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"}",
+      "status": "PASS",
+      "note": "Contract is hotelbooking/getHotelResults rt=compact"
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Delhi-S1",
+      "rule": "Sort options advertised: price_ASC, price_DESC only (no star sort)",
+      "how": "POST compact, read sorts[].key",
+      "expected": "exactly ['price_ASC','price_DESC']",
+      "actual": "keys=[\"price_DESC\",\"price_ASC\",\"geodist_ASC\"]",
+      "status": "BUG",
+      "note": "SMT also advertises geodist_ASC (nearest). Contract diff vs B2B."
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Delhi-S2",
+      "rule": "sort=price_ASC non-decreasing finalPrice",
+      "how": "POST compact ?sort=price_ASC",
+      "expected": "non-decreasing finalPrice",
+      "actual": "HTTP 200 fares=[3752.35,3950.21,4245.7,1678.75,2172.1]",
+      "status": "BUG",
+      "note": "SMT ignores sort param — order identical to unsorted (see S4)."
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Delhi-S3",
+      "rule": "sort=price_DESC non-increasing finalPrice and different set vs S2",
+      "how": "POST compact ?sort=price_DESC",
+      "expected": "non-increasing finalPrice, different from ASC",
+      "actual": "HTTP 200 fares=[3752.35,3950.21,4245.7,1678.75,2172.1] sameSetAsAsc=true",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Delhi-S4",
+      "rule": "Unknown sort=rating_DESC ignored, HTTP 200",
+      "how": "POST compact ?sort=rating_DESC",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200 total=311",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Delhi-F1",
+      "rule": "Star-rating facet present (5/4/3; no 1-2)",
+      "how": "POST compact, read filters[Star Rating].facets",
+      "expected": "facets 5 Star, 4 Star, 3 Star",
+      "actual": "facets=[\"5 Star\",\"4 Star\",\"3 Star\"] counts=[22,24,262]",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Delhi-F2",
+      "rule": "One facet value narrows totalResults to that count",
+      "how": "POST compact fq.df_long_star_rating=[\"4\"]",
+      "expected": "total=24",
+      "actual": "HTTP 200 total=24",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Delhi-F3",
+      "rule": "Multi-select fq uses ';' (4;5)",
+      "how": "POST compact fq.df_long_star_rating=[\"4;5\"]",
+      "expected": "total=46 (4+5)",
+      "actual": "HTTP 200 total=46",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Delhi-F4",
+      "rule": "Facet counts survive a selection",
+      "how": "fq 4★ response still lists star facets",
+      "expected": "star facet present with counts",
+      "actual": "facets=[\"4 Star:24\"]",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Delhi-F5",
+      "rule": "Filter + price_ASC compose (fares ascending)",
+      "how": "fq 4★ + ?sort=price_ASC",
+      "expected": "non-decreasing finalPrice within filtered set",
+      "actual": "HTTP 200 total=24 fares=[3357.5,8962.27,10631.52,6517.15,2270.59]",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Delhi-F6",
+      "rule": "Valueless/string fq ignored, full total",
+      "how": "POST compact fq.df_long_star_rating=\"4\" (string)",
+      "expected": "total=311 (unfiltered)",
+      "actual": "HTTP 200 total=311",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Delhi-P1",
+      "rule": "Pages chain without gaps/repeats (offset 0,5,10)",
+      "how": "POST compact offset/page 0/5/10",
+      "expected": "distinct hotels, no repeats",
+      "actual": "counts=5/5/5 unique=15/15",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Delhi-P2",
+      "rule": "Offset echoed (offset=7)",
+      "how": "POST compact offset=7",
+      "expected": "different slice than offset 0, same total",
+      "actual": "HTTP 200 total=311 len=5",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Delhi-P4",
+      "rule": "limit=20 recomputes page count (size=20 on SMT)",
+      "how": "POST compact ?size=20",
+      "expected": "len=20 totalPages=16",
+      "actual": "HTTP 200 len=20 totalPages=16",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Delhi-P5",
+      "rule": "Last page last:true, fewer than limit",
+      "how": "POST compact offset=310",
+      "expected": "last=true",
+      "actual": "HTTP 200 last=false len=1",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Delhi-P6",
+      "rule": "offset=9999 empty page, HTTP 200, not error",
+      "how": "POST compact offset=9999",
+      "expected": "HTTP 200 empty",
+      "actual": "HTTP 200 len=0 total=311",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "validate",
+      "n": "Delhi-V1",
+      "rule": "offset=-1 -> HTTP 400 VALIDATION_ERROR",
+      "how": "POST compact offset=-1",
+      "expected": "HTTP 400 + error.code",
+      "actual": "HTTP 200 total=311 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"Qotel Signature Lavish In…",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "validate",
+      "n": "Delhi-V2",
+      "rule": "limit=0 -> HTTP 400",
+      "how": "POST compact limit=0",
+      "expected": "HTTP 400",
+      "actual": "HTTP 200 len=5",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "validate",
+      "n": "Delhi-V3",
+      "rule": "offset=abc -> HTTP 400",
+      "how": "POST compact offset=abc",
+      "expected": "HTTP 400",
+      "actual": "HTTP 200 len=0 body={\"type\":\"https://zalando.github.io/problem/constraint-violation\",\"title\":\"Constraint Violation\",\"status\":400,\"path\":\"/ap…",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "outlier",
+      "n": "Delhi-OUTLIER",
+      "rule": "No totalAmount > 100x page median (vendor impossible rate)",
+      "how": "base page finalPrice vs median",
+      "expected": "max <= 100x median (3752.35)",
+      "actual": "fares=[3752.35,3950.21,4245.7,1678.75,2172.1] median=3752.35 outliers=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Dubai-S1",
+      "rule": "Sort options advertised: price_ASC, price_DESC only (no star sort)",
+      "how": "POST compact, read sorts[].key",
+      "expected": "exactly ['price_ASC','price_DESC']",
+      "actual": "keys=[\"price_DESC\",\"price_ASC\",\"geodist_ASC\"]",
+      "status": "BUG",
+      "note": "SMT also advertises geodist_ASC (nearest). Contract diff vs B2B."
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Dubai-S2",
+      "rule": "sort=price_ASC non-decreasing finalPrice",
+      "how": "POST compact ?sort=price_ASC",
+      "expected": "non-decreasing finalPrice",
+      "actual": "HTTP 200 fares=[2891.81,5731.78,6489.5,4718.3,5731.78]",
+      "status": "BUG",
+      "note": "SMT ignores sort param — order identical to unsorted (see S4)."
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Dubai-S3",
+      "rule": "sort=price_DESC non-increasing finalPrice and different set vs S2",
+      "how": "POST compact ?sort=price_DESC",
+      "expected": "non-increasing finalPrice, different from ASC",
+      "actual": "HTTP 200 fares=[2891.81,5731.78,6489.5,4718.3,5731.78] sameSetAsAsc=true",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "sort",
+      "n": "Dubai-S4",
+      "rule": "Unknown sort=rating_DESC ignored, HTTP 200",
+      "how": "POST compact ?sort=rating_DESC",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200 total=261",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Dubai-F1",
+      "rule": "Star-rating facet present (5/4/3; no 1-2)",
+      "how": "POST compact, read filters[Star Rating].facets",
+      "expected": "facets 5 Star, 4 Star, 3 Star",
+      "actual": "facets=[\"5 Star\",\"4 Star\",\"3 Star\"] counts=[142,35,84]",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Dubai-F2",
+      "rule": "One facet value narrows totalResults to that count",
+      "how": "POST compact fq.df_long_star_rating=[\"4\"]",
+      "expected": "total=35",
+      "actual": "HTTP 200 total=35",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Dubai-F3",
+      "rule": "Multi-select fq uses ';' (4;5)",
+      "how": "POST compact fq.df_long_star_rating=[\"4;5\"]",
+      "expected": "total=177 (4+5)",
+      "actual": "HTTP 200 total=177",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Dubai-F4",
+      "rule": "Facet counts survive a selection",
+      "how": "fq 4★ response still lists star facets",
+      "expected": "star facet present with counts",
+      "actual": "facets=[\"4 Star:35\"]",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Dubai-F5",
+      "rule": "Filter + price_ASC compose (fares ascending)",
+      "how": "fq 4★ + ?sort=price_ASC",
+      "expected": "non-decreasing finalPrice within filtered set",
+      "actual": "HTTP 200 total=178 fares=[18034.27,5983.2,5224.61,5983.2,5056.13]",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "filter",
+      "n": "Dubai-F6",
+      "rule": "Valueless/string fq ignored, full total",
+      "how": "POST compact fq.df_long_star_rating=\"4\" (string)",
+      "expected": "total=261 (unfiltered)",
+      "actual": "HTTP 200 total=505",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Dubai-P1",
+      "rule": "Pages chain without gaps/repeats (offset 0,5,10)",
+      "how": "POST compact offset/page 0/5/10",
+      "expected": "distinct hotels, no repeats",
+      "actual": "counts=5/5/5 unique=15/15",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Dubai-P2",
+      "rule": "Offset echoed (offset=7)",
+      "how": "POST compact offset=7",
+      "expected": "different slice than offset 0, same total",
+      "actual": "HTTP 200 total=505 len=5",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Dubai-P4",
+      "rule": "limit=20 recomputes page count (size=20 on SMT)",
+      "how": "POST compact ?size=20",
+      "expected": "len=20 totalPages=14",
+      "actual": "HTTP 200 len=20 totalPages=26",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Dubai-P5",
+      "rule": "Last page last:true, fewer than limit",
+      "how": "POST compact offset=260",
+      "expected": "last=true",
+      "actual": "HTTP 200 last=false len=5",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "page",
+      "n": "Dubai-P6",
+      "rule": "offset=9999 empty page, HTTP 200, not error",
+      "how": "POST compact offset=9999",
+      "expected": "HTTP 200 empty",
+      "actual": "HTTP 200 len=0 total=505",
+      "status": "PASS"
+    },
+    {
+      "tag": "LISTING",
+      "section": "validate",
+      "n": "Dubai-V1",
+      "rule": "offset=-1 -> HTTP 400 VALIDATION_ERROR",
+      "how": "POST compact offset=-1",
+      "expected": "HTTP 400 + error.code",
+      "actual": "HTTP 200 total=505 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"Al Maha Regency Hotel\",\"i…",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "validate",
+      "n": "Dubai-V2",
+      "rule": "limit=0 -> HTTP 400",
+      "how": "POST compact limit=0",
+      "expected": "HTTP 400",
+      "actual": "HTTP 200 len=5",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "validate",
+      "n": "Dubai-V3",
+      "rule": "offset=abc -> HTTP 400",
+      "how": "POST compact offset=abc",
+      "expected": "HTTP 400",
+      "actual": "HTTP 200 len=0 body={\"type\":\"https://zalando.github.io/problem/constraint-violation\",\"title\":\"Constraint Violation\",\"status\":400,\"path\":\"/ap…",
+      "status": "BUG"
+    },
+    {
+      "tag": "LISTING",
+      "section": "outlier",
+      "n": "Dubai-OUTLIER",
+      "rule": "No totalAmount > 100x page median (vendor impossible rate)",
+      "how": "base page finalPrice vs median",
+      "expected": "max <= 100x median (5731.78)",
+      "actual": "fares=[2891.81,5731.78,6489.5,4718.3,5731.78] median=5731.78 outliers=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "STARBOOK",
+      "section": "sort",
+      "n": "Delhi-1",
+      "rule": "4★ filter + price ASC",
+      "how": "fq 4★ + ?sort=price_ASC",
+      "expected": "HTTP 200 non-empty, fares ascending",
+      "actual": "HTTP 200 total=24 fares=[3357.5,8962.27,10631.52,6517.15]",
+      "status": "BUG"
+    },
+    {
+      "tag": "STARBOOK",
+      "section": "filter",
+      "n": "Delhi-2",
+      "rule": "4★ + free-cancel compose narrows",
+      "how": "fq 4★ + Reservation policy=Free cancellation",
+      "expected": "total <= 4★-only total",
+      "actual": "HTTP 200 total=19",
+      "status": "PASS"
+    },
+    {
+      "tag": "STARBOOK",
+      "section": "sort",
+      "n": "Dubai-1",
+      "rule": "4★ filter + price ASC",
+      "how": "fq 4★ + ?sort=price_ASC",
+      "expected": "HTTP 200 non-empty, fares ascending",
+      "actual": "HTTP 200 total=178 fares=[18034.27,5983.2,5224.61,5983.2]",
+      "status": "BUG"
+    },
+    {
+      "tag": "STARBOOK",
+      "section": "filter",
+      "n": "Dubai-2",
+      "rule": "4★ + free-cancel compose narrows",
+      "how": "fq 4★ + Reservation policy=Free cancellation",
+      "expected": "total <= 4★-only total",
+      "actual": "HTTP 200 total=170",
+      "status": "PASS"
+    },
+    {
+      "tag": "STARBOOK",
+      "section": "sort",
+      "n": "Delhi-3",
+      "rule": "4★ filter + price DESC",
+      "how": "fq 4★ + ?sort=price_DESC",
+      "expected": "HTTP 200 fares descending",
+      "actual": "HTTP 200 fares=[3357.5,8962.27,10631.52,6517.15]",
+      "status": "BUG"
+    },
+    {
+      "tag": "STARBOOK",
+      "section": "sort",
+      "n": "Dubai-3",
+      "rule": "4★ filter + price DESC",
+      "how": "fq 4★ + ?sort=price_DESC",
+      "expected": "HTTP 200 fares descending",
+      "actual": "HTTP 200 fares=[18034.27,5983.2,5224.61,5983.2]",
+      "status": "BUG"
+    },
+    {
+      "tag": "CHAINBRAND",
+      "section": "facet",
+      "n": "ALL-CB-B",
+      "rule": "Chain facet present",
+      "how": "POST compact, read filters[].name",
+      "expected": "Chain facet present",
+      "actual": "facets=[\"Property Type\",\"Free cancellation\",\"Star Rating\",\"Meal Type\"]",
+      "status": "NOT TESTED",
+      "ntReason": "NO_CHAIN_FACET",
+      "note": "SMT filters: Property Type, Free cancellation, Star Rating, Meal Type only."
+    },
+    {
+      "tag": "CHAINBRAND",
+      "section": "apply",
+      "n": "ALL-CB-C",
+      "rule": "Chain filter apply + count",
+      "how": "— no chain param to send —",
+      "expected": "—",
+      "actual": "not run: no chain facet",
+      "status": "NOT TESTED",
+      "ntReason": "NO_CHAIN_FACET"
+    },
+    {
+      "tag": "CHAINBRAND",
+      "section": "neg",
+      "n": "ALL-CB-NEG",
+      "rule": "Unknown/empty/comma/HTML chain negatives",
+      "how": "— no chain param to send —",
+      "expected": "—",
+      "actual": "not run: no chain facet",
+      "status": "NOT TESTED",
+      "ntReason": "NO_CHAIN_FACET"
+    },
+    {
+      "tag": "CHAINBRANDVAL",
+      "section": "value",
+      "n": "ALL-CBV",
+      "rule": "Chain value spot-checks (optional)",
+      "how": "— no chain param to send —",
+      "expected": "—",
+      "actual": "not run: no chain facet",
+      "status": "NOT TESTED",
+      "ntReason": "NO_CHAIN_FACET"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "avail",
+      "n": "H-UN1",
+      "rule": "Sahara Star HOTEL+6ADT -> available:false, price:null (not old empty envelope)",
+      "how": "POST rt=detailed Sahara Star adults=6",
+      "expected": "available:false price:null",
+      "actual": "HTTP 200 content=none rooms=0 available=undefined price=null body={\"roomsInfo\":[],\"hotelDetailMap\":[]}",
+      "status": "BUG",
+      "note": "SMT returns empty roomsInfo/hotelDetailMap envelope for 6ADT."
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "avail",
+      "n": "H-UN2",
+      "rule": "Sahara Star HOTEL+1ADT still priced",
+      "how": "POST rt=detailed Sahara Star adults=1",
+      "expected": "rooms >0 with price",
+      "actual": "HTTP 200 rooms=19 price=16255.3",
+      "status": "PASS"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "detail",
+      "n": "H-UN3",
+      "rule": "Sahara Star details has rooms when available",
+      "how": "same detailed call, rooms[]",
+      "expected": "rooms present",
+      "actual": "rooms=19",
+      "status": "PASS"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "city",
+      "n": "H-UN-Delhi",
+      "rule": "Per-city SRP fields + details (Delhi)",
+      "how": "compact page0 + detailed on first hotel",
+      "expected": "SRP finalPrice present, details rooms",
+      "actual": "SRP total=20 allPriced=true; HTTP 200 rooms=6 hotel=Qotel Signature Lavish Inn Rajouri Garden",
+      "status": "PASS"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "city",
+      "n": "H-UN-Mumbai",
+      "rule": "Per-city SRP fields + details (Mumbai)",
+      "how": "compact page0 + detailed on first hotel",
+      "expected": "SRP finalPrice present, details rooms",
+      "actual": "SRP total=488 allPriced=true; HTTP 200 rooms=5 hotel=Hotel Wego",
+      "status": "PASS"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "city",
+      "n": "H-UN-Jaipur",
+      "rule": "Per-city SRP fields + details (Jaipur)",
+      "how": "compact page0 + detailed on first hotel",
+      "expected": "SRP finalPrice present, details rooms",
+      "actual": "SRP total=34 allPriced=true; HTTP 200 rooms=4 hotel=OYO Collection O 82503 Hotel Karma Inn",
+      "status": "PASS"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "city",
+      "n": "H-UN-Pune",
+      "rule": "Per-city SRP fields + details (Pune)",
+      "how": "compact page0 + detailed on first hotel",
+      "expected": "SRP finalPrice present, details rooms",
+      "actual": "SRP total=21 allPriced=true; HTTP 200 rooms=4 hotel=FabHotel Galaxy Airport Inn",
+      "status": "PASS"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "city",
+      "n": "H-UN-Dubai",
+      "rule": "Per-city SRP fields + details (Dubai)",
+      "how": "compact page0 + detailed on first hotel",
+      "expected": "SRP finalPrice present, details rooms",
+      "actual": "SRP total=29 allPriced=true; HTTP 200 rooms=7 hotel=Al Maha Regency Hotel",
+      "status": "PASS"
+    },
+    {
+      "tag": "UNAVAIL",
+      "section": "city",
+      "n": "H-UN-Singapore",
+      "rule": "Per-city SRP fields + details (Singapore)",
+      "how": "compact page0 + detailed on first hotel",
+      "expected": "SRP finalPrice present, details rooms",
+      "actual": "SRP total=29 allPriced=true; HTTP 200 rooms=11 hotel=Sandpiper Hotel",
+      "status": "PASS"
+    },
+    {
+      "tag": "STARSRP",
+      "section": "star",
+      "n": "H-SS-Delhi",
+      "rule": "SRP starRating === Details starRating (Delhi)",
+      "how": "compact Qotel Signature Lavish Inn Rajouri Garden + detailed",
+      "expected": "SRP star=3",
+      "actual": "HTTP 200 SRP=3 Details=3",
+      "status": "PASS"
+    },
+    {
+      "tag": "STARSRP",
+      "section": "star",
+      "n": "H-SS-Dubai",
+      "rule": "SRP starRating === Details starRating (Dubai)",
+      "how": "compact Al Maha Regency Hotel + detailed",
+      "expected": "SRP star=3",
+      "actual": "HTTP 200 SRP=3 Details=3",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "srp",
+      "n": "H-NP-City-Delhi-S",
+      "rule": "CITY SRP page0: all available hotels non-negative (Delhi)",
+      "how": "scan finalPrice + breakup fields on content[]",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 total=20 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Delhi-D1",
+      "rule": "Details breakup non-negative (Delhi: Qotel Signature Lavish Inn Rajouri Garden)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=6 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Delhi-D2",
+      "rule": "Details breakup non-negative (Delhi: Hotel Fortune Inn by ASPL)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=2 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Delhi-D3",
+      "rule": "Details breakup non-negative (Delhi: Hotel Maya Inn)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=2 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "srp",
+      "n": "H-NP-City-Mumbai-S",
+      "rule": "CITY SRP page0: all available hotels non-negative (Mumbai)",
+      "how": "scan finalPrice + breakup fields on content[]",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 total=488 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Mumbai-D1",
+      "rule": "Details breakup non-negative (Mumbai: Hotel Wego)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=5 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Mumbai-D2",
+      "rule": "Details breakup non-negative (Mumbai: a1 Hotel)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=1 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Mumbai-D3",
+      "rule": "Details breakup non-negative (Mumbai: Hotel Yogi Broadway, Chembur)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=2 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "srp",
+      "n": "H-NP-City-Jaipur-S",
+      "rule": "CITY SRP page0: all available hotels non-negative (Jaipur)",
+      "how": "scan finalPrice + breakup fields on content[]",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 total=34 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Jaipur-D1",
+      "rule": "Details breakup non-negative (Jaipur: OYO Collection O 82503 Hotel Karma Inn)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=4 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Jaipur-D2",
+      "rule": "Details breakup non-negative (Jaipur: FabHotel Tipsyy Inn Suites)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Jaipur-D3",
+      "rule": "Details breakup non-negative (Jaipur: OYO 37188 Aishwarya Inn)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "srp",
+      "n": "H-NP-City-Pune-S",
+      "rule": "CITY SRP page0: all available hotels non-negative (Pune)",
+      "how": "scan finalPrice + breakup fields on content[]",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 total=21 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Pune-D1",
+      "rule": "Details breakup non-negative (Pune: FabHotel Galaxy Airport Inn)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=4 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Pune-D2",
+      "rule": "Details breakup non-negative (Pune: Fabhotel Stay Inn)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Pune-D3",
+      "rule": "Details breakup non-negative (Pune: Fabhotel Regent Inn)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "srp",
+      "n": "H-NP-City-Dubai-S",
+      "rule": "CITY SRP page0: all available hotels non-negative (Dubai)",
+      "how": "scan finalPrice + breakup fields on content[]",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 total=29 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Dubai-D1",
+      "rule": "Details breakup non-negative (Dubai: Al Maha Regency Hotel)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=7 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Dubai-D2",
+      "rule": "Details breakup non-negative (Dubai: Holiday Inn Express Dubai Jumeirah an IHG Hotel)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Dubai-D3",
+      "rule": "Details breakup non-negative (Dubai: Holiday Inn Express Dubai Safa Park an IHG Hotel)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "srp",
+      "n": "H-NP-City-Singapore-S",
+      "rule": "CITY SRP page0: all available hotels non-negative (Singapore)",
+      "how": "scan finalPrice + breakup fields on content[]",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 total=29 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Singapore-D1",
+      "rule": "Details breakup non-negative (Singapore: Sandpiper Hotel)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=11 negs=0",
+      "status": "PASS"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Singapore-D2",
+      "rule": "Details breakup non-negative (Singapore: CIQ HOTEL at Jalan Trus)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "detail",
+      "n": "H-NP-City-Singapore-D3",
+      "rule": "Details breakup non-negative (Singapore: Twin Galaxy Residences)",
+      "how": "detailed scan price/tax/fee fields",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "anchor",
+      "n": "H-NP-Hilltop",
+      "rule": "Hilltop details non-negative (Hilltop)",
+      "how": "detailed scan",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "NEGPRICE",
+      "section": "anchor",
+      "n": "H-NP-Towers Rotana",
+      "rule": "Towers Rotana details non-negative (Towers Rotana - Dubai)",
+      "how": "detailed scan",
+      "expected": "no field < 0",
+      "actual": "HTTP 200 rooms=0 negs=0",
+      "status": "NOT TESTED"
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A1",
+      "rule": "Search: DD-MM-YYYY checkin rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate DD-MM-YYYY checkin",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={\"checkin\":\"Check-in date must be today or a future date\"}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A2",
+      "rule": "Search: slashes checkin rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate slashes checkin",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={\"type\":\"https://www.jhipster.tech/problem/problem-with-message\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A3",
+      "rule": "Search: unpadded checkin rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate unpadded checkin",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=11 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"FabHotel Galaxy…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A4",
+      "rule": "Search: 2026-02-30 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate 2026-02-30",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={\"checkin\":\"Check-in date must be today or a future date\",\"checkout\":\"Check-out date must be after check-in da…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A5",
+      "rule": "Search: checkout before checkin rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate checkout before checkin",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={\"checkout\":\"Check-out date must be after check-in date\"}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A6",
+      "rule": "Search: past checkin rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate past checkin",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={\"checkin\":\"Check-in date must be today or a future date\"}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A7",
+      "rule": "Search: checkout >1 year rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate checkout >1 year",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A8",
+      "rule": "Search: adults \"1\" string rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate adults \"1\" string",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=397 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"FabHotel Galaxy…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A9",
+      "rule": "Search: adults 1.5 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate adults 1.5",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=397 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"FabHotel Galaxy…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A10",
+      "rule": "Search: adults 0 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate adults 0",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A11",
+      "rule": "Search: adults 7 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate adults 7",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A12",
+      "rule": "Search: children decimal rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate children decimal",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=397 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"FabHotel Galaxy…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A13",
+      "rule": "Search: children 5 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate children 5",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A14",
+      "rule": "Search: children without ages rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate children without ages",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=8 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"Townhouse OAK R…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A15",
+      "rule": "Search: ages length mismatch rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate ages length mismatch",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=20 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"FabHotel Galaxy…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A16",
+      "rule": "Search: age 18 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate age 18",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A17",
+      "rule": "Search: ages as string rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate ages as string",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={\"type\":\"https://www.jhipster.tech/problem/problem-with-message\",\"title\":\"Bad Request\",\"status\":400,\"detail\":\"…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A18",
+      "rule": "Search: missing entityId rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate missing entityId",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={\"type\":\"https://www.jhipster.tech/problem/constraint-violation\",\"title\":\"Method argument not valid\",\"status\":…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A19",
+      "rule": "Search: nationality not 2-letter rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate nationality not 2-letter",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A20",
+      "rule": "Search: >6 rooms rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate >6 rooms",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=12 body={\"content\":[{\"metadata\":[],\"translation\":[],\"metadataMap\":[],\"type\":\"HOTEL_META_INFO\",\"title\":\"Fabhotel Stay I…",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A21",
+      "rule": "Search: nationality \"IN,\" no-500 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate nationality \"IN,\" no-500",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "search",
+      "n": "A22",
+      "rule": "Search: entityId punctuation no-500 rejected 4xx + error.code, never 500",
+      "how": "POST compact mutate entityId punctuation no-500",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 errCode=null total=undefined body={}",
+      "status": "BUG",
+      "note": "BUG if 200 accepted or 200 with plain field message (no error.code)."
+    },
+    {
+      "tag": "VALIDATE",
+      "section": "detail",
+      "n": "B1",
+      "rule": "Details: bad date format rejected",
+      "how": "POST rt=detailed checkin=17-12-2026",
+      "expected": "4xx + error.code",
+      "actual": "HTTP 200 rooms=0 body={\"checkin\":\"Check-in date must be today or a future date\",\"roomsInfo\":[],\"hotelDetailMap\":[]}",
+      "status": "BUG"
+    },
+    {
+      "tag": "RESPSCHEMA",
+      "section": "catalog",
+      "n": "AUTOCOMPLETE-SCHEMA",
+      "rule": "Autocomplete response schema",
+      "how": "GET search?q=Pune",
+      "expected": "content[] + totals",
+      "actual": "HTTP 200 content=20 keys=content,pageable,filters,priceRange,priceRangeFilter,request,totalSearchResults,totalSearchPages",
+      "status": "PASS"
+    },
+    {
+      "tag": "RESPSCHEMA",
+      "section": "search",
+      "n": "SEARCH-SCHEMA",
+      "rule": "City search response schema",
+      "how": "POST rt=compact",
+      "expected": "content[] + request.requestId + filters + sorts + priceDetail.finalPrice",
+      "actual": "total=21 requestId=yes filters=4 sorts=3 finalPrice=1283.9",
+      "status": "PASS"
+    },
+    {
+      "tag": "RESPSCHEMA",
+      "section": "details",
+      "n": "DETAILS-SCHEMA",
+      "rule": "Hotel details response schema",
+      "how": "POST rt=detailed",
+      "expected": "rooms[] + BookingCode each",
+      "actual": "HTTP 200 rooms=4 codes=4",
+      "status": "PASS"
+    },
+    {
+      "tag": "ENCRYPT",
+      "section": "code",
+      "n": "E1-RIYA",
+      "rule": "Details bookingCode has no RIYA leak",
+      "how": "scan detailed BookingCodes",
+      "expected": "no RIYA",
+      "actual": "codes=4 hasRIYA=false",
+      "status": "PASS"
+    },
+    {
+      "tag": "ENCRYPT",
+      "section": "code",
+      "n": "E1-TB",
+      "rule": "Details bookingCode encrypted (no !TB! plaintext vendor tag)",
+      "how": "scan detailed BookingCodes",
+      "expected": "encrypted, no !TB!",
+      "actual": "sample=1139322!TB!RHK!TB!rh-fabhotel_galaxy_airport_inn!TB!h-f26dc32a-43e7-5c hasTB=true",
+      "status": "BUG",
+      "note": "SMT code shape {entityId}!TB!{vendor}!TB!{hotelCode}!TB!{hash}."
+    },
+    {
+      "tag": "ENCRYPT",
+      "section": "scan",
+      "n": "E4",
+      "rule": "Scan details JSON bookingCodes for RIYA vendor string",
+      "how": "JSON.stringify(details)",
+      "expected": "no RIYA",
+      "actual": "no RIYA in details JSON",
+      "status": "PASS"
+    },
+    {
+      "tag": "FLOW",
+      "section": "rooms",
+      "n": "F1",
+      "rule": "getRoomDetails good code+requestId returns one room",
+      "how": "GET getRoomDetails",
+      "expected": "HTTP 200, one room, price matches detailed",
+      "actual": "HTTP 200 rooms=1 price=1283.9",
+      "status": "PASS"
+    },
+    {
+      "tag": "FLOW",
+      "section": "rooms",
+      "n": "F2",
+      "rule": "getRoomDetails blank requestId rejected 4xx (no stack leak)",
+      "how": "GET getRoomDetails requestId empty",
+      "expected": "4xx, no stackTrace",
+      "actual": "HTTP 200 body={\"cause\":null,\"stackTrace\":[{\"classLoaderName\":null,\"moduleName\":null,\"moduleVersion\":null,\"methodName\":\"prebook\",\"fileName\":\"HotelCustomResource.java…",
+      "status": "BUG"
+    },
+    {
+      "tag": "FLOW",
+      "section": "rooms",
+      "n": "F3",
+      "rule": "getRoomDetails wrong bookingCode rejected 4xx (no stack leak)",
+      "how": "GET getRoomDetails bookingCode=bogus",
+      "expected": "4xx, no stackTrace",
+      "actual": "HTTP 200 body={\"cause\":null,\"stackTrace\":[{\"classLoaderName\":null,\"moduleName\":null,\"moduleVersion\":null,\"methodName\":\"prebook\",\"fileName\":\"HotelCustomResource.java…",
+      "status": "BUG"
+    },
+    {
+      "tag": "FLOW",
+      "section": "rooms",
+      "n": "F4",
+      "rule": "getRoomDetails blank bookingCode rejected 4xx, never 500",
+      "how": "GET getRoomDetails bookingCode empty",
+      "expected": "4xx",
+      "actual": "HTTP 200 body={\"type\":\"https://www.jhipster.tech/problem/constraint-violation\",\"title\":\"Method argument not valid\",\"status\":400,\"path\":\"/api/hotels/prebook\",\"messag…",
+      "status": "BUG"
+    }
+  ]
+}

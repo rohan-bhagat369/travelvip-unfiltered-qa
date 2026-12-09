@@ -1,0 +1,188 @@
+{
+  "at": "2026-12-08T09:58:31.370Z",
+  "baseUrl": "https://gamma-api.travelvip.ai",
+  "part": "ALL",
+  "callback": {
+    "pid": "smt",
+    "keyPreview": "pals…"
+  },
+  "partA": {
+    "results": {
+      "A1.1": {
+        "status": "PASS",
+        "note": "cb=Booking updated successfully",
+        "br": "BR1796723912520151",
+        "before": "Pending",
+        "callbackHttp": 200,
+        "callbackMsg": "Booking updated successfully",
+        "applied": true,
+        "after": "Confirmed",
+        "amountPaid": null,
+        "partnerWebhook": "NOT TESTED"
+      },
+      "A2.1": {
+        "status": "CHECK",
+        "note": "cb=Booking updated successfully",
+        "br": "BR1796723912520151",
+        "callbackHttp": 200,
+        "callbackMsg": "Booking updated successfully",
+        "ignored": false,
+        "after": "Confirmed",
+        "partnerWebhook": "NOT TESTED"
+      },
+      "A3.1": {
+        "status": "BUG",
+        "br": "BR1796723912520151",
+        "callbackMsg": "Booking updated successfully",
+        "ignored": false,
+        "after": "Failed",
+        "walletBefore": 2089800.3,
+        "walletAfter": 2098682.28
+      },
+      "A3.2": {
+        "status": "BUG",
+        "br": "BR1796723912520151",
+        "callbackMsg": "Booking updated successfully",
+        "ignored": false,
+        "after": "Failed"
+      },
+      "A1.2": {
+        "status": "NOT TESTED",
+        "note": "finalize HTTP 500",
+        "detail": "undefined"
+      },
+      "A1.3": {
+        "status": "NOT TESTED",
+        "note": "finalize HTTP 500",
+        "detail": "undefined"
+      },
+      "A1.3b_REJECTED": {
+        "status": "NOT TESTED",
+        "note": "finalize HTTP 500",
+        "detail": "undefined"
+      },
+      "A1.4": {
+        "status": "NOT TESTED",
+        "note": "no BR",
+        "detail": "{\"status\":500,\"info\":\"Internal Server Error\"}"
+      },
+      "A1.5": {
+        "status": "NOT TESTED",
+        "note": "finalize HTTP 500",
+        "detail": "undefined"
+      },
+      "A4.2": {
+        "status": "NOT TESTED",
+        "note": "finalize HTTP 500",
+        "detail": "undefined"
+      },
+      "A4.1": {
+        "status": "NOT TESTED",
+        "note": "finalize failed",
+        "detail": "{\"status\":500,\"info\":\"Internal Server Error\"}"
+      }
+    },
+    "walletBefore": {
+      "http": 200,
+      "available": 2098682.28,
+      "summary": {
+        "currency": "INR",
+        "cashBalance": 2098533.32,
+        "reserved": 0,
+        "creditAvailable": 148.96,
+        "available": 2098682.28
+      },
+      "rows": []
+    }
+  },
+  "partB": {
+    "results": {
+      "B1": {
+        "status": "BUG",
+        "br": null,
+        "paymentIntentId": null,
+        "stripeStatus": null,
+        "amountReceived": null,
+        "attachMsg": null,
+        "finalStatus": null,
+        "process_by": "NOT TESTED (needs DB)",
+        "expect": "process_by=book_api"
+      },
+      "B2": {
+        "status": "NOT TESTED",
+        "note": "still Pending/no terminal — Stripe webhook may not point to gamma",
+        "br": null,
+        "paymentIntentId": null,
+        "stripeStatus": null,
+        "finalStatus": null,
+        "process_by": "NOT TESTED"
+      },
+      "B3": {
+        "status": "NOT TESTED",
+        "note": "create failed",
+        "detail": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'priceDetails' is required\"],\"timestamp\":\"2026-12-08T10:02:26Z\",\"request_id\":\"req-1796724146936\"},\"_meta\":{\"correlation_id\":\"7339608a-2618-49ba-9d09-d20ef77c24aa\"}}"
+      },
+      "B4": {
+        "status": "NOT TESTED",
+        "note": "create failed"
+      },
+      "B5": {
+        "status": "NOT TESTED",
+        "note": "create failed",
+        "detail": "{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Validation failed\",\"details\":[\"'priceDetails' is required\"],\"timestamp\":\"2026-12-08T10:02:31Z\",\"request_id\":\"req-1796724152388\"},\"_meta\":{\"correlation_id\":\"ea8450fe-18e1-4d9b-a882-2df27a84cd24\"}}"
+      },
+      "B6": {
+        "status": "BUG",
+        "br": null,
+        "paymentIntentId": null,
+        "stripeStatus": null,
+        "stripeError": null,
+        "bookingStatus": null
+      },
+      "B7": {
+        "status": "PASS",
+        "note": "supplier reject path unclear; card refund NOT TESTED here",
+        "br": null,
+        "createHttp": 400,
+        "stripeStatus": null,
+        "finalStatus": null,
+        "cardRefund": "NOT TESTED (Stripe Dashboard)"
+      },
+      "B8": {
+        "status": "NOT TESTED",
+        "note": "requires Stripe webhook endpoint + signing secret to replay same event to gamma"
+      },
+      "B9": {
+        "status": "NOT TESTED",
+        "note": "no known Stripe webhook path on gamma (all 404)",
+        "tried": [
+          {
+            "path": "/api/v1/payments/stripe/webhook",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/api/payments/stripe/webhook",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/webhooks/stripe",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/api/stripe/webhook",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/v1/payments/webhook/stripe",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          }
+        ]
+      }
+    }
+  }
+}

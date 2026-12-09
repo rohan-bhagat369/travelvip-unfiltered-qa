@@ -37,7 +37,8 @@ export const SERVICES = {
   parking: {
     label: 'Parking',
     beta: (q, p, n) => ({ path: '/api/getAirportList', query: { servicetype: 'airport_parking', airport: q, page: p + 1, perpage: n } }),
-    canary: (q, p, n) => ({ path: '/api/airportServices/getAirportList', query: { servicetype: 'airport_parking', airport: q, page: p, perpage: n } }),
+    // 2026-12-08: canary filters on type=airport_parking (servicetype alone still returns full catalog)
+    canary: (q, p, n) => ({ path: '/api/airportServices/getAirportList', query: { type: 'airport_parking', airport: q, page: p, perpage: n } }),
   },
   porter: {
     label: 'Porter',
@@ -72,7 +73,8 @@ export const SERVICES = {
   jsp: {
     label: 'JSP flights search',
     beta: (q, p, n) => ({ path: '/api/getAirportList', query: { servicetype: 'flightbooking', fareType: 'flexi_cancel', airport: q, page: p + 1, perpage: n } }),
-    canary: (q, p, n) => ({ path: '/api/airportServices/getAirportList', query: { servicetype: 'flightbooking', fareType: 'flexi_cancel', airport: q, page: p, perpage: n } }),
+    // 2026-12-08: India-only needs tripType=domestic + fareType=flexi_cancel (fareType alone still full catalog)
+    canary: (q, p, n) => ({ path: '/api/airportServices/getAirportList', query: { servicetype: 'flightbooking', fareType: 'flexi_cancel', tripType: 'domestic', airport: q, page: p, perpage: n } }),
   },
 };
 
