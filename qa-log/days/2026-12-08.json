@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-08",
+  "entries": [
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-11 DutyFree Nexus order status retest",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "DF-11-STATUS"
+      ],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Dashboard status change works: order_confirmed, order_ready, order_collected (no longer stuck Order Recieved)"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-11 app status Delivered + copy mismatch",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "DF-11-COPY"
+      ],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/DF-11-order-delivered-collected-app.png",
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "TX1796666861614338 Order Delivered + all steps Collected OK (status flow). Subtext and bell banner still say notify when ready to collect."
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "FLT-08 BFL NONPRIME fallback",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md",
+        "mcp/reports/release-2026-12-07/FLT-08-bfl-offer-applied-no-remove.png"
+      ],
+      "notes": "QA: FLT-08 pass via SRP toggle/offer path; Flight Details had no Remove earlier"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "FLT-02/03/04 flight offer tripType and percent discount",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Manual: FLT-02 no-tripType applies DOM+INTL; FLT-03 OFFER_INVALID when pricing lacks tripType; FLT-04 % of fare+tax matches API/app"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "FLT-01 domestic-only offer tripType gate",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/FLT-01-domestic-offer-750.png",
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Manual: domestic ₹750 applies on DOM; same offer rejected/OFFER_INVALID on intl"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-23 customs liquor qty — waiting backend",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [
+        "DF-23-CUSTOMS"
+      ],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/DF-23-customs-fail.png",
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Still FAIL; pending backend changes before retest"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-11-COPY Delivered ready-to-collect copy retest",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "DF-11-COPY"
+      ],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Manual retest PASS — Delivered no longer shows stale ready-to-collect notify copy"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "TIER-02 auto-assign on confirm preserves customer tier",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Manual PASS: auto-assign on confirm does not change customer membership tier"
+    }
+  ]
+}

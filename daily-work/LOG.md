@@ -5,6 +5,26 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ---
 
+## 2026-12-08
+
+**Summary:** Continued Release 2026-12-07 pending (no prod book) — REC ACL/options, GL guest/tier/lounge, FLT-10.
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| Release 2026-12-07 | Other / App / Nexus | FLT-01…04/08 PASS; DF-11-COPY closed; TIER-02 PASS; DF-23 waiting BE | Partial | Open bug DF-23-CUSTOMS only; `mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md` |
+
+---
+
+## 2026-12-07
+
+**Summary:** Prod release 2026-12-07 changelog — test plan + no-agent-book guidance; QA manual Nexus rec flight BR1796652917847659; agent Nexus/App verify blocked (login).
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| Release 2026-12-07 | Other / Nexus / App | Manual changelog matrix; Nexus rec flight + App/DF/wallet checks | Partial | 21 PASS; FAIL DF-11-STATUS + DF-23-CUSTOMS; BR1796652917847659 PNR K8TWGV; `mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md` |
+
+---
+
 ## 2026-12-03
 
 **Summary:** delta-api (staging vgm creds) flight + hotel + cab sanity — flight/hotel Confirmed PASS, cab booking created but stuck Pending (vendor not dispatching).
