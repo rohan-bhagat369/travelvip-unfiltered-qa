@@ -1,0 +1,3732 @@
+{
+  "summary": {
+    "PASS": 317,
+    "BUG": 18,
+    "EXPECTED": 73,
+    "NOT_TESTED": 0,
+    "INFO": 1,
+    "total": 409,
+    "generated": "2026-12-10T07:27:22.019Z",
+    "env": {
+      "PRE": "https://preprod-api.travelvip.ai",
+      "PROD": "https://api.travelvip.ai",
+      "PID": "smt"
+    }
+  },
+  "countTable": [
+    {
+      "picker": "Meet & Greet",
+      "key": "meetngreet",
+      "query": {
+        "type": "meetngreet",
+        "servicetype": "meetngreet"
+      },
+      "prod": 9662,
+      "preprod": 883,
+      "prodExpect": 889,
+      "preExpect": 883,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Porter",
+      "key": "porter",
+      "query": {
+        "type": "porter",
+        "servicetype": "porter"
+      },
+      "prod": 9662,
+      "preprod": 414,
+      "prodExpect": 416,
+      "preExpect": 414,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Duty Free",
+      "key": "dutyfree",
+      "query": {
+        "type": "dutyfree",
+        "servicetype": "dutyfree"
+      },
+      "prod": 9662,
+      "preprod": 179,
+      "prodExpect": 182,
+      "preExpect": 179,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Parking",
+      "key": "parking",
+      "query": {
+        "type": "airport_parking",
+        "servicetype": "airport_parking"
+      },
+      "prod": 9662,
+      "preprod": 282,
+      "prodExpect": 284,
+      "preExpect": 282,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "ATL:Atlanta | HND:Tokyo | DFW:Grapevine",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Companion",
+      "key": "companion",
+      "query": {
+        "type": "airport_companion",
+        "servicetype": "airport_companion"
+      },
+      "prod": 9662,
+      "preprod": 610,
+      "prodExpect": 615,
+      "preExpect": 610,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Lounge",
+      "key": "lounge",
+      "query": {
+        "type": "lounge"
+      },
+      "prod": 9662,
+      "preprod": 709,
+      "prodExpect": 710,
+      "preExpect": 709,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Fast Track",
+      "key": "fasttrack",
+      "query": {
+        "type": "fasttrack"
+      },
+      "prod": 9662,
+      "preprod": 114,
+      "prodExpect": 114,
+      "preExpect": 114,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "BOM:Mumbai | TRV:Thiruvananthapuram | DXB:Dubai",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Flight search",
+      "key": "flight",
+      "query": {
+        "servicetype": "flightbooking"
+      },
+      "prod": 9662,
+      "preprod": 9637,
+      "prodExpect": 9637,
+      "preExpect": 9637,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "Flight search V2",
+      "key": "flightV2",
+      "query": {},
+      "prod": 9662,
+      "preprod": 9637,
+      "prodExpect": null,
+      "preExpect": null,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "picker": "JSP flexi-cancel",
+      "key": "jsp",
+      "query": {
+        "servicetype": "flightbooking",
+        "fareType": "flexi_cancel",
+        "tripType": "domestic"
+      },
+      "prod": 174,
+      "preprod": 174,
+      "prodExpect": null,
+      "preExpect": 174,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    }
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "section": "Step1-count",
+      "rule": "Meet & Greet totalResults",
+      "expected": "pre≈883 (prod 889)",
+      "status": "PASS",
+      "actual": "pre=883 prod=9662 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "picker": "Meet & Greet",
+      "key": "meetngreet",
+      "query": {
+        "type": "meetngreet",
+        "servicetype": "meetngreet"
+      },
+      "prod": 9662,
+      "preprod": 883,
+      "prodExpect": 889,
+      "preExpect": 883,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 2,
+      "section": "Step1-count",
+      "rule": "Porter totalResults",
+      "expected": "pre≈414 (prod 416)",
+      "status": "PASS",
+      "actual": "pre=414 prod=9662 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "picker": "Porter",
+      "key": "porter",
+      "query": {
+        "type": "porter",
+        "servicetype": "porter"
+      },
+      "prod": 9662,
+      "preprod": 414,
+      "prodExpect": 416,
+      "preExpect": 414,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 3,
+      "section": "Step1-count",
+      "rule": "Duty Free totalResults",
+      "expected": "pre≈179 (prod 182)",
+      "status": "PASS",
+      "actual": "pre=179 prod=9662 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "picker": "Duty Free",
+      "key": "dutyfree",
+      "query": {
+        "type": "dutyfree",
+        "servicetype": "dutyfree"
+      },
+      "prod": 9662,
+      "preprod": 179,
+      "prodExpect": 182,
+      "preExpect": 179,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 4,
+      "section": "Step1-count",
+      "rule": "Parking totalResults",
+      "expected": "pre≈282 (prod 284)",
+      "status": "PASS",
+      "actual": "pre=282 prod=9662 top=ATL:Atlanta | HND:Tokyo | DFW:Grapevine",
+      "picker": "Parking",
+      "key": "parking",
+      "query": {
+        "type": "airport_parking",
+        "servicetype": "airport_parking"
+      },
+      "prod": 9662,
+      "preprod": 282,
+      "prodExpect": 284,
+      "preExpect": 282,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "ATL:Atlanta | HND:Tokyo | DFW:Grapevine",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 5,
+      "section": "Step1-count",
+      "rule": "Companion totalResults",
+      "expected": "pre≈610 (prod 615)",
+      "status": "PASS",
+      "actual": "pre=610 prod=9662 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "picker": "Companion",
+      "key": "companion",
+      "query": {
+        "type": "airport_companion",
+        "servicetype": "airport_companion"
+      },
+      "prod": 9662,
+      "preprod": 610,
+      "prodExpect": 615,
+      "preExpect": 610,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 6,
+      "section": "Step1-count",
+      "rule": "Lounge totalResults",
+      "expected": "pre≈709 (prod 710)",
+      "status": "PASS",
+      "actual": "pre=709 prod=9662 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "picker": "Lounge",
+      "key": "lounge",
+      "query": {
+        "type": "lounge"
+      },
+      "prod": 9662,
+      "preprod": 709,
+      "prodExpect": 710,
+      "preExpect": 709,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 7,
+      "section": "Step1-count",
+      "rule": "Fast Track totalResults",
+      "expected": "pre≈114 (prod 114)",
+      "status": "PASS",
+      "actual": "pre=114 prod=9662 top=BOM:Mumbai | TRV:Thiruvananthapuram | DXB:Dubai",
+      "picker": "Fast Track",
+      "key": "fasttrack",
+      "query": {
+        "type": "fasttrack"
+      },
+      "prod": 9662,
+      "preprod": 114,
+      "prodExpect": 114,
+      "preExpect": 114,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "BOM:Mumbai | TRV:Thiruvananthapuram | DXB:Dubai",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 8,
+      "section": "Step1-count",
+      "rule": "Flight search totalResults",
+      "expected": "pre≈9637 (prod 9637)",
+      "status": "PASS",
+      "actual": "pre=9637 prod=9662 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "picker": "Flight search",
+      "key": "flight",
+      "query": {
+        "servicetype": "flightbooking"
+      },
+      "prod": 9662,
+      "preprod": 9637,
+      "prodExpect": 9637,
+      "preExpect": 9637,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 9,
+      "section": "Step1-count",
+      "rule": "Flight search V2 totalResults",
+      "expected": "report totals",
+      "status": "INFO",
+      "actual": "pre=9637 prod=9662",
+      "picker": "Flight search V2",
+      "key": "flightV2",
+      "query": {},
+      "prod": 9662,
+      "preprod": 9637,
+      "prodExpect": null,
+      "preExpect": null,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 10,
+      "section": "Step1-count",
+      "rule": "JSP flexi-cancel totalResults",
+      "expected": "pre≈174 (prod null)",
+      "status": "PASS",
+      "actual": "pre=174 prod=174 top=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "picker": "JSP flexi-cancel",
+      "key": "jsp",
+      "query": {
+        "servicetype": "flightbooking",
+        "fareType": "flexi_cancel",
+        "tripType": "domestic"
+      },
+      "prod": 174,
+      "preprod": 174,
+      "prodExpect": null,
+      "preExpect": 174,
+      "prodHttp": 200,
+      "preHttp": 200,
+      "preTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru",
+      "prodTop": "DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru"
+    },
+    {
+      "id": 11,
+      "section": "Step4-jsp",
+      "rule": "fareType=flexi_cancel without tripType=domestic",
+      "expected": "should be India-only if shop sends tripType; report if missing",
+      "status": "BUG",
+      "actual": "noTripType total=9637 withDomestic=174",
+      "noTripTotal": 9637,
+      "withTripTotal": 174
+    },
+    {
+      "id": 12,
+      "section": "Step2-meetngreet",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "id": 13,
+      "section": "Step2-meetngreet",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "id": 14,
+      "section": "Step2-meetngreet",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester"
+    },
+    {
+      "id": 15,
+      "section": "Step2-meetngreet",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 16,
+      "section": "Step2-meetngreet",
+      "rule": "code JFK q=jfk",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens"
+    },
+    {
+      "id": 17,
+      "section": "Step2-meetngreet",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai"
+    },
+    {
+      "id": 18,
+      "section": "Step2-meetngreet",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 19,
+      "section": "Step2-meetngreet",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 20,
+      "section": "Step2-meetngreet",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi"
+    },
+    {
+      "id": 21,
+      "section": "Step2-meetngreet",
+      "rule": "city chennai q=chennai",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai"
+    },
+    {
+      "id": 22,
+      "section": "Step2-meetngreet",
+      "rule": "city kolkata q=kolkata",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata"
+    },
+    {
+      "id": 23,
+      "section": "Step2-meetngreet",
+      "rule": "city hyderabad q=hyderabad",
+      "expected": "HYD first",
+      "status": "PASS",
+      "actual": "top=HYD want=HYD list=HYD:Hyderabad"
+    },
+    {
+      "id": 24,
+      "section": "Step2-meetngreet",
+      "rule": "city pune q=pune",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 25,
+      "section": "Step2-meetngreet",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 26,
+      "section": "Step2-meetngreet",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai"
+    },
+    {
+      "id": 27,
+      "section": "Step2-meetngreet",
+      "rule": "typo frankfrt q=frankfrt",
+      "expected": "FRA first",
+      "status": "PASS",
+      "actual": "top=FRA want=FRA list=FRA:Frankfurt am Main"
+    },
+    {
+      "id": 28,
+      "section": "Step2-meetngreet",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 29,
+      "section": "Step2-meetngreet",
+      "rule": "old madras q=madras",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai"
+    },
+    {
+      "id": 30,
+      "section": "Step2-meetngreet",
+      "rule": "old calcutta q=calcutta",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata"
+    },
+    {
+      "id": 31,
+      "section": "Step2-meetngreet",
+      "rule": "old poona q=poona",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 32,
+      "section": "Step2-meetngreet",
+      "rule": "new ayodhya q=ayodhya expect AYJ first",
+      "expected": "AYJ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 33,
+      "section": "Step2-meetngreet",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "PASS",
+      "actual": "top=GOI want=GOI list=GOI:Vasco da Gama"
+    },
+    {
+      "id": 34,
+      "section": "Step2-meetngreet",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | LGW:London | STN:London | LTN:London | LCY:London"
+    },
+    {
+      "id": 35,
+      "section": "Step2-meetngreet",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | BUF:Buffalo | SYR:Syracuse | ALB:Albany"
+    },
+    {
+      "id": 36,
+      "section": "Step2-meetngreet",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris | ORY:Paris | LBG:Paris"
+    },
+    {
+      "id": 37,
+      "section": "Step2-meetngreet",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai | DWC:Dubai"
+    },
+    {
+      "id": 38,
+      "section": "Step2-meetngreet",
+      "rule": "intl singapore q=singapore",
+      "expected": "SIN first",
+      "status": "PASS",
+      "actual": "top=SIN want=SIN list=SIN:Singapore"
+    },
+    {
+      "id": 39,
+      "section": "Step2-meetngreet",
+      "rule": "intl bangkok q=bangkok",
+      "expected": "BKK first",
+      "status": "PASS",
+      "actual": "top=BKK want=BKK list=BKK:Bangkok | DMK:Bangkok"
+    },
+    {
+      "id": 40,
+      "section": "Step2-meetngreet",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi | SAW:Tuzla | ISL:Bakırköy"
+    },
+    {
+      "id": 41,
+      "section": "Step2-meetngreet",
+      "rule": "alt abu dhabi q=abu dhabi",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 42,
+      "section": "Step2-meetngreet",
+      "rule": "alt zayed q=zayed",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 43,
+      "section": "Step2-meetngreet",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | CGH:São Paulo | SJK:São José dos Campos | MSP:Minneapolis | KRK:Kraków"
+    },
+    {
+      "id": 44,
+      "section": "Step2-meetngreet",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=20 top=DEL:New Delhi | CCU:Kolkata | GOI:Vasco da Gama info=null"
+    },
+    {
+      "id": 45,
+      "section": "Step2-meetngreet",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 46,
+      "section": "Step2-meetngreet",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=883 n=20"
+    },
+    {
+      "id": 47,
+      "section": "Step2-meetngreet",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,HYD,MAA p1=DEN,ORD,ICN,LAX,CDG overlap=none totals=883"
+    },
+    {
+      "id": 48,
+      "section": "Step2-porter",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "id": 49,
+      "section": "Step2-porter",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "id": 50,
+      "section": "Step2-porter",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester"
+    },
+    {
+      "id": 51,
+      "section": "Step2-porter",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 52,
+      "section": "Step2-porter",
+      "rule": "code JFK q=jfk",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens"
+    },
+    {
+      "id": 53,
+      "section": "Step2-porter",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai"
+    },
+    {
+      "id": 54,
+      "section": "Step2-porter",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 55,
+      "section": "Step2-porter",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 56,
+      "section": "Step2-porter",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi"
+    },
+    {
+      "id": 57,
+      "section": "Step2-porter",
+      "rule": "city chennai q=chennai expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 58,
+      "section": "Step2-porter",
+      "rule": "city kolkata q=kolkata expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 59,
+      "section": "Step2-porter",
+      "rule": "city hyderabad q=hyderabad expect HYD first",
+      "expected": "HYD first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 60,
+      "section": "Step2-porter",
+      "rule": "city pune q=pune",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 61,
+      "section": "Step2-porter",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 62,
+      "section": "Step2-porter",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai"
+    },
+    {
+      "id": 63,
+      "section": "Step2-porter",
+      "rule": "typo frankfrt q=frankfrt expect FRA first",
+      "expected": "FRA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 64,
+      "section": "Step2-porter",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 65,
+      "section": "Step2-porter",
+      "rule": "old madras q=madras expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 66,
+      "section": "Step2-porter",
+      "rule": "old calcutta q=calcutta expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 67,
+      "section": "Step2-porter",
+      "rule": "old poona q=poona",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 68,
+      "section": "Step2-porter",
+      "rule": "new ayodhya q=ayodhya expect AYJ first",
+      "expected": "AYJ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 69,
+      "section": "Step2-porter",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "BUG",
+      "actual": "top=GOA want=GOI list=GOA:Mele (not GOI — Genoa risk)"
+    },
+    {
+      "id": 70,
+      "section": "Step2-porter",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | LGW:London | STN:London | LTN:London"
+    },
+    {
+      "id": 71,
+      "section": "Step2-porter",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | SYR:Syracuse"
+    },
+    {
+      "id": 72,
+      "section": "Step2-porter",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris | ORY:Paris"
+    },
+    {
+      "id": 73,
+      "section": "Step2-porter",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai"
+    },
+    {
+      "id": 74,
+      "section": "Step2-porter",
+      "rule": "intl singapore q=singapore",
+      "expected": "SIN first",
+      "status": "PASS",
+      "actual": "top=SIN want=SIN list=SIN:Singapore"
+    },
+    {
+      "id": 75,
+      "section": "Step2-porter",
+      "rule": "intl bangkok q=bangkok",
+      "expected": "BKK first",
+      "status": "PASS",
+      "actual": "top=BKK want=BKK list=BKK:Bangkok"
+    },
+    {
+      "id": 76,
+      "section": "Step2-porter",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi | SAW:Tuzla"
+    },
+    {
+      "id": 77,
+      "section": "Step2-porter",
+      "rule": "alt abu dhabi q=abu dhabi",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 78,
+      "section": "Step2-porter",
+      "rule": "alt zayed q=zayed",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 79,
+      "section": "Step2-porter",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | CGH:São Paulo | SJK:São José dos Campos | MSP:Minneapolis | OHD:Ohrid"
+    },
+    {
+      "id": 80,
+      "section": "Step2-porter",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=20 top=DEL:New Delhi | DXB:Dubai | DFW:Grapevine info=null"
+    },
+    {
+      "id": 81,
+      "section": "Step2-porter",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 82,
+      "section": "Step2-porter",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=414 n=20"
+    },
+    {
+      "id": 83,
+      "section": "Step2-porter",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,NMI,VTZ p1=KUL,BKK,JFK,HKG,BCN overlap=none totals=414"
+    },
+    {
+      "id": 84,
+      "section": "Step2-dutyfree",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | FUE:Puerto del Rosario | BJX:Colonia Nuevo México | PDP:Punta del Este"
+    },
+    {
+      "id": 85,
+      "section": "Step2-dutyfree",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | FUE:Puerto del Rosario | BJX:Colonia Nuevo México | PDP:Punta del Este"
+    },
+    {
+      "id": 86,
+      "section": "Step2-dutyfree",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester"
+    },
+    {
+      "id": 87,
+      "section": "Step2-dutyfree",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 88,
+      "section": "Step2-dutyfree",
+      "rule": "code JFK q=jfk expect JFK first",
+      "expected": "JFK first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 89,
+      "section": "Step2-dutyfree",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai"
+    },
+    {
+      "id": 90,
+      "section": "Step2-dutyfree",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 91,
+      "section": "Step2-dutyfree",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 92,
+      "section": "Step2-dutyfree",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi"
+    },
+    {
+      "id": 93,
+      "section": "Step2-dutyfree",
+      "rule": "city chennai q=chennai expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 94,
+      "section": "Step2-dutyfree",
+      "rule": "city kolkata q=kolkata expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 95,
+      "section": "Step2-dutyfree",
+      "rule": "city hyderabad q=hyderabad",
+      "expected": "HYD first",
+      "status": "PASS",
+      "actual": "top=HYD want=HYD list=HYD:Hyderabad"
+    },
+    {
+      "id": 96,
+      "section": "Step2-dutyfree",
+      "rule": "city pune q=pune expect PNQ first",
+      "expected": "PNQ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 97,
+      "section": "Step2-dutyfree",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 98,
+      "section": "Step2-dutyfree",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai"
+    },
+    {
+      "id": 99,
+      "section": "Step2-dutyfree",
+      "rule": "typo frankfrt q=frankfrt",
+      "expected": "FRA first",
+      "status": "PASS",
+      "actual": "top=FRA want=FRA list=FRA:Frankfurt am Main"
+    },
+    {
+      "id": 100,
+      "section": "Step2-dutyfree",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 101,
+      "section": "Step2-dutyfree",
+      "rule": "old madras q=madras expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 102,
+      "section": "Step2-dutyfree",
+      "rule": "old calcutta q=calcutta expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 103,
+      "section": "Step2-dutyfree",
+      "rule": "old poona q=poona expect PNQ first",
+      "expected": "PNQ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 104,
+      "section": "Step2-dutyfree",
+      "rule": "new ayodhya q=ayodhya expect AYJ first",
+      "expected": "AYJ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 105,
+      "section": "Step2-dutyfree",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "BUG",
+      "actual": "top=GOA want=GOI list=GOA:Mele (not GOI — Genoa risk)"
+    },
+    {
+      "id": 106,
+      "section": "Step2-dutyfree",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | LGW:London | STN:London"
+    },
+    {
+      "id": 107,
+      "section": "Step2-dutyfree",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "BUG",
+      "actual": "top=LGA want=JFK list=LGA:East Elmhurst"
+    },
+    {
+      "id": 108,
+      "section": "Step2-dutyfree",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris"
+    },
+    {
+      "id": 109,
+      "section": "Step2-dutyfree",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai"
+    },
+    {
+      "id": 110,
+      "section": "Step2-dutyfree",
+      "rule": "intl singapore q=singapore",
+      "expected": "SIN first",
+      "status": "PASS",
+      "actual": "top=SIN want=SIN list=SIN:Singapore"
+    },
+    {
+      "id": 111,
+      "section": "Step2-dutyfree",
+      "rule": "intl bangkok q=bangkok expect BKK first",
+      "expected": "BKK first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 112,
+      "section": "Step2-dutyfree",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi"
+    },
+    {
+      "id": 113,
+      "section": "Step2-dutyfree",
+      "rule": "alt abu dhabi q=abu dhabi expect AUH first",
+      "expected": "AUH first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 114,
+      "section": "Step2-dutyfree",
+      "rule": "alt zayed q=zayed expect AUH first",
+      "expected": "AUH first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 115,
+      "section": "Step2-dutyfree",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | MSP:Minneapolis"
+    },
+    {
+      "id": 116,
+      "section": "Step2-dutyfree",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=20 top=DEL:New Delhi | DXB:Dubai | DEN:Denver info=null"
+    },
+    {
+      "id": 117,
+      "section": "Step2-dutyfree",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 118,
+      "section": "Step2-dutyfree",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=179 n=20"
+    },
+    {
+      "id": 119,
+      "section": "Step2-dutyfree",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,HYD,NMI p1=EWR,BOG,MEX,BOS,LGW overlap=none totals=179"
+    },
+    {
+      "id": 120,
+      "section": "Step2-parking",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=LIS want=DEL list=LIS:Lisbon | IGR:Departamento de Iguazú"
+    },
+    {
+      "id": 121,
+      "section": "Step2-parking",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=LIS want=DEL list=LIS:Lisbon | IGR:Departamento de Iguazú"
+    },
+    {
+      "id": 122,
+      "section": "Step2-parking",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester"
+    },
+    {
+      "id": 123,
+      "section": "Step2-parking",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 124,
+      "section": "Step2-parking",
+      "rule": "code JFK q=jfk",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens"
+    },
+    {
+      "id": 125,
+      "section": "Step2-parking",
+      "rule": "city mumbai q=mumbai expect BOM first",
+      "expected": "BOM first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 126,
+      "section": "Step2-parking",
+      "rule": "city bangalore q=bangalore expect BLR first",
+      "expected": "BLR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 127,
+      "section": "Step2-parking",
+      "rule": "city bengaluru q=bengaluru expect BLR first",
+      "expected": "BLR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 128,
+      "section": "Step2-parking",
+      "rule": "city delhi q=delhi expect DEL first",
+      "expected": "DEL first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 129,
+      "section": "Step2-parking",
+      "rule": "city chennai q=chennai expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 130,
+      "section": "Step2-parking",
+      "rule": "city kolkata q=kolkata expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 131,
+      "section": "Step2-parking",
+      "rule": "city hyderabad q=hyderabad expect HYD first",
+      "expected": "HYD first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 132,
+      "section": "Step2-parking",
+      "rule": "city pune q=pune expect PNQ first",
+      "expected": "PNQ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 133,
+      "section": "Step2-parking",
+      "rule": "typo benglor q=benglor expect BLR first",
+      "expected": "BLR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 134,
+      "section": "Step2-parking",
+      "rule": "typo mumbay q=mumbay expect BOM first",
+      "expected": "BOM first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 135,
+      "section": "Step2-parking",
+      "rule": "typo frankfrt q=frankfrt",
+      "expected": "FRA first",
+      "status": "PASS",
+      "actual": "top=FRA want=FRA list=FRA:Frankfurt am Main | HHN:Frankfurt am Main"
+    },
+    {
+      "id": 136,
+      "section": "Step2-parking",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 137,
+      "section": "Step2-parking",
+      "rule": "old madras q=madras expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 138,
+      "section": "Step2-parking",
+      "rule": "old calcutta q=calcutta expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 139,
+      "section": "Step2-parking",
+      "rule": "old poona q=poona expect PNQ first",
+      "expected": "PNQ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 140,
+      "section": "Step2-parking",
+      "rule": "new ayodhya q=ayodhya expect AYJ first",
+      "expected": "AYJ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 141,
+      "section": "Step2-parking",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "BUG",
+      "actual": "top=GOA want=GOI list=GOA:Mele (not GOI — Genoa risk)"
+    },
+    {
+      "id": 142,
+      "section": "Step2-parking",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | LGW:London | STN:London | LTN:London | LCY:London"
+    },
+    {
+      "id": 143,
+      "section": "Step2-parking",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | BUF:Buffalo | SYR:Syracuse | ALB:Albany"
+    },
+    {
+      "id": 144,
+      "section": "Step2-parking",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris | ORY:Paris"
+    },
+    {
+      "id": 145,
+      "section": "Step2-parking",
+      "rule": "intl dubai q=dubai expect DXB first",
+      "expected": "DXB first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 146,
+      "section": "Step2-parking",
+      "rule": "intl singapore q=singapore expect SIN first",
+      "expected": "SIN first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 147,
+      "section": "Step2-parking",
+      "rule": "intl bangkok q=bangkok expect BKK first",
+      "expected": "BKK first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 148,
+      "section": "Step2-parking",
+      "rule": "intl istanbul q=istanbul expect IST first",
+      "expected": "IST first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 149,
+      "section": "Step2-parking",
+      "rule": "alt abu dhabi q=abu dhabi expect AUH first",
+      "expected": "AUH first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 150,
+      "section": "Step2-parking",
+      "rule": "alt zayed q=zayed expect AUH first",
+      "expected": "AUH first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 151,
+      "section": "Step2-parking",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | MSP:Minneapolis | KRK:Kraków"
+    },
+    {
+      "id": 152,
+      "section": "Step2-parking",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=20 top=DFW:Grapevine | DEN:Denver | CDG:Paris info=null"
+    },
+    {
+      "id": 153,
+      "section": "Step2-parking",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 154,
+      "section": "Step2-parking",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=282 n=20"
+    },
+    {
+      "id": 155,
+      "section": "Step2-parking",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=ATL,HND,DFW,LHR,DEN p1=BOS,MUC,LGW,NRT,SYD overlap=none totals=282"
+    },
+    {
+      "id": 156,
+      "section": "Step2-companion",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "id": 157,
+      "section": "Step2-companion",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | BJX:Colonia Nuevo México"
+    },
+    {
+      "id": 158,
+      "section": "Step2-companion",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester"
+    },
+    {
+      "id": 159,
+      "section": "Step2-companion",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 160,
+      "section": "Step2-companion",
+      "rule": "code JFK q=jfk",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens"
+    },
+    {
+      "id": 161,
+      "section": "Step2-companion",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai"
+    },
+    {
+      "id": 162,
+      "section": "Step2-companion",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 163,
+      "section": "Step2-companion",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 164,
+      "section": "Step2-companion",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi"
+    },
+    {
+      "id": 165,
+      "section": "Step2-companion",
+      "rule": "city chennai q=chennai",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai"
+    },
+    {
+      "id": 166,
+      "section": "Step2-companion",
+      "rule": "city kolkata q=kolkata",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata"
+    },
+    {
+      "id": 167,
+      "section": "Step2-companion",
+      "rule": "city hyderabad q=hyderabad",
+      "expected": "HYD first",
+      "status": "PASS",
+      "actual": "top=HYD want=HYD list=HYD:Hyderabad"
+    },
+    {
+      "id": 168,
+      "section": "Step2-companion",
+      "rule": "city pune q=pune",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 169,
+      "section": "Step2-companion",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 170,
+      "section": "Step2-companion",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai"
+    },
+    {
+      "id": 171,
+      "section": "Step2-companion",
+      "rule": "typo frankfrt q=frankfrt",
+      "expected": "FRA first",
+      "status": "PASS",
+      "actual": "top=FRA want=FRA list=FRA:Frankfurt am Main"
+    },
+    {
+      "id": 172,
+      "section": "Step2-companion",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 173,
+      "section": "Step2-companion",
+      "rule": "old madras q=madras",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai"
+    },
+    {
+      "id": 174,
+      "section": "Step2-companion",
+      "rule": "old calcutta q=calcutta",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata"
+    },
+    {
+      "id": 175,
+      "section": "Step2-companion",
+      "rule": "old poona q=poona",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 176,
+      "section": "Step2-companion",
+      "rule": "new ayodhya q=ayodhya expect AYJ first",
+      "expected": "AYJ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 177,
+      "section": "Step2-companion",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "PASS",
+      "actual": "top=GOI want=GOI list=GOI:Vasco da Gama"
+    },
+    {
+      "id": 178,
+      "section": "Step2-companion",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | LGW:London | STN:London | LTN:London | LCY:London"
+    },
+    {
+      "id": 179,
+      "section": "Step2-companion",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | BUF:Buffalo | SYR:Syracuse | ALB:Albany"
+    },
+    {
+      "id": 180,
+      "section": "Step2-companion",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris | ORY:Paris"
+    },
+    {
+      "id": 181,
+      "section": "Step2-companion",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai"
+    },
+    {
+      "id": 182,
+      "section": "Step2-companion",
+      "rule": "intl singapore q=singapore",
+      "expected": "SIN first",
+      "status": "PASS",
+      "actual": "top=SIN want=SIN list=SIN:Singapore"
+    },
+    {
+      "id": 183,
+      "section": "Step2-companion",
+      "rule": "intl bangkok q=bangkok",
+      "expected": "BKK first",
+      "status": "PASS",
+      "actual": "top=BKK want=BKK list=BKK:Bangkok | DMK:Bangkok"
+    },
+    {
+      "id": 184,
+      "section": "Step2-companion",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi"
+    },
+    {
+      "id": 185,
+      "section": "Step2-companion",
+      "rule": "alt abu dhabi q=abu dhabi",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 186,
+      "section": "Step2-companion",
+      "rule": "alt zayed q=zayed",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 187,
+      "section": "Step2-companion",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | PDL:Ponta Delgada | MSP:Minneapolis | KRK:Kraków"
+    },
+    {
+      "id": 188,
+      "section": "Step2-companion",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=20 top=DEL:New Delhi | CCU:Kolkata | GOI:Vasco da Gama info=null"
+    },
+    {
+      "id": 189,
+      "section": "Step2-companion",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 190,
+      "section": "Step2-companion",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=610 n=20"
+    },
+    {
+      "id": 191,
+      "section": "Step2-companion",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,HYD,MAA p1=ICN,LAX,CDG,PEK,SIN overlap=none totals=610"
+    },
+    {
+      "id": 192,
+      "section": "Step2-lounge",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | IGR:Departamento de Iguazú"
+    },
+    {
+      "id": 193,
+      "section": "Step2-lounge",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | AGP:Málaga | LIS:Lisbon | FUE:Puerto del Rosario | IGR:Departamento de Iguazú"
+    },
+    {
+      "id": 194,
+      "section": "Step2-lounge",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester"
+    },
+    {
+      "id": 195,
+      "section": "Step2-lounge",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 196,
+      "section": "Step2-lounge",
+      "rule": "code JFK q=jfk",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens"
+    },
+    {
+      "id": 197,
+      "section": "Step2-lounge",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai"
+    },
+    {
+      "id": 198,
+      "section": "Step2-lounge",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 199,
+      "section": "Step2-lounge",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 200,
+      "section": "Step2-lounge",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi"
+    },
+    {
+      "id": 201,
+      "section": "Step2-lounge",
+      "rule": "city chennai q=chennai",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai"
+    },
+    {
+      "id": 202,
+      "section": "Step2-lounge",
+      "rule": "city kolkata q=kolkata",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata"
+    },
+    {
+      "id": 203,
+      "section": "Step2-lounge",
+      "rule": "city hyderabad q=hyderabad",
+      "expected": "HYD first",
+      "status": "PASS",
+      "actual": "top=HYD want=HYD list=HYD:Hyderabad"
+    },
+    {
+      "id": 204,
+      "section": "Step2-lounge",
+      "rule": "city pune q=pune",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 205,
+      "section": "Step2-lounge",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru"
+    },
+    {
+      "id": 206,
+      "section": "Step2-lounge",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai"
+    },
+    {
+      "id": 207,
+      "section": "Step2-lounge",
+      "rule": "typo frankfrt q=frankfrt",
+      "expected": "FRA first",
+      "status": "PASS",
+      "actual": "top=FRA want=FRA list=FRA:Frankfurt am Main"
+    },
+    {
+      "id": 208,
+      "section": "Step2-lounge",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London"
+    },
+    {
+      "id": 209,
+      "section": "Step2-lounge",
+      "rule": "old madras q=madras",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai"
+    },
+    {
+      "id": 210,
+      "section": "Step2-lounge",
+      "rule": "old calcutta q=calcutta",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata"
+    },
+    {
+      "id": 211,
+      "section": "Step2-lounge",
+      "rule": "old poona q=poona",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 212,
+      "section": "Step2-lounge",
+      "rule": "new ayodhya q=ayodhya expect AYJ first",
+      "expected": "AYJ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 213,
+      "section": "Step2-lounge",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "PASS",
+      "actual": "top=GOI want=GOI list=GOI:Vasco da Gama"
+    },
+    {
+      "id": 214,
+      "section": "Step2-lounge",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | LGW:London | STN:London | LTN:London | LCY:London"
+    },
+    {
+      "id": 215,
+      "section": "Step2-lounge",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | SYR:Syracuse"
+    },
+    {
+      "id": 216,
+      "section": "Step2-lounge",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris | ORY:Paris"
+    },
+    {
+      "id": 217,
+      "section": "Step2-lounge",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai | DWC:Dubai"
+    },
+    {
+      "id": 218,
+      "section": "Step2-lounge",
+      "rule": "intl singapore q=singapore",
+      "expected": "SIN first",
+      "status": "PASS",
+      "actual": "top=SIN want=SIN list=SIN:Singapore"
+    },
+    {
+      "id": 219,
+      "section": "Step2-lounge",
+      "rule": "intl bangkok q=bangkok",
+      "expected": "BKK first",
+      "status": "PASS",
+      "actual": "top=BKK want=BKK list=BKK:Bangkok | DMK:Bangkok"
+    },
+    {
+      "id": 220,
+      "section": "Step2-lounge",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi | SAW:Tuzla"
+    },
+    {
+      "id": 221,
+      "section": "Step2-lounge",
+      "rule": "alt abu dhabi q=abu dhabi",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 222,
+      "section": "Step2-lounge",
+      "rule": "alt zayed q=zayed",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 223,
+      "section": "Step2-lounge",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | RAO:Ribeirão Preto | CGH:São Paulo | MSP:Minneapolis | KRK:Kraków"
+    },
+    {
+      "id": 224,
+      "section": "Step2-lounge",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=20 top=DEL:New Delhi | CCU:Kolkata | GOI:Vasco da Gama info=null"
+    },
+    {
+      "id": 225,
+      "section": "Step2-lounge",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 226,
+      "section": "Step2-lounge",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=709 n=20"
+    },
+    {
+      "id": 227,
+      "section": "Step2-lounge",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,HYD,MAA p1=CDG,PEK,SIN,AMS,MAD overlap=none totals=709"
+    },
+    {
+      "id": 228,
+      "section": "Step2-fasttrack",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=AGP want=DEL list=AGP:Málaga"
+    },
+    {
+      "id": 229,
+      "section": "Step2-fasttrack",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=AGP want=DEL list=AGP:Málaga"
+    },
+    {
+      "id": 230,
+      "section": "Step2-fasttrack",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester"
+    },
+    {
+      "id": 231,
+      "section": "Step2-fasttrack",
+      "rule": "code LHR q=lhr expect LHR first",
+      "expected": "LHR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 232,
+      "section": "Step2-fasttrack",
+      "rule": "code JFK q=jfk expect JFK first",
+      "expected": "JFK first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 233,
+      "section": "Step2-fasttrack",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai"
+    },
+    {
+      "id": 234,
+      "section": "Step2-fasttrack",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "BUG",
+      "actual": "top=IXE want=BLR list=IXE:Mangaluru"
+    },
+    {
+      "id": 235,
+      "section": "Step2-fasttrack",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "BUG",
+      "actual": "top=IXE want=BLR list=IXE:Mangaluru"
+    },
+    {
+      "id": 236,
+      "section": "Step2-fasttrack",
+      "rule": "city delhi q=delhi expect DEL first",
+      "expected": "DEL first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 237,
+      "section": "Step2-fasttrack",
+      "rule": "city chennai q=chennai expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 238,
+      "section": "Step2-fasttrack",
+      "rule": "city kolkata q=kolkata expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 239,
+      "section": "Step2-fasttrack",
+      "rule": "city hyderabad q=hyderabad expect HYD first",
+      "expected": "HYD first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 240,
+      "section": "Step2-fasttrack",
+      "rule": "city pune q=pune expect PNQ first",
+      "expected": "PNQ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 241,
+      "section": "Step2-fasttrack",
+      "rule": "typo benglor q=benglor expect BLR first",
+      "expected": "BLR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 242,
+      "section": "Step2-fasttrack",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai"
+    },
+    {
+      "id": 243,
+      "section": "Step2-fasttrack",
+      "rule": "typo frankfrt q=frankfrt expect FRA first",
+      "expected": "FRA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 244,
+      "section": "Step2-fasttrack",
+      "rule": "typo heathrw q=heathrw expect LHR first",
+      "expected": "LHR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 245,
+      "section": "Step2-fasttrack",
+      "rule": "old madras q=madras expect MAA first",
+      "expected": "MAA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 246,
+      "section": "Step2-fasttrack",
+      "rule": "old calcutta q=calcutta expect CCU first",
+      "expected": "CCU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 247,
+      "section": "Step2-fasttrack",
+      "rule": "old poona q=poona expect PNQ first",
+      "expected": "PNQ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 248,
+      "section": "Step2-fasttrack",
+      "rule": "new ayodhya q=ayodhya expect AYJ first",
+      "expected": "AYJ first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 249,
+      "section": "Step2-fasttrack",
+      "rule": "state goa not Genoa q=goa expect GOI first",
+      "expected": "GOI first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 250,
+      "section": "Step2-fasttrack",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "BUG",
+      "actual": "top=LGW want=LHR list=LGW:London | STN:London | LTN:London"
+    },
+    {
+      "id": 251,
+      "section": "Step2-fasttrack",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "BUG",
+      "actual": "top=NCL want=JFK list=NCL:Newcastle"
+    },
+    {
+      "id": 252,
+      "section": "Step2-fasttrack",
+      "rule": "intl paris; no XS6 q=paris expect CDG first",
+      "expected": "CDG first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 253,
+      "section": "Step2-fasttrack",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai"
+    },
+    {
+      "id": 254,
+      "section": "Step2-fasttrack",
+      "rule": "intl singapore q=singapore expect SIN first",
+      "expected": "SIN first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 255,
+      "section": "Step2-fasttrack",
+      "rule": "intl bangkok q=bangkok",
+      "expected": "BKK first",
+      "status": "PASS",
+      "actual": "top=BKK want=BKK list=BKK:Bangkok"
+    },
+    {
+      "id": 256,
+      "section": "Step2-fasttrack",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi | SAW:Tuzla"
+    },
+    {
+      "id": 257,
+      "section": "Step2-fasttrack",
+      "rule": "alt abu dhabi q=abu dhabi",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 258,
+      "section": "Step2-fasttrack",
+      "rule": "alt zayed q=zayed",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi"
+    },
+    {
+      "id": 259,
+      "section": "Step2-fasttrack",
+      "rule": "two-word sao paulo q=sao paulo expect GRU first",
+      "expected": "GRU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 260,
+      "section": "Step2-fasttrack",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=13 top=DXB:Dubai | DOH:Doha | PKX:Beijing info=null"
+    },
+    {
+      "id": 261,
+      "section": "Step2-fasttrack",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 262,
+      "section": "Step2-fasttrack",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=114 n=20"
+    },
+    {
+      "id": 263,
+      "section": "Step2-fasttrack",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=BOM,TRV,DXB,PVG,IST p1=PMI,JAI,LKO,GAU,HAN overlap=none totals=114"
+    },
+    {
+      "id": 264,
+      "section": "Step2-flight",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh | AGP:Málaga"
+    },
+    {
+      "id": 265,
+      "section": "Step2-flight",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh | AGP:Málaga"
+    },
+    {
+      "id": 266,
+      "section": "Step2-flight",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester | WFD:Bramhall | LPL:Liverpool | CEG:Hawarden | MJC:Man"
+    },
+    {
+      "id": 267,
+      "section": "Step2-flight",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | NHT:London | HYC:High Wycombe | FAB:Farnborough"
+    },
+    {
+      "id": 268,
+      "section": "Step2-flight",
+      "rule": "code JFK q=jfk",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | NYS:East Village | TSS:East Village"
+    },
+    {
+      "id": 269,
+      "section": "Step2-flight",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "id": 270,
+      "section": "Step2-flight",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 271,
+      "section": "Step2-flight",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 272,
+      "section": "Step2-flight",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh"
+    },
+    {
+      "id": 273,
+      "section": "Step2-flight",
+      "rule": "city chennai q=chennai",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | NVY:Kurinjippadi"
+    },
+    {
+      "id": 274,
+      "section": "Step2-flight",
+      "rule": "city kolkata q=kolkata",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata | RDP:Durgapur | IXW:Jamshedpur | DBD:Dhanbad"
+    },
+    {
+      "id": 275,
+      "section": "Step2-flight",
+      "rule": "city hyderabad q=hyderabad",
+      "expected": "HYD first",
+      "status": "PASS",
+      "actual": "top=HYD want=HYD list=HYD:Hyderabad | BPM:Hyderabad | IXX:Bidar | WGC:Warangal | HDD:Hyderabad"
+    },
+    {
+      "id": 276,
+      "section": "Step2-flight",
+      "rule": "city pune q=pune",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | SAG:Shirdi"
+    },
+    {
+      "id": 277,
+      "section": "Step2-flight",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 278,
+      "section": "Step2-flight",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman | BMB:Bumba"
+    },
+    {
+      "id": 279,
+      "section": "Step2-flight",
+      "rule": "typo frankfrt q=frankfrt",
+      "expected": "FRA first",
+      "status": "PASS",
+      "actual": "top=FRA want=FRA list=FRA:Frankfurt am Main | WIE:Wiesbaden | MHG:Mannheim | HDB:Heidelberg | HHN:Frankfurt am Main"
+    },
+    {
+      "id": 280,
+      "section": "Step2-flight",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | NHT:London | HYC:High Wycombe | FAB:Farnborough"
+    },
+    {
+      "id": 281,
+      "section": "Step2-flight",
+      "rule": "old madras q=madras",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | NVY:Kurinjippadi | MDJ:Madras"
+    },
+    {
+      "id": 282,
+      "section": "Step2-flight",
+      "rule": "old calcutta q=calcutta",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata | RDP:Durgapur | IXW:Jamshedpur | DBD:Dhanbad"
+    },
+    {
+      "id": 283,
+      "section": "Step2-flight",
+      "rule": "old poona q=poona",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | SAG:Shirdi"
+    },
+    {
+      "id": 284,
+      "section": "Step2-flight",
+      "rule": "new ayodhya q=ayodhya",
+      "expected": "AYJ first",
+      "status": "PASS",
+      "actual": "top=AYJ want=AYJ list=AYJ:Ayodhya | VSV:Shravasti | AZH:Azamgarh | LKO:Lucknow"
+    },
+    {
+      "id": 285,
+      "section": "Step2-flight",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "PASS",
+      "actual": "top=GOI want=GOI list=GOI:Vasco da Gama | GOX:Mopa | SDW:Sindhudurg | IXG:Belagavi"
+    },
+    {
+      "id": 286,
+      "section": "Step2-flight",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | NHT:London | HYC:High Wycombe | FAB:Farnborough | LGW:London"
+    },
+    {
+      "id": 287,
+      "section": "Step2-flight",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | NYS:East Village | TSS:East Village | BUF:Buffalo"
+    },
+    {
+      "id": 288,
+      "section": "Step2-flight",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris | LBG:Paris | PAR:Paris | JPU:Paris | ORY:Paris"
+    },
+    {
+      "id": 289,
+      "section": "Step2-flight",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai | SHJ:Sharjah | NHD:Dubai | DWC:Dubai"
+    },
+    {
+      "id": 290,
+      "section": "Step2-flight",
+      "rule": "intl singapore q=singapore",
+      "expected": "SIN first",
+      "status": "PASS",
+      "actual": "top=SIN want=SIN list=SIN:Singapore | QPG:Singapore | XSP:Singapore | TGA:Singapore"
+    },
+    {
+      "id": 291,
+      "section": "Step2-flight",
+      "rule": "intl bangkok q=bangkok",
+      "expected": "BKK first",
+      "status": "PASS",
+      "actual": "top=BKK want=BKK list=BKK:Bangkok | DMK:Bangkok | PMM:Amphoe Phanom Sarakham | PYX:Bang Lamung District"
+    },
+    {
+      "id": 292,
+      "section": "Step2-flight",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi | ISL:Bakırköy | SAW:Tuzla | TEQ:Çorlu"
+    },
+    {
+      "id": 293,
+      "section": "Step2-flight",
+      "rule": "alt abu dhabi q=abu dhabi",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi | AZI:Abu Dhabi Municipality | DHF:Bani Yas City | DWC:Dubai | ZDY:Abu Dhabi"
+    },
+    {
+      "id": 294,
+      "section": "Step2-flight",
+      "rule": "alt zayed q=zayed",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi | AZI:Abu Dhabi Municipality | DHF:Bani Yas City | DWC:Dubai | XYR:Nuku"
+    },
+    {
+      "id": 295,
+      "section": "Step2-flight",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | RTE:São Paulo | CGH:São Paulo | BJP:Bragança Paulista | RAO:Ribeirão Preto"
+    },
+    {
+      "id": 296,
+      "section": "Step2-flight",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=23 top=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida info=null"
+    },
+    {
+      "id": 297,
+      "section": "Step2-flight",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 298,
+      "section": "Step2-flight",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=9637 n=20"
+    },
+    {
+      "id": 299,
+      "section": "Step2-flight",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,HYD,MAA p1=IST,LHR,CAN,DEN,ORD overlap=none totals=9637"
+    },
+    {
+      "id": 300,
+      "section": "Step2-flightV2",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh | AGP:Málaga"
+    },
+    {
+      "id": 301,
+      "section": "Step2-flightV2",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh | AGP:Málaga"
+    },
+    {
+      "id": 302,
+      "section": "Step2-flightV2",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "PASS",
+      "actual": "top=MAN want=MAN list=MAN:Manchester | WFD:Bramhall | LPL:Liverpool | CEG:Hawarden | MJC:Man"
+    },
+    {
+      "id": 303,
+      "section": "Step2-flightV2",
+      "rule": "code LHR q=lhr",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | NHT:London | HYC:High Wycombe | FAB:Farnborough"
+    },
+    {
+      "id": 304,
+      "section": "Step2-flightV2",
+      "rule": "code JFK q=jfk",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | NYS:East Village | TSS:East Village"
+    },
+    {
+      "id": 305,
+      "section": "Step2-flightV2",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "id": 306,
+      "section": "Step2-flightV2",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 307,
+      "section": "Step2-flightV2",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 308,
+      "section": "Step2-flightV2",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh"
+    },
+    {
+      "id": 309,
+      "section": "Step2-flightV2",
+      "rule": "city chennai q=chennai",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | NVY:Kurinjippadi"
+    },
+    {
+      "id": 310,
+      "section": "Step2-flightV2",
+      "rule": "city kolkata q=kolkata",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata | RDP:Durgapur | IXW:Jamshedpur | DBD:Dhanbad"
+    },
+    {
+      "id": 311,
+      "section": "Step2-flightV2",
+      "rule": "city hyderabad q=hyderabad",
+      "expected": "HYD first",
+      "status": "PASS",
+      "actual": "top=HYD want=HYD list=HYD:Hyderabad | BPM:Hyderabad | IXX:Bidar | WGC:Warangal | HDD:Hyderabad"
+    },
+    {
+      "id": 312,
+      "section": "Step2-flightV2",
+      "rule": "city pune q=pune",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | SAG:Shirdi"
+    },
+    {
+      "id": 313,
+      "section": "Step2-flightV2",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 314,
+      "section": "Step2-flightV2",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman | BMB:Bumba"
+    },
+    {
+      "id": 315,
+      "section": "Step2-flightV2",
+      "rule": "typo frankfrt q=frankfrt",
+      "expected": "FRA first",
+      "status": "PASS",
+      "actual": "top=FRA want=FRA list=FRA:Frankfurt am Main | WIE:Wiesbaden | MHG:Mannheim | HDB:Heidelberg | HHN:Frankfurt am Main"
+    },
+    {
+      "id": 316,
+      "section": "Step2-flightV2",
+      "rule": "typo heathrw q=heathrw",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | NHT:London | HYC:High Wycombe | FAB:Farnborough"
+    },
+    {
+      "id": 317,
+      "section": "Step2-flightV2",
+      "rule": "old madras q=madras",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | NVY:Kurinjippadi | MDJ:Madras"
+    },
+    {
+      "id": 318,
+      "section": "Step2-flightV2",
+      "rule": "old calcutta q=calcutta",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata | RDP:Durgapur | IXW:Jamshedpur | DBD:Dhanbad"
+    },
+    {
+      "id": 319,
+      "section": "Step2-flightV2",
+      "rule": "old poona q=poona",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | SAG:Shirdi"
+    },
+    {
+      "id": 320,
+      "section": "Step2-flightV2",
+      "rule": "new ayodhya q=ayodhya",
+      "expected": "AYJ first",
+      "status": "PASS",
+      "actual": "top=AYJ want=AYJ list=AYJ:Ayodhya | VSV:Shravasti | AZH:Azamgarh | LKO:Lucknow"
+    },
+    {
+      "id": 321,
+      "section": "Step2-flightV2",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "PASS",
+      "actual": "top=GOI want=GOI list=GOI:Vasco da Gama | GOX:Mopa | SDW:Sindhudurg | IXG:Belagavi"
+    },
+    {
+      "id": 322,
+      "section": "Step2-flightV2",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "PASS",
+      "actual": "top=LHR want=LHR list=LHR:London | NHT:London | HYC:High Wycombe | FAB:Farnborough | LGW:London"
+    },
+    {
+      "id": 323,
+      "section": "Step2-flightV2",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "PASS",
+      "actual": "top=JFK want=JFK list=JFK:Springfield Gardens | LGA:East Elmhurst | NYS:East Village | TSS:East Village | BUF:Buffalo"
+    },
+    {
+      "id": 324,
+      "section": "Step2-flightV2",
+      "rule": "intl paris; no XS6 q=paris",
+      "expected": "CDG first",
+      "status": "PASS",
+      "actual": "top=CDG want=CDG list=CDG:Paris | LBG:Paris | PAR:Paris | JPU:Paris | ORY:Paris"
+    },
+    {
+      "id": 325,
+      "section": "Step2-flightV2",
+      "rule": "intl dubai q=dubai",
+      "expected": "DXB first",
+      "status": "PASS",
+      "actual": "top=DXB want=DXB list=DXB:Dubai | SHJ:Sharjah | NHD:Dubai | DWC:Dubai"
+    },
+    {
+      "id": 326,
+      "section": "Step2-flightV2",
+      "rule": "intl singapore q=singapore",
+      "expected": "SIN first",
+      "status": "PASS",
+      "actual": "top=SIN want=SIN list=SIN:Singapore | QPG:Singapore | XSP:Singapore | TGA:Singapore"
+    },
+    {
+      "id": 327,
+      "section": "Step2-flightV2",
+      "rule": "intl bangkok q=bangkok",
+      "expected": "BKK first",
+      "status": "PASS",
+      "actual": "top=BKK want=BKK list=BKK:Bangkok | DMK:Bangkok | PMM:Amphoe Phanom Sarakham | PYX:Bang Lamung District"
+    },
+    {
+      "id": 328,
+      "section": "Step2-flightV2",
+      "rule": "intl istanbul q=istanbul",
+      "expected": "IST first",
+      "status": "PASS",
+      "actual": "top=IST want=IST list=IST:Sultangazi | ISL:Bakırköy | SAW:Tuzla | TEQ:Çorlu"
+    },
+    {
+      "id": 329,
+      "section": "Step2-flightV2",
+      "rule": "alt abu dhabi q=abu dhabi",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi | AZI:Abu Dhabi Municipality | DHF:Bani Yas City | DWC:Dubai | ZDY:Abu Dhabi"
+    },
+    {
+      "id": 330,
+      "section": "Step2-flightV2",
+      "rule": "alt zayed q=zayed",
+      "expected": "AUH first",
+      "status": "PASS",
+      "actual": "top=AUH want=AUH list=AUH:Abu Dhabi | AZI:Abu Dhabi Municipality | DHF:Bani Yas City | DWC:Dubai | XYR:Nuku"
+    },
+    {
+      "id": 331,
+      "section": "Step2-flightV2",
+      "rule": "two-word sao paulo q=sao paulo",
+      "expected": "GRU first",
+      "status": "PASS",
+      "actual": "top=GRU want=GRU list=GRU:São Paulo | RTE:São Paulo | CGH:São Paulo | BJP:Bragança Paulista | RAO:Ribeirão Preto"
+    },
+    {
+      "id": 332,
+      "section": "Step2-flightV2",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=23 top=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida info=null"
+    },
+    {
+      "id": 333,
+      "section": "Step2-flightV2",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 334,
+      "section": "Step2-flightV2",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=9637 n=20"
+    },
+    {
+      "id": 335,
+      "section": "Step2-flightV2",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,HYD,MAA p1=IST,LHR,CAN,DEN,ORD overlap=none totals=9637"
+    },
+    {
+      "id": 336,
+      "section": "Step2-jsp",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh"
+    },
+    {
+      "id": 337,
+      "section": "Step2-jsp",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh"
+    },
+    {
+      "id": 338,
+      "section": "Step2-jsp",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "BUG",
+      "actual": "top=GOX want=MAN list=GOX:Mopa | GOI:Vasco da Gama | SDW:Sindhudurg | IXG:Belagavi | AYJ:Ayodhya"
+    },
+    {
+      "id": 339,
+      "section": "Step2-jsp",
+      "rule": "code LHR q=lhr expect LHR first",
+      "expected": "LHR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 340,
+      "section": "Step2-jsp",
+      "rule": "code JFK q=jfk expect JFK first",
+      "expected": "JFK first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 341,
+      "section": "Step2-jsp",
+      "rule": "city mumbai q=mumbai",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "id": 342,
+      "section": "Step2-jsp",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 343,
+      "section": "Step2-jsp",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 344,
+      "section": "Step2-jsp",
+      "rule": "city delhi q=delhi",
+      "expected": "DEL first",
+      "status": "PASS",
+      "actual": "top=DEL want=DEL list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh"
+    },
+    {
+      "id": 345,
+      "section": "Step2-jsp",
+      "rule": "city chennai q=chennai",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | NVY:Kurinjippadi"
+    },
+    {
+      "id": 346,
+      "section": "Step2-jsp",
+      "rule": "city kolkata q=kolkata",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata | RDP:Durgapur | IXW:Jamshedpur | DBD:Dhanbad"
+    },
+    {
+      "id": 347,
+      "section": "Step2-jsp",
+      "rule": "city hyderabad q=hyderabad",
+      "expected": "HYD first",
+      "status": "PASS",
+      "actual": "top=HYD want=HYD list=HYD:Hyderabad | BPM:Hyderabad | IXX:Bidar | WGC:Warangal"
+    },
+    {
+      "id": 348,
+      "section": "Step2-jsp",
+      "rule": "city pune q=pune",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | SAG:Shirdi"
+    },
+    {
+      "id": 349,
+      "section": "Step2-jsp",
+      "rule": "typo benglor q=benglor",
+      "expected": "BLR first",
+      "status": "PASS",
+      "actual": "top=BLR want=BLR list=BLR:Bengaluru | PUT:Puttaparthi | MYQ:Mysuru | SXV:Salem"
+    },
+    {
+      "id": 350,
+      "section": "Step2-jsp",
+      "rule": "typo mumbay q=mumbay",
+      "expected": "BOM first",
+      "status": "PASS",
+      "actual": "top=BOM want=BOM list=BOM:Mumbai | NMI:Navi Mumbai | PNQ:Pune | NMB:Daman"
+    },
+    {
+      "id": 351,
+      "section": "Step2-jsp",
+      "rule": "typo frankfrt q=frankfrt expect FRA first",
+      "expected": "FRA first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 352,
+      "section": "Step2-jsp",
+      "rule": "typo heathrw q=heathrw expect LHR first",
+      "expected": "LHR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 353,
+      "section": "Step2-jsp",
+      "rule": "old madras q=madras",
+      "expected": "MAA first",
+      "status": "PASS",
+      "actual": "top=MAA want=MAA list=MAA:Chennai | TIR:Tirupati | PNY:Puducherry | NVY:Kurinjippadi"
+    },
+    {
+      "id": 354,
+      "section": "Step2-jsp",
+      "rule": "old calcutta q=calcutta",
+      "expected": "CCU first",
+      "status": "PASS",
+      "actual": "top=CCU want=CCU list=CCU:Kolkata | RDP:Durgapur | IXW:Jamshedpur | DBD:Dhanbad"
+    },
+    {
+      "id": 355,
+      "section": "Step2-jsp",
+      "rule": "old poona q=poona",
+      "expected": "PNQ first",
+      "status": "PASS",
+      "actual": "top=PNQ want=PNQ list=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | SAG:Shirdi"
+    },
+    {
+      "id": 356,
+      "section": "Step2-jsp",
+      "rule": "new ayodhya q=ayodhya",
+      "expected": "AYJ first",
+      "status": "PASS",
+      "actual": "top=AYJ want=AYJ list=AYJ:Ayodhya | VSV:Shravasti | AZH:Azamgarh | LKO:Lucknow"
+    },
+    {
+      "id": 357,
+      "section": "Step2-jsp",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "PASS",
+      "actual": "top=GOI want=GOI list=GOI:Vasco da Gama | GOX:Mopa | SDW:Sindhudurg | IXG:Belagavi"
+    },
+    {
+      "id": 358,
+      "section": "Step2-jsp",
+      "rule": "intl london q=london expect LHR first",
+      "expected": "LHR first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 359,
+      "section": "Step2-jsp",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "BUG",
+      "actual": "top=DEL want=JFK list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh | NMI:Navi Mumbai"
+    },
+    {
+      "id": 360,
+      "section": "Step2-jsp",
+      "rule": "intl paris; no XS6 q=paris expect CDG first",
+      "expected": "CDG first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 361,
+      "section": "Step2-jsp",
+      "rule": "intl dubai q=dubai expect DXB first",
+      "expected": "DXB first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 362,
+      "section": "Step2-jsp",
+      "rule": "intl singapore q=singapore expect SIN first",
+      "expected": "SIN first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 363,
+      "section": "Step2-jsp",
+      "rule": "intl bangkok q=bangkok expect BKK first",
+      "expected": "BKK first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 364,
+      "section": "Step2-jsp",
+      "rule": "intl istanbul q=istanbul expect IST first",
+      "expected": "IST first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 365,
+      "section": "Step2-jsp",
+      "rule": "alt abu dhabi q=abu dhabi expect AUH first",
+      "expected": "AUH first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 366,
+      "section": "Step2-jsp",
+      "rule": "alt zayed q=zayed expect AUH first",
+      "expected": "AUH first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 367,
+      "section": "Step2-jsp",
+      "rule": "two-word sao paulo q=sao paulo expect GRU first",
+      "expected": "GRU first OR not found if not sold",
+      "status": "EXPECTED",
+      "actual": "not found / empty (ok if service not sold) http=200 info=Data not found"
+    },
+    {
+      "id": 368,
+      "section": "Step2-jsp",
+      "rule": "single letter d — results, no error q=\"d\"",
+      "expected": "results, no error",
+      "status": "PASS",
+      "actual": "http=200 n=23 top=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida info=null"
+    },
+    {
+      "id": 369,
+      "section": "Step2-jsp",
+      "rule": "special chars — no airport found, no error q=\"'\\\"<\"",
+      "expected": "no airport found, no error",
+      "status": "PASS",
+      "actual": "http=200 n=0 info=Data not found top=(none)"
+    },
+    {
+      "id": 370,
+      "section": "Step2-jsp",
+      "rule": "clear/empty — full list",
+      "expected": "full list again",
+      "status": "PASS",
+      "actual": "http=200 total=174 n=20"
+    },
+    {
+      "id": 371,
+      "section": "Step2-jsp",
+      "rule": "scroll page1 empty search",
+      "expected": "more airports, no repeats",
+      "status": "PASS",
+      "actual": "p0=DEL,BOM,BLR,HYD,MAA p1=BBI,SXR,PAT,VNS,IXC overlap=none totals=174"
+    },
+    {
+      "id": 372,
+      "section": "Step3-meetngreet",
+      "rule": "not found q=TXL",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 373,
+      "section": "Step3-meetngreet",
+      "rule": "not found q=BEY",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 374,
+      "section": "Step3-meetngreet",
+      "rule": "not found q=DAM",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 375,
+      "section": "Step3-meetngreet",
+      "rule": "not found q=TLV",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 376,
+      "section": "Step3-meetngreet",
+      "rule": "not found q=DSA",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 377,
+      "section": "Step3-meetngreet",
+      "rule": "not found q=PLH",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 378,
+      "section": "Step3-porter",
+      "rule": "not found q=TXL",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 379,
+      "section": "Step3-porter",
+      "rule": "not found q=BEY",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 380,
+      "section": "Step3-porter",
+      "rule": "not found q=TRV",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 381,
+      "section": "Step3-dutyfree",
+      "rule": "not found q=CCU",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 382,
+      "section": "Step3-dutyfree",
+      "rule": "not found q=MAA",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 383,
+      "section": "Step3-dutyfree",
+      "rule": "not found q=IAH",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 384,
+      "section": "Step3-parking",
+      "rule": "not found q=TXL",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 385,
+      "section": "Step3-parking",
+      "rule": "not found q=DSA",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 386,
+      "section": "Step3-companion",
+      "rule": "not found q=TXL",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 387,
+      "section": "Step3-companion",
+      "rule": "not found q=DSA",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 388,
+      "section": "Step3-companion",
+      "rule": "not found q=BEY",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 389,
+      "section": "Step3-companion",
+      "rule": "not found q=TLV",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 390,
+      "section": "Step3-companion",
+      "rule": "not found q=ETM",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 391,
+      "section": "Step3-companion",
+      "rule": "not found q=KTM",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 392,
+      "section": "Step3-lounge",
+      "rule": "not found q=BEY",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 393,
+      "section": "Step3-flight",
+      "rule": "not found q=beirut",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 394,
+      "section": "Step3-flight",
+      "rule": "not found q=tel aviv",
+      "expected": "not found",
+      "status": "BUG",
+      "actual": "n=23 top=LWO:Lviv | IFO:Ivano-Frankivsk | TNL:Ternopil info=null"
+    },
+    {
+      "id": 395,
+      "section": "Step3-flight",
+      "rule": "not found q=damascus",
+      "expected": "not found",
+      "status": "PASS",
+      "actual": "n=0 top=(none) info=Data not found"
+    },
+    {
+      "id": 396,
+      "section": "Step3-flight",
+      "rule": "not found q=doncaster",
+      "expected": "not found",
+      "status": "BUG",
+      "actual": "n=5 top=LNS:Lancaster | CTH:Coatesville | RDG:Reading info=null"
+    },
+    {
+      "id": 397,
+      "section": "Step3-flight",
+      "rule": "search railway",
+      "expected": "no railway stations listed",
+      "status": "PASS",
+      "actual": "n=5 railish=0 top=GWY:Oranmore | NNR:Bearna | INQ:Bearna | IIA:Bearna | ZGL:Elizabeth South"
+    },
+    {
+      "id": 398,
+      "section": "Step4-lounge",
+      "rule": "search PNQ",
+      "expected": "PNQ first (not BOM)",
+      "status": "PASS",
+      "actual": "top=PNQ list=PNQ:Pune"
+    },
+    {
+      "id": 399,
+      "section": "Step4-dutyfree",
+      "rule": "search PNQ",
+      "expected": "PNQ first (not BOM)",
+      "status": "EXPECTED",
+      "actual": "top= list=(none)"
+    },
+    {
+      "id": 400,
+      "section": "Step4-geo-meetngreet",
+      "rule": "location Pune, empty search",
+      "expected": "nearest first (PNQ, NMI, BOM)",
+      "status": "PASS",
+      "actual": "top=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | DEL:New Delhi | BLR:Bengaluru http=200"
+    },
+    {
+      "id": 401,
+      "section": "Step4-geo-flight",
+      "rule": "location Pune, empty search",
+      "expected": "nearest first (PNQ, NMI, BOM)",
+      "status": "PASS",
+      "actual": "top=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | DEL:New Delhi | BLR:Bengaluru http=200"
+    },
+    {
+      "id": 402,
+      "section": "Step4-geo-lounge",
+      "rule": "location Pune, empty search",
+      "expected": "nearest first (PNQ, NMI, BOM)",
+      "status": "PASS",
+      "actual": "top=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | DEL:New Delhi | BLR:Bengaluru http=200"
+    },
+    {
+      "id": 403,
+      "section": "Step4-geo-parking",
+      "rule": "location Pune, empty search",
+      "expected": "nearest first (PNQ, NMI, BOM)",
+      "status": "BUG",
+      "actual": "top=ATL:Atlanta | HND:Tokyo | DFW:Grapevine | LHR:London | DEN:Denver http=200"
+    },
+    {
+      "id": 404,
+      "section": "Step4-geo",
+      "rule": "location blocked / no coords, empty",
+      "expected": "list loads, no error",
+      "status": "PASS",
+      "actual": "http=200 n=10 total=9637"
+    },
+    {
+      "id": 405,
+      "section": "Step4-porter",
+      "rule": "search DEL",
+      "expected": "found",
+      "status": "PASS",
+      "actual": "top=DEL:New Delhi | AGP:Málaga | LIS:Lisbon"
+    },
+    {
+      "id": 406,
+      "section": "Step4-card-meetngreet",
+      "rule": "airport card fields DEL",
+      "expected": "name, code, city, country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 407,
+      "section": "Step4-card-flight",
+      "rule": "airport card fields DEL",
+      "expected": "name, code, city, country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 408,
+      "section": "Step4-card-lounge",
+      "rule": "airport card fields DEL",
+      "expected": "name, code, city, country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 409,
+      "section": "Step4-card-dutyfree",
+      "rule": "airport card fields DEL",
+      "expected": "name, code, city, country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    }
+  ],
+  "bugs": [
+    {
+      "id": 11,
+      "section": "Step4-jsp",
+      "rule": "fareType=flexi_cancel without tripType=domestic",
+      "expected": "should be India-only if shop sends tripType; report if missing",
+      "status": "BUG",
+      "actual": "noTripType total=9637 withDomestic=174",
+      "noTripTotal": 9637,
+      "withTripTotal": 174
+    },
+    {
+      "id": 69,
+      "section": "Step2-porter",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "BUG",
+      "actual": "top=GOA want=GOI list=GOA:Mele (not GOI — Genoa risk)"
+    },
+    {
+      "id": 105,
+      "section": "Step2-dutyfree",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "BUG",
+      "actual": "top=GOA want=GOI list=GOA:Mele (not GOI — Genoa risk)"
+    },
+    {
+      "id": 107,
+      "section": "Step2-dutyfree",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "BUG",
+      "actual": "top=LGA want=JFK list=LGA:East Elmhurst"
+    },
+    {
+      "id": 120,
+      "section": "Step2-parking",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=LIS want=DEL list=LIS:Lisbon | IGR:Departamento de Iguazú"
+    },
+    {
+      "id": 121,
+      "section": "Step2-parking",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=LIS want=DEL list=LIS:Lisbon | IGR:Departamento de Iguazú"
+    },
+    {
+      "id": 141,
+      "section": "Step2-parking",
+      "rule": "state goa not Genoa q=goa",
+      "expected": "GOI first",
+      "status": "BUG",
+      "actual": "top=GOA want=GOI list=GOA:Mele (not GOI — Genoa risk)"
+    },
+    {
+      "id": 228,
+      "section": "Step2-fasttrack",
+      "rule": "code lowercase q=del",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=AGP want=DEL list=AGP:Málaga"
+    },
+    {
+      "id": 229,
+      "section": "Step2-fasttrack",
+      "rule": "code uppercase q=DEL",
+      "expected": "DEL first",
+      "status": "BUG",
+      "actual": "top=AGP want=DEL list=AGP:Málaga"
+    },
+    {
+      "id": 234,
+      "section": "Step2-fasttrack",
+      "rule": "city bangalore q=bangalore",
+      "expected": "BLR first",
+      "status": "BUG",
+      "actual": "top=IXE want=BLR list=IXE:Mangaluru"
+    },
+    {
+      "id": 235,
+      "section": "Step2-fasttrack",
+      "rule": "city bengaluru q=bengaluru",
+      "expected": "BLR first",
+      "status": "BUG",
+      "actual": "top=IXE want=BLR list=IXE:Mangaluru"
+    },
+    {
+      "id": 250,
+      "section": "Step2-fasttrack",
+      "rule": "intl london q=london",
+      "expected": "LHR first",
+      "status": "BUG",
+      "actual": "top=LGW want=LHR list=LGW:London | STN:London | LTN:London"
+    },
+    {
+      "id": 251,
+      "section": "Step2-fasttrack",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "BUG",
+      "actual": "top=NCL want=JFK list=NCL:Newcastle"
+    },
+    {
+      "id": 338,
+      "section": "Step2-jsp",
+      "rule": "code also a word q=man",
+      "expected": "MAN first",
+      "status": "BUG",
+      "actual": "top=GOX want=MAN list=GOX:Mopa | GOI:Vasco da Gama | SDW:Sindhudurg | IXG:Belagavi | AYJ:Ayodhya"
+    },
+    {
+      "id": 359,
+      "section": "Step2-jsp",
+      "rule": "intl new york q=new york",
+      "expected": "JFK first",
+      "status": "BUG",
+      "actual": "top=DEL want=JFK list=DEL:New Delhi | HDO:Ghaziabad | DXN:Noida | HRH:Aligarh | NMI:Navi Mumbai"
+    },
+    {
+      "id": 394,
+      "section": "Step3-flight",
+      "rule": "not found q=tel aviv",
+      "expected": "not found",
+      "status": "BUG",
+      "actual": "n=23 top=LWO:Lviv | IFO:Ivano-Frankivsk | TNL:Ternopil info=null"
+    },
+    {
+      "id": 396,
+      "section": "Step3-flight",
+      "rule": "not found q=doncaster",
+      "expected": "not found",
+      "status": "BUG",
+      "actual": "n=5 top=LNS:Lancaster | CTH:Coatesville | RDG:Reading info=null"
+    },
+    {
+      "id": 403,
+      "section": "Step4-geo-parking",
+      "rule": "location Pune, empty search",
+      "expected": "nearest first (PNQ, NMI, BOM)",
+      "status": "BUG",
+      "actual": "top=ATL:Atlanta | HND:Tokyo | DFW:Grapevine | LHR:London | DEN:Denver http=200"
+    }
+  ]
+}

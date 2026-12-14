@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-14",
+  "entries": [
+    {
+      "task": "PORTER-E2E",
+      "title": "Porter request flow B2B+web API cases (Nexus deferred)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "PORTER-01",
+        "PORTER-02",
+        "PORTER-03",
+        "PORTER-04",
+        "PORTER-05",
+        "PORTER-06",
+        "PORTER-07"
+      ],
+      "evidence": [
+        "other/_scratch/porter-b2b/PORTER-E2E-REPORT-2026-12-14.md"
+      ],
+      "notes": "B2B submit works; Nexus ops deferred; web create-booking blocked on OTP"
+    },
+    {
+      "task": "PORTER-E2E",
+      "title": "Porter web OTP 4343 + create-booking path",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "PORTER-08",
+        "PORTER-09"
+      ],
+      "evidence": [
+        "other/_scratch/porter-b2b/web/RESULTS-web.md",
+        "other/_scratch/porter-b2b/PORTER-E2E-REPORT-2026-12-14.md"
+      ],
+      "notes": "OTP 4343 PASS on delta-api; alpha-web login OK; create-booking 404; Porter UI membership paywall; product list/detail PASS via staging B2B session"
+    },
+    {
+      "task": "PORTER-E2E",
+      "title": "Porter gamma-api pack + Nexus approve",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "other/_scratch/porter-b2b/gamma/RESULTS-gamma-pack.md"
+      ],
+      "notes": "gamma-api base; submit/create-booking/cancel/validations PASS; Nexus Approve Flow1 on BR1797234337624608; X3 HTTP200+code PARTIAL"
+    },
+    {
+      "task": "PORTER-E2E",
+      "title": "Porter gamma-api full pack + gamma-nexus ops",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "PORTER-10",
+        "PORTER-11",
+        "PORTER-12",
+        "PORTER-13"
+      ],
+      "evidence": [
+        "other/_scratch/porter-b2b/gamma/FINAL-GAMMA-REPORT.md"
+      ],
+      "notes": "Confirm@150 PASS; Approve/Reject PASS; stuck after Approve; X8+penalty+extra BUG"
+    },
+    {
+      "task": "PORTER-E2E",
+      "title": "Porter remaining Nexus flows lower canceldesk markfail Mattermost",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "PORTER-14",
+        "PORTER-15",
+        "PORTER-16"
+      ],
+      "evidence": [
+        "other/_scratch/porter-b2b/gamma/FINAL-GAMMA-REPORT.md"
+      ],
+      "notes": "cancel@Confirmed PASS; settle BUG; lower blocked; markfail no UI; MM cancel alerts PASS"
+    },
+    {
+      "task": "PORTER-E2E",
+      "title": "Porter optional Nexus one-step Approve+Confirm and refuse cancel",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [
+        "PORTER-17",
+        "PORTER-14"
+      ],
+      "evidence": [
+        "other/_scratch/porter-b2b/gamma/FINAL-GAMMA-REPORT.md"
+      ],
+      "notes": "one-step stuck 160; refuse cancel same APPROVE/REJECT error; cancel@150 refund API PASS"
+    },
+    {
+      "task": "NEXUS-2026-12-07",
+      "title": "Nexus bundle 2026-12-07 UI/PL/LB/Users on dev-nexus",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NEXUS-PL-DUE",
+        "NEXUS-CLAIMS-404"
+      ],
+      "evidence": [
+        "mcp/reports/nexus-bundle-2026-12-14/RESULTS.md"
+      ],
+      "notes": "UI 8/8 Pass on BR1797253454242437; PL blocked by known due UI; Claims 404; partner-admin accounts missing"
+    }
+  ]
+}

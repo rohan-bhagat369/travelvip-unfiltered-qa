@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-10",
+  "entries": [
+    {
+      "task": "ENG-902",
+      "title": "Gamma retest callback+Stripe+cancel (webhook enabled mid-run)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/hotel/reports/gamma-hotel-callback-stripe/ENG-902-RETEST-GAMMA-2026-12-10.md"
+      ],
+      "notes": "A* PASS; cancel E1/E2 PASS; B1/B4/B5/B6/B7 PASS; B9 PASS on /api/updatePaymentStatus; B2 stuck Payment in progress (pending_webhooks=1); B8 Invalid signature whsec mismatch; Stripe gamma endpoint was disabled then enabled"
+    },
+    {
+      "task": "ENG-902",
+      "title": "Gamma Stripe webhook recheck — B2 working",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/hotel/reports/gamma-hotel-callback-stripe/ENG-902-GAMMA-RECHECK-2026-12-10.md"
+      ],
+      "notes": "B2 PASS BR1796887415575502 Failed via webhook no attach pending_webhooks=0; B8 natural Confirmed BR1796887395828349 + already processed; B9 PASS; endpoint enabled"
+    },
+    {
+      "task": "ENG-902",
+      "title": "Gamma A4.1 PASS + B3 webhook-first PASS; A4.2 CHECK",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/hotel/reports/gamma-hotel-callback-stripe/A4-B3-FOCUSED-2026-12-10.md"
+      ],
+      "notes": "A4.1 BR1796887821648691 PASS Cancellation Requested + callback ignored; B3 BR1796887817615245 PASS already processed; A4.2 BR1796887750791959 CHECK cancel never Cancelled (refund PENDING)"
+    },
+    {
+      "task": "ENG-943",
+      "title": "Preprod SMT airport search API (Steps 1-4); UI deferred",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "ENG943-PP-01",
+        "ENG943-PP-02",
+        "ENG943-PP-03",
+        "ENG943-PP-04",
+        "ENG943-PP-05",
+        "ENG943-PP-06",
+        "ENG943-PP-07",
+        "ENG943-PP-08",
+        "ENG943-PP-09",
+        "ENG943-PP-10",
+        "ENG943-PP-11",
+        "ENG943-PP-12",
+        "ENG943-PP-13"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-preprod-smt-2026-12-10.md"
+      ],
+      "notes": "Counts match brief. 13 API bugs: fuzzy not-found, Parking geo, JSP tripType. Step 5 UI NT."
+    },
+    {
+      "task": "ENG-943",
+      "title": "Preprod SMT UI login + geo + booking page (partial)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "ENG943-PP-13",
+        "ENG943-PP-14",
+        "ENG943-PP-15"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-preprod-ui-book-2026-12-10.md",
+        "travel-apis/flight/reports/eng943-preprod-login-blocker-2026-12-10.md"
+      ],
+      "notes": "PP-01..12 wontfix per Shubham. Login via OTP workaround. M&G+Porter booking page PASS. Parking redirect BUG. DF/Lounge/FT/Flights NT."
+    },
+    {
+      "task": "ENG-943",
+      "title": "ENG-943 preprod booking page (Lounge/FT/DF/Flights; no book)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "ENG943-PP-13",
+        "ENG943-PP-14",
+        "ENG943-PP-16"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-preprod-ui-book-2026-12-10.md"
+      ],
+      "notes": "Companion left. Lounge+FT booking form PASS. DF Whoops. Flights V1/V2/JSP search shell PASS. No books."
+    },
+    {
+      "task": "ENG-943",
+      "title": "ENG-943 Flights V1/V2/JSP to traveller + PP-13 retest",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "ENG943-PP-13",
+        "ENG943-PP-17"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-preprod-ui-book-2026-12-10.md"
+      ],
+      "notes": "V1+V2 traveller PASS no book. JSP tripType=domestic PASS (PP-13). JSP booking-review Whoops PP-17."
+    },
+    {
+      "task": "ENG-943",
+      "title": "ENG-943 JSP marked PASS (PP-17 non-major)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "ENG943-PP-17"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-preprod-ui-book-2026-12-10.md"
+      ],
+      "notes": "JSP airport+results+tripType PASS. Booking-review Whoops left as non-major (PP-17 wontfix)."
+    },
+    {
+      "task": "ENG-943",
+      "title": "ENG-943 PP-14 OTP + PP-16 DF marked out of scope",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "ENG943-PP-14",
+        "ENG943-PP-16"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/eng943-preprod-ui-book-2026-12-10.md"
+      ],
+      "notes": "OTP and Duty Free Whoops out of scope for ENG-943 (wontfix). No open Shubham bugs."
+    }
+  ]
+}

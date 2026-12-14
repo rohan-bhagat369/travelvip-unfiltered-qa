@@ -1,0 +1,433 @@
+{
+  "summary": {
+    "PASS": 30,
+    "BUG": 8,
+    "EXPECTED": 0,
+    "NOT_TESTED": 0,
+    "INFO": 6,
+    "total": 44,
+    "generated": "2026-12-10T09:12:47.586Z",
+    "env": "https://preprod-api.travelvip.ai",
+    "partner": "smt"
+  },
+  "rows": [
+    {
+      "id": 1,
+      "section": "geo-service",
+      "rule": "meetngreet location on vs off",
+      "expected": "same list (no nearest sort for service pickers)",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai t=883 | on=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai t=883 same=true indiaTop=true"
+    },
+    {
+      "id": 2,
+      "section": "geo-service",
+      "rule": "porter location on vs off",
+      "expected": "same list (no nearest sort for service pickers)",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | NMI:Navi Mumbai | VTZ:Bhogapuram t=414 | on=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | NMI:Navi Mumbai | VTZ:Bhogapuram t=414 same=true indiaTop=true"
+    },
+    {
+      "id": 3,
+      "section": "geo-service",
+      "rule": "dutyfree location on vs off",
+      "expected": "same list (no nearest sort for service pickers)",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | NMI:Navi Mumbai t=179 | on=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | NMI:Navi Mumbai t=179 same=true indiaTop=true"
+    },
+    {
+      "id": 4,
+      "section": "geo-service",
+      "rule": "parking location on vs off",
+      "expected": "same list (no nearest sort for service pickers)",
+      "status": "PASS",
+      "actual": "off=ATL:Atlanta | HND:Tokyo | DFW:Grapevine | LHR:London | DEN:Denver t=282 | on=ATL:Atlanta | HND:Tokyo | DFW:Grapevine | LHR:London | DEN:Denver t=282 same=true indiaTop=false"
+    },
+    {
+      "id": 5,
+      "section": "geo-service",
+      "rule": "companion location on vs off",
+      "expected": "same list (no nearest sort for service pickers)",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai t=610 | on=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai t=610 same=true indiaTop=true"
+    },
+    {
+      "id": 6,
+      "section": "geo-service",
+      "rule": "lounge location on vs off",
+      "expected": "same list (no nearest sort for service pickers)",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai t=709 | on=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai t=709 same=true indiaTop=true"
+    },
+    {
+      "id": 7,
+      "section": "geo-service",
+      "rule": "fasttrack location on vs off",
+      "expected": "same list (no nearest sort for service pickers)",
+      "status": "PASS",
+      "actual": "off=BOM:Mumbai | TRV:Thiruvananthapuram | DXB:Dubai | PVG:Shanghai | IST:Sultangazi t=114 | on=BOM:Mumbai | TRV:Thiruvananthapuram | DXB:Dubai | PVG:Shanghai | IST:Sultangazi t=114 same=true indiaTop=true"
+    },
+    {
+      "id": 8,
+      "section": "geo-parking",
+      "rule": "smt parking catalog has India airports?",
+      "expected": "none (Shubham: smt has no parking in India)",
+      "status": "PASS",
+      "actual": "sampled=282 indiaInSample=none"
+    },
+    {
+      "id": 9,
+      "section": "geo-flight",
+      "rule": "flight location on → nearest first",
+      "expected": "PNQ/NMI/BOM first; list differs from location-off",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai | on=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | DEL:New Delhi | BLR:Bengaluru changed=true nearestOk=true"
+    },
+    {
+      "id": 10,
+      "section": "geo-flight",
+      "rule": "flightV2 location on → nearest first",
+      "expected": "PNQ/NMI/BOM first; list differs from location-off",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai | on=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | DEL:New Delhi | BLR:Bengaluru changed=true nearestOk=true"
+    },
+    {
+      "id": 11,
+      "section": "geo-flight",
+      "rule": "jsp location on → nearest first",
+      "expected": "PNQ/NMI/BOM first; list differs from location-off",
+      "status": "PASS",
+      "actual": "off=DEL:New Delhi | BOM:Mumbai | BLR:Bengaluru | HYD:Hyderabad | MAA:Chennai | on=PNQ:Pune | NMI:Navi Mumbai | BOM:Mumbai | DEL:New Delhi | BLR:Bengaluru changed=true nearestOk=true"
+    },
+    {
+      "id": 12,
+      "section": "hide-rule",
+      "rule": "porter q=goa must not show GOI",
+      "expected": "GOI absent (fuzzy OK)",
+      "status": "PASS",
+      "actual": "top=GOA:Mele hasBanned=false"
+    },
+    {
+      "id": 13,
+      "section": "hide-rule",
+      "rule": "parking q=DEL must not show DEL",
+      "expected": "DEL absent (fuzzy OK)",
+      "status": "PASS",
+      "actual": "top=LIS:Lisbon | IGR:Departamento de Iguazú hasBanned=false"
+    },
+    {
+      "id": 14,
+      "section": "hide-rule",
+      "rule": "fasttrack q=DEL must not show DEL",
+      "expected": "DEL absent (fuzzy OK)",
+      "status": "PASS",
+      "actual": "top=AGP:Málaga hasBanned=false"
+    },
+    {
+      "id": 15,
+      "section": "hide-rule",
+      "rule": "flight q=tel aviv must not show TLV",
+      "expected": "TLV absent (fuzzy OK)",
+      "status": "PASS",
+      "actual": "top=LWO:Lviv | IFO:Ivano-Frankivsk | TNL:Ternopil | UCK:Lutsk | TEX:Telluride hasBanned=false"
+    },
+    {
+      "id": 16,
+      "section": "hide-rule",
+      "rule": "flight q=doncaster must not show DSA",
+      "expected": "DSA absent (fuzzy OK)",
+      "status": "PASS",
+      "actual": "top=LNS:Lancaster | CTH:Coatesville | RDG:Reading | MDT:Harrisburg | WJF:Lancaster hasBanned=false"
+    },
+    {
+      "id": 17,
+      "section": "book",
+      "rule": "Meet & Greet picker card",
+      "expected": "code/name/city/country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"name\":\"Indira Gandhi International Airport\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 18,
+      "section": "book",
+      "rule": "Meet & Greet products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/meetngreet\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/meetngreet\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/getMeetGreetList\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 19,
+      "section": "book",
+      "rule": "Porter picker card",
+      "expected": "code/name/city/country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"name\":\"Indira Gandhi International Airport\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 20,
+      "section": "book",
+      "rule": "Porter products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/porters\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/porters\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 21,
+      "section": "book",
+      "rule": "Duty Free picker card",
+      "expected": "code/name/city/country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"name\":\"Indira Gandhi International Airport\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 22,
+      "section": "book",
+      "rule": "Duty Free products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/dutyfree/stores\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/getDutyFreeList\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/dutyFreeV2/getLocations\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 23,
+      "section": "book",
+      "rule": "Parking picker card",
+      "expected": "code/name/city/country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"LHR\",\"name\":\"London Heathrow Airport\",\"city\":\"London\",\"country\":\"United Kingdom\"}"
+    },
+    {
+      "id": 24,
+      "section": "book",
+      "rule": "Parking products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/parking\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/parking\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/getParkingList\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 25,
+      "section": "book",
+      "rule": "Companion picker card",
+      "expected": "code/name/city/country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"name\":\"Indira Gandhi International Airport\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 26,
+      "section": "book",
+      "rule": "Companion products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/companion\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/airportcompanion\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 27,
+      "section": "book",
+      "rule": "Lounge picker card",
+      "expected": "code/name/city/country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"DEL\",\"name\":\"Indira Gandhi International Airport\",\"city\":\"New Delhi\",\"country\":\"India\"}"
+    },
+    {
+      "id": 28,
+      "section": "book",
+      "rule": "Lounge products",
+      "expected": "products+prices (not no-record)",
+      "status": "PASS",
+      "actual": "/api/airportServices/airport-services n=16 first=Málaga-Costa del Sol Airport price=null"
+    },
+    {
+      "id": 29,
+      "section": "book",
+      "rule": "Lounge booking fields",
+      "expected": "airport/product/price present for booking page",
+      "status": "PASS",
+      "actual": "{\"airport\":\"DEL\",\"terminal\":null,\"product\":\"Málaga-Costa del Sol Airport\",\"price\":null}"
+    },
+    {
+      "id": 30,
+      "section": "book",
+      "rule": "Fast Track picker card",
+      "expected": "code/name/city/country filled",
+      "status": "PASS",
+      "actual": "{\"code\":\"BOM\",\"name\":\"Chhatrapati Shivaji Maharaj International Airport\",\"city\":\"Mumbai\",\"country\":\"India\"}"
+    },
+    {
+      "id": 31,
+      "section": "book",
+      "rule": "Fast Track products",
+      "expected": "products+prices (not no-record)",
+      "status": "PASS",
+      "actual": "/api/airportServices/airport-services n=1 first=Chhatrapati Shivaji Maharaj International Airport price=null"
+    },
+    {
+      "id": 32,
+      "section": "book",
+      "rule": "Fast Track booking fields",
+      "expected": "airport/product/price present for booking page",
+      "status": "PASS",
+      "actual": "{\"airport\":\"BOM\",\"terminal\":null,\"product\":\"Chhatrapati Shivaji Maharaj International Airport\",\"price\":null}"
+    },
+    {
+      "id": 33,
+      "section": "book-flight",
+      "rule": "Flights V1 airports",
+      "expected": "both from picker",
+      "status": "PASS",
+      "actual": "DEL → PNQ"
+    },
+    {
+      "id": 34,
+      "section": "book-flight",
+      "rule": "Flights V1 try /v1/flights/search",
+      "expected": "probe",
+      "status": "INFO",
+      "actual": "http=400 info=Invalid request payload for flight search. Please fix the listed errors and retry. keys=error,_meta"
+    },
+    {
+      "id": 35,
+      "section": "book-flight",
+      "rule": "Flights V1 try /api/flights/search",
+      "expected": "probe",
+      "status": "INFO",
+      "actual": "http=404 info=Page not found keys=status,info"
+    },
+    {
+      "id": 36,
+      "section": "book-flight",
+      "rule": "Flights V1 search",
+      "expected": "results",
+      "status": "BUG",
+      "actual": "no options on known search paths"
+    },
+    {
+      "id": 37,
+      "section": "book-flight",
+      "rule": "Flights V2 airports",
+      "expected": "both from picker",
+      "status": "PASS",
+      "actual": "DEL → BOM"
+    },
+    {
+      "id": 38,
+      "section": "book-flight",
+      "rule": "Flights V2 try /v1/flights/search",
+      "expected": "probe",
+      "status": "INFO",
+      "actual": "http=400 info=Invalid request payload for flight search. Please fix the listed errors and retry. keys=error,_meta"
+    },
+    {
+      "id": 39,
+      "section": "book-flight",
+      "rule": "Flights V2 try /api/flights/search",
+      "expected": "probe",
+      "status": "INFO",
+      "actual": "http=404 info=Page not found keys=status,info"
+    },
+    {
+      "id": 40,
+      "section": "book-flight",
+      "rule": "Flights V2 search",
+      "expected": "results",
+      "status": "BUG",
+      "actual": "no options on known search paths"
+    },
+    {
+      "id": 41,
+      "section": "book-flight",
+      "rule": "JSP airports",
+      "expected": "both from picker",
+      "status": "PASS",
+      "actual": "DEL → BOM"
+    },
+    {
+      "id": 42,
+      "section": "book-flight",
+      "rule": "JSP try /v1/flights/search",
+      "expected": "probe",
+      "status": "INFO",
+      "actual": "http=400 info=Invalid request payload for flight search. Please fix the listed errors and retry. keys=error,_meta"
+    },
+    {
+      "id": 43,
+      "section": "book-flight",
+      "rule": "JSP try /api/flights/search",
+      "expected": "probe",
+      "status": "INFO",
+      "actual": "http=404 info=Page not found keys=status,info"
+    },
+    {
+      "id": 44,
+      "section": "book-flight",
+      "rule": "JSP search",
+      "expected": "results",
+      "status": "BUG",
+      "actual": "no options on known search paths"
+    }
+  ],
+  "bugs": [
+    {
+      "id": 18,
+      "section": "book",
+      "rule": "Meet & Greet products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/meetngreet\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/meetngreet\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/getMeetGreetList\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 20,
+      "section": "book",
+      "rule": "Porter products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/porters\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/porters\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 22,
+      "section": "book",
+      "rule": "Duty Free products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/dutyfree/stores\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/getDutyFreeList\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/dutyFreeV2/getLocations\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 24,
+      "section": "book",
+      "rule": "Parking products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/parking\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/parking\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/getParkingList\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 26,
+      "section": "book",
+      "rule": "Companion products",
+      "expected": "products+prices (not no-record)",
+      "status": "BUG",
+      "actual": "[{\"path\":\"/api/airportServices/companion\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true},{\"path\":\"/api/airportcompanion\",\"status\":404,\"n\":0,\"info\":\"Page not found\",\"noRecord\":true}]"
+    },
+    {
+      "id": 36,
+      "section": "book-flight",
+      "rule": "Flights V1 search",
+      "expected": "results",
+      "status": "BUG",
+      "actual": "no options on known search paths"
+    },
+    {
+      "id": 40,
+      "section": "book-flight",
+      "rule": "Flights V2 search",
+      "expected": "results",
+      "status": "BUG",
+      "actual": "no options on known search paths"
+    },
+    {
+      "id": 44,
+      "section": "book-flight",
+      "rule": "JSP search",
+      "expected": "results",
+      "status": "BUG",
+      "actual": "no options on known search paths"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-09T14:24:27.692Z",
+  "baseUrl": "https://zenith-api.travelvip.ai",
+  "walletStart": 1737348.91,
+  "results": {
+    "E1_PENALTY": {
+      "label": "penalty-check",
+      "status": "PASS",
+      "http": 400,
+      "code": "BOOKING_NOT_CANCELLABLE",
+      "message": "Booking cannot be cancelled after check-in",
+      "hasCurrentStatus": true,
+      "hasCheckinAt": true,
+      "details": "Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.",
+      "body": "{\"error\":{\"code\":\"BOOKING_NOT_CANCELLABLE\",\"message\":\"Booking cannot be cancelled after check-in\",\"details\":\"Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.\",\"timestamp\":\"2026-12-09T14:24:13Z\",\"request_id\":\"req-1796826253418\",\"currentStatus\":\"Confirmed\",\"checkinAt\":\"2026-12-09T00:00:00+05:30\"},\"_meta\":{\"correlation_id\":\"3e921deb-e1ab-4fd1-85b1-1419da7a49af\"}}",
+      "note": "ok"
+    },
+    "E1_CANCEL_GET": {
+      "label": "cancel-GET",
+      "status": "PASS",
+      "http": 400,
+      "code": "BOOKING_NOT_CANCELLABLE",
+      "message": "Booking cannot be cancelled after check-in",
+      "hasCurrentStatus": true,
+      "hasCheckinAt": true,
+      "details": "Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.",
+      "body": "{\"error\":{\"code\":\"BOOKING_NOT_CANCELLABLE\",\"message\":\"Booking cannot be cancelled after check-in\",\"details\":\"Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.\",\"timestamp\":\"2026-12-09T14:24:14Z\",\"request_id\":\"req-1796826253509\",\"currentStatus\":\"Confirmed\",\"checkinAt\":\"2026-12-09T00:00:00+05:30\"},\"_meta\":{\"correlation_id\":\"3e921deb-e1ab-4fd1-85b1-1419da7a49af\"}}",
+      "note": "ok"
+    },
+    "E1_CANCEL_POST": {
+      "label": "cancel-POST",
+      "status": "BUG",
+      "http": 200,
+      "code": "BOOKING_NOT_CANCELLABLE",
+      "message": "Booking cannot be cancelled after check-in",
+      "hasCurrentStatus": true,
+      "hasCheckinAt": true,
+      "details": "Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.",
+      "body": "{\"error\":{\"code\":\"BOOKING_NOT_CANCELLABLE\",\"message\":\"Booking cannot be cancelled after check-in\",\"details\":\"Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.\",\"timestamp\":\"2026-12-09T14:24:14Z\",\"request_id\":\"req-1796826253509\",\"currentStatus\":\"Confirmed\",\"checkinAt\":\"2026-12-09T00:00:00+05:30\"},\"duplicate\":true,\"duplicateMessage\":\"Duplicate payload — returning previously processed response.\",\"_meta\":{\"correlation_id\":\"3e921deb-e1ab-4fd1-85b1-1419da7a49af\"}}",
+      "note": "expected HTTP 400 BOOKING_NOT_CANCELLABLE; got HTTP 200 BOOKING_NOT_CANCELLABLE"
+    },
+    "E1_STATUS": {
+      "status": "PASS",
+      "br": "BR1796715745628226",
+      "checkin": "2026-12-09",
+      "beforeStatus": "Confirmed",
+      "afterStatus": "Confirmed",
+      "cancellationRequest": null,
+      "walletBefore": 1737348.91,
+      "walletAfter": 1737348.91,
+      "stillConfirmed": true,
+      "noRefund": true,
+      "note": "stays Confirmed, no wallet refund",
+      "detailSnippet": "{\"status\":\"Confirmed\",\"confirmationNumber\":\"SNHAPI00011963\",\"checkIn\":\"2026-12-09\",\"checkInTime\":\"12:00 PM\",\"checkOut\":\"2026-12-10\",\"checkOutTime\":\"12:00 PM\",\"bookingDate\":\"2026-12-08T13:12:25Z\",\"noOfRooms\":1,\"message\":\"Successful\",\"hotelDetails\":{\"hotelName\":\"Hotel Swan Inn\",\"city\":\"Pune\",\"address\":\"1301, Shivajinagar, J.M. Road\",\"contactNumber\":null,\"amenities\":[{\"key\":\"Dry cleaning/laundry serv"
+    },
+    "E1_CANCEL": {
+      "label": "cancel-GET",
+      "status": "PASS",
+      "http": 400,
+      "code": "BOOKING_NOT_CANCELLABLE",
+      "message": "Booking cannot be cancelled after check-in",
+      "hasCurrentStatus": true,
+      "hasCheckinAt": true,
+      "details": "Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.",
+      "body": "{\"error\":{\"code\":\"BOOKING_NOT_CANCELLABLE\",\"message\":\"Booking cannot be cancelled after check-in\",\"details\":\"Booking 'BR1796715745628226' reached check-in at 2026-12-09 00:00 IST; a stay that has started cannot be cancelled.\",\"timestamp\":\"2026-12-09T14:24:14Z\",\"request_id\":\"req-1796826253509\",\"currentStatus\":\"Confirmed\",\"checkinAt\":\"2026-12-09T00:00:00+05:30\"},\"_meta\":{\"correlation_id\":\"3e921deb-e1ab-4fd1-85b1-1419da7a49af\"}}",
+      "note": "ok"
+    },
+    "E2": {
+      "status": "PASS",
+      "br": "BR1796826262562842",
+      "checkin": "2027-01-08",
+      "hotel": "Hiltop Hotel",
+      "cancelHttp": 200,
+      "cancelBody": "{\"status\":0,\"statusMessage\":\"Success\",\"data\":{\"bookingReference\":\"BR1796826262562842\",\"cancellationRequest\":{\"cancellationRequestId\":\"487\",\"status\":\"Cancellation Requested\",\"refundStatus\":\"PENDING\",\"cancellationCharge\":0,\"refund\":9658.95,\"createdAt\":\"2026-12-09T14:24:24Z\",\"message\":\"Booking not found - \"}},\"_meta\":{\"correlation_id\":\"3e921deb-e1ab-4fd1-85b1-1419da7a49af\"}}",
+      "postCancelHttp": 200,
+      "penaltyHttp": 200,
+      "penaltyBody": "{\"status\":0,\"statusMessage\":\"Success\",\"data\":{\"bookingReference\":\"BR1796826262562842\",\"confirmationNumber\":\"CNF1796826262949\",\"currency\":\"INR\",\"cancellationRequest\":{\"status\":\"Penalty Fetched\",\"estimatedCancellationCharge\":0,\"estimatedRefun",
+      "bookingStatus": "Confirmed",
+      "cancellationRequest": {
+        "cancellationRequestId": "487",
+        "status": "Cancellation Requested",
+        "refundStatus": "PENDING",
+        "cancellationCharge": 0,
+        "refund": 9658.95,
+        "createdAt": "2026-12-09T14:24:24Z",
+        "message": "Booking not found - "
+      },
+      "crStatus": "Cancellation Requested",
+      "refundStatus": "PENDING",
+      "walletBefore": 1727689.96,
+      "walletAfter": 1727689.96,
+      "note": "Cancellation Requested; booking Confirmed; no refund"
+    },
+    "E2_POST": {
+      "status": "CHECK",
+      "http": 200,
+      "body": "{\"status\":0,\"statusMessage\":\"Success\",\"data\":{\"bookingReference\":\"BR1796826262562842\",\"cancellationRequest\":{\"cancellationRequestId\":\"487\",\"status\":\"Cancellation Requested\",\"refundStatus\":\"PENDING\",\"cancellationCharge\":0,\"refund\":9658.95,\"c"
+    }
+  },
+  "counts": {
+    "PASS": 5,
+    "BUG": 1,
+    "CHECK": 1,
+    "NOT TESTED": 0
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "ranAt": "2026-12-09T11:35:00.755Z",
+  "baseUrl": "https://api-staging.travelvip.ai",
+  "doc": "https://api-docs.travelvip.ai/#tag/Cabs",
+  "summary": {
+    "PASS": 39,
+    "BUG": 3,
+    "NOTE": 1,
+    "NOT TESTED": 0
+  },
+  "bugs": [
+    {
+      "id": "DOC.SR.rentalDiffDrop",
+      "rule": "RENTAL drop ≠ pickup rejected (doc: identical)",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 200 code=none cabs=9",
+      "status": "BUG",
+      "error": null
+    },
+    {
+      "id": "AIRPORT_DEP.tracking.singular",
+      "rule": "tracking via /cab/tracking/ (doc path)",
+      "how": "GET /cab/tracking/{BR}/location",
+      "actual": "HTTP 404 code=none",
+      "status": "BUG"
+    },
+    {
+      "id": "AIRPORT_ARR.tracking.singular",
+      "rule": "tracking via /cab/tracking/ (doc path)",
+      "how": "GET /cab/tracking/{BR}/location",
+      "actual": "HTTP 404 code=none",
+      "status": "BUG"
+    }
+  ],
+  "notes": [
+    {
+      "id": "DOC.SR.outSameCity",
+      "rule": "OUTSTATION same-city (doc says different city) — observe",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 200 code=none cabs=3",
+      "status": "NOTE",
+      "error": null
+    }
+  ],
+  "books": [
+    {
+      "label": "AIRPORT_DEP",
+      "steps": {
+        "search": {
+          "http": 200,
+          "cabs": 8
+        },
+        "fare": {
+          "http": 200,
+          "bookingReference": true,
+          "priceId": true
+        },
+        "finalize": {
+          "http": 200,
+          "br": "BR1796816059875689",
+          "status": "Pending"
+        },
+        "status": {
+          "http": 200,
+          "status": "Confirmed"
+        },
+        "details": {
+          "http": 200
+        },
+        "tracking": {
+          "plural": 200,
+          "singular": 404
+        },
+        "history": {
+          "http": 200
+        },
+        "cancel": {
+          "http": 200,
+          "cancelled": true,
+          "statusAfter": "Cancelled",
+          "penaltyAmount": 50,
+          "refundAmount": 590.5,
+          "totalPrice": 640.5
+        }
+      }
+    },
+    {
+      "label": "AIRPORT_ARR",
+      "steps": {
+        "search": {
+          "http": 200,
+          "cabs": 8
+        },
+        "fare": {
+          "http": 200,
+          "bookingReference": true,
+          "priceId": true
+        },
+        "finalize": {
+          "http": 200,
+          "br": "BR1796816085833065",
+          "status": "Pending"
+        },
+        "status": {
+          "http": 200,
+          "status": "Confirmed"
+        },
+        "details": {
+          "http": 200
+        },
+        "tracking": {
+          "plural": 200,
+          "singular": 404
+        },
+        "history": {
+          "http": 200
+        },
+        "cancel": {
+          "http": 200,
+          "cancelled": true,
+          "statusAfter": "Cancelled",
+          "penaltyAmount": 50,
+          "refundAmount": 446.65,
+          "totalPrice": 496.65
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "DOC.LOC.query",
+      "rule": "GET locations?query=DEL → 200 + airport items",
+      "how": "GET /v1/airportServices/cabs/locations",
+      "actual": "HTTP 200 n=5 sample=DEL",
+      "status": "PASS"
+    },
+    {
+      "id": "DOC.LOC.shape",
+      "rule": "locations item has name/city/latitude/longitude",
+      "how": "doc Cab Airports Locations",
+      "actual": "ok",
+      "status": "PASS"
+    },
+    {
+      "id": "DOC.LOC.latlng",
+      "rule": "GET locations?latitude&longitude → 200 + items",
+      "how": "doc Lookup Modes (lat/lng)",
+      "actual": "HTTP 200 n=36",
+      "status": "PASS"
+    },
+    {
+      "id": "DOC.SR.badJourney",
+      "rule": "invalid journeyType rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid journeyType 'BUS'. Allowed values are AIRPORT, RENTAL or OUTSTATION.",
+        "details": null,
+        "timestamp": "2026-12-09T11:33:26Z",
+        "request_id": "req-1796816006309"
+      }
+    },
+    {
+      "id": "DOC.SR.badTravel",
+      "rule": "invalid travelType rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid travelType 'SIDEWAYS'. Allowed values are DEPARTURE (city to airport) or ARRIVAL (airport to city).",
+        "details": null,
+        "timestamp": "2026-12-09T11:33:26Z",
+        "request_id": "req-1796816006343"
+      }
+    },
+    {
+      "id": "DOC.SR.airportNoCode",
+      "rule": "AIRPORT without airportCode rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Missing required field 'airportCode'. airportCode is mandatory when journeyType is AIRPORT.",
+        "details": null,
+        "timestamp": "2026-12-09T11:33:26Z",
+        "request_id": "req-1796816006401"
+      }
+    },
+    {
+      "id": "DOC.SR.pastPickup",
+      "rule": "past pickupDatetime rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid pickupDatetime: 2020-01-01T10:00:00Z is in the past. AIRPORT DEPARTURE needs 2 hours notice; earliest is 2026-12-09T13:33:26Z (now 2026-12-09T11:33:26Z).",
+        "details": null,
+        "timestamp": "2026-12-09T11:33:26Z",
+        "request_id": "req-1796816006435"
+      }
+    },
+    {
+      "id": "DOC.SR.badCoords",
+      "rule": "invalid latitude rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid coordinates for pickup: latitude must be between -90 and 90 and longitude between -180 and 180 (got latitude 999, longitude 77.1591).",
+        "details": null,
+        "timestamp": "2026-12-09T11:33:26Z",
+        "request_id": "req-1796816006470"
+      }
+    },
+    {
+      "id": "DOC.SR.rentalDiffDrop",
+      "rule": "RENTAL drop ≠ pickup rejected (doc: identical)",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 200 code=none cabs=9",
+      "status": "BUG",
+      "error": null
+    },
+    {
+      "id": "DOC.SR.rentalBadPackage",
+      "rule": "RENTAL non-package distance/duration rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=RENTAL_PACKAGE_MISMATCH cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "RENTAL_PACKAGE_MISMATCH",
+        "message": "Invalid rental package: 1.5 hr / 25 km does not match any available package. Choose one of the available packages.",
+        "details": null,
+        "timestamp": "2026-12-09T11:33:37Z",
+        "request_id": "req-1796816017133",
+        "availablePackages": [
+          {
+            "durationMin": 120,
+            "distanceKm": 20
+          },
+          {
+            "durationMin": 240,
+            "distanceKm": 40
+          },
+          {
+            "durationMin": 360,
+            "distanceKm": 60
+          },
+          {
+            "durationMin": 480,
+            "distanceKm": 80
+          },
+          {
+            "durationMin": 600,
+            "distanceKm": 100
+          },
+          {
+            "durationMin": 720,
+            "distanceKm": 120
+          }
+        ]
+      }
+    },
+    {
+      "id": "DOC.SR.rentalOkPackage40",
+      "rule": "RENTAL package 4h/40km accepted",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 200 code=none cabs=9",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "id": "DOC.SR.outSameCity",
+      "rule": "OUTSTATION same-city (doc says different city) — observe",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 200 code=none cabs=3",
+      "status": "NOTE",
+      "error": null
+    },
+    {
+      "id": "DOC.SR.outDiffCity",
+      "rule": "OUTSTATION different city (Pune→Mumbai) accepted",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 200 code=none cabs=3",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "id": "DOC.SR.leadAirportDep",
+      "rule": "AIRPORT DEPARTURE < 2h lead rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid pickupDatetime: 2026-12-09T12:33:26Z is too soon. AIRPORT DEPARTURE needs 2 hours notice; earliest is 2026-12-09T13:34:08Z (now 2026-12-09T11:34:08Z).",
+        "details": null,
+        "timestamp": "2026-12-09T11:34:08Z",
+        "request_id": "req-1796816048439"
+      }
+    },
+    {
+      "id": "DOC.SR.leadAirportArr",
+      "rule": "AIRPORT ARRIVAL < 20min lead rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid pickupDatetime: 2026-12-09T11:39:26Z is too soon. AIRPORT ARRIVAL needs 20 minutes notice; earliest is 2026-12-09T11:54:08Z (now 2026-12-09T11:34:08Z).",
+        "details": null,
+        "timestamp": "2026-12-09T11:34:08Z",
+        "request_id": "req-1796816048477"
+      }
+    },
+    {
+      "id": "DOC.SR.leadOutstation",
+      "rule": "OUTSTATION < 2h lead rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid pickupDatetime: 2026-12-09T12:33:26Z is too soon. OUTSTATION needs 2 hours notice; earliest is 2026-12-09T13:34:08Z (now 2026-12-09T11:34:08Z).",
+        "details": null,
+        "timestamp": "2026-12-09T11:34:08Z",
+        "request_id": "req-1796816048555"
+      }
+    },
+    {
+      "id": "DOC.SR.leadRental",
+      "rule": "RENTAL < 2h lead rejected",
+      "how": "POST /v1/airportServices/cabs/search",
+      "actual": "HTTP 400 code=VALIDATION_ERROR cabs=0",
+      "status": "PASS",
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Invalid pickupDatetime: 2026-12-09T12:33:26Z is too soon. RENTAL needs 2 hours notice; earliest is 2026-12-09T13:34:08Z (now 2026-12-09T11:34:08Z).",
+        "details": null,
+        "timestamp": "2026-12-09T11:34:08Z",
+        "request_id": "req-1796816048591"
+      }
+    },
+    {
+      "id": "AIRPORT_DEP.search",
+      "rule": "AIRPORT_DEP search → 200 + cabs[]",
+      "how": "POST search",
+      "actual": "HTTP 200 cabs=8",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.priceDetail",
+      "rule": "search cab uses priceDetail (not legacy price alone)",
+      "how": "doc / Postman search response",
+      "actual": "priceDetail.total=640.5",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.fare",
+      "rule": "AIRPORT_DEP fare → bookingReference + priceId + priceDetail",
+      "how": "POST /fare",
+      "actual": "HTTP 200 br=true priceId=true pd=true",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.finalize",
+      "rule": "AIRPORT_DEP finalize → BR prefix + Pending/Confirmed",
+      "how": "POST finalize-booking",
+      "actual": "HTTP 200 br=BR1796816059875689 status=Pending",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.status",
+      "rule": "AIRPORT_DEP status reaches Confirmed",
+      "how": "GET …/{BR}/status",
+      "actual": "HTTP 200 status=Confirmed",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.airportCode",
+      "rule": "AIRPORT status.details.airportCode present",
+      "how": "doc status sample",
+      "actual": "DEL",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.details",
+      "rule": "AIRPORT_DEP GET booking details → 200",
+      "how": "GET /booking/{BR}",
+      "actual": "HTTP 200 hasDetails=true",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.tracking.plural",
+      "rule": "tracking via /cabs/tracking/ (live path)",
+      "how": "GET /cabs/tracking/{BR}/location",
+      "actual": "HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.tracking.singular",
+      "rule": "tracking via /cab/tracking/ (doc path)",
+      "how": "GET /cab/tracking/{BR}/location",
+      "actual": "HTTP 404 code=none",
+      "status": "BUG"
+    },
+    {
+      "id": "AIRPORT_DEP.history",
+      "rule": "AIRPORT_DEP booking history → 200",
+      "how": "GET /booking/history",
+      "actual": "HTTP 200 bookings=10",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.cancel",
+      "rule": "AIRPORT_DEP POST cancel → CANCELLED",
+      "how": "POST /bookings/{BR}/cancel",
+      "actual": "CANCELLED http=200",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_DEP.cancel.math",
+      "rule": "refundAmount = totalPrice − penaltyAmount (doc)",
+      "how": "cancel result",
+      "actual": "total=640.5 penalty=50 refund=590.5 expected=590.5",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.search",
+      "rule": "AIRPORT_ARR search → 200 + cabs[]",
+      "how": "POST search",
+      "actual": "HTTP 200 cabs=8",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.priceDetail",
+      "rule": "search cab uses priceDetail (not legacy price alone)",
+      "how": "doc / Postman search response",
+      "actual": "priceDetail.total=496.65",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.fare",
+      "rule": "AIRPORT_ARR fare → bookingReference + priceId + priceDetail",
+      "how": "POST /fare",
+      "actual": "HTTP 200 br=true priceId=true pd=true",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.finalize",
+      "rule": "AIRPORT_ARR finalize → BR prefix + Pending/Confirmed",
+      "how": "POST finalize-booking",
+      "actual": "HTTP 200 br=BR1796816085833065 status=Pending",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.status",
+      "rule": "AIRPORT_ARR status reaches Confirmed",
+      "how": "GET …/{BR}/status",
+      "actual": "HTTP 200 status=Confirmed",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.airportCode",
+      "rule": "AIRPORT status.details.airportCode present",
+      "how": "doc status sample",
+      "actual": "DEL",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.details",
+      "rule": "AIRPORT_ARR GET booking details → 200",
+      "how": "GET /booking/{BR}",
+      "actual": "HTTP 200 hasDetails=true",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.tracking.plural",
+      "rule": "tracking via /cabs/tracking/ (live path)",
+      "how": "GET /cabs/tracking/{BR}/location",
+      "actual": "HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.tracking.singular",
+      "rule": "tracking via /cab/tracking/ (doc path)",
+      "how": "GET /cab/tracking/{BR}/location",
+      "actual": "HTTP 404 code=none",
+      "status": "BUG"
+    },
+    {
+      "id": "AIRPORT_ARR.history",
+      "rule": "AIRPORT_ARR booking history → 200",
+      "how": "GET /booking/history",
+      "actual": "HTTP 200 bookings=10",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.cancel",
+      "rule": "AIRPORT_ARR POST cancel → CANCELLED",
+      "how": "POST /bookings/{BR}/cancel",
+      "actual": "CANCELLED http=200",
+      "status": "PASS"
+    },
+    {
+      "id": "AIRPORT_ARR.cancel.math",
+      "rule": "refundAmount = totalPrice − penaltyAmount (doc)",
+      "how": "cancel result",
+      "actual": "total=496.65 penalty=50 refund=446.65 expected=446.65",
+      "status": "PASS"
+    },
+    {
+      "id": "DOC.FR.empty",
+      "rule": "fare empty searchId → 4xx",
+      "how": "POST /fare",
+      "actual": "HTTP 400 code=VALIDATION_ERROR",
+      "status": "PASS"
+    },
+    {
+      "id": "DOC.FB.bad",
+      "rule": "finalize bad refs → 4xx (no BR)",
+      "how": "POST finalize-booking",
+      "actual": "HTTP 400 code=VALIDATION_ERROR br=none",
+      "status": "PASS"
+    }
+  ]
+}

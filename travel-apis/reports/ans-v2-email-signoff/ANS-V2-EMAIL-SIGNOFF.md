@@ -2,7 +2,7 @@
 
 **QA:** Rohan Bhagat  
 **Product:** Travel VIP · ANS V2 emails (**User** + **Admin** + **CS**) · partner chrome / theme  
-**Last updated:** 2026-11-04  
+**Last updated:** 2026-12-11  
 **Google Sheet (source of truth):** [ANS V2 Email Testing](https://docs.google.com/spreadsheets/d/1kU96tGaT8zPUS24PjsUWOO37E2SLpB4cBVjdVupq3XY/edit)  
 **Evidence:** `travel-apis/reports/ans-v2-email-signoff/notif-evidence/{bookingId}/` · see `EMAIL-EVIDENCE-STANDARD.md`  
 **Channel:** Mattermost `ANS V2`
@@ -13,11 +13,12 @@
 
 | Item | Result |
 |------|--------|
-| **Partners tested** | **6** — BFL · SMT · **JSP** · TravelVerse · Thomas Cook · Entertainer |
-| **Overall verdict** | **PASS** — all executed partner matrix rows are Done / PASS (as of 04 Nov 2026) |
+| **Partners tested** | **7** — BFL · SMT · **JSP** · TravelVerse · Thomas Cook · Entertainer · **Benepik** |
+| **Overall verdict** | **PASS** — all executed partner matrix rows are Done / PASS (Benepik Flight added **11 Dec 2026**; others as of 04 Nov 2026) |
 | **Open sheet bugs** | **None** (prior TVS Attraction + TC request-lounge Ref bugs marked fixed & deployed) |
-| **Original TravelVIP Dev baseline** | Signed off **2026-10-22** (see §13) |
+| **Original TravelVIP Dev baseline** | Signed off **2026-10-22** (see §15) |
 | **JSP note** | Sheet tab **JSP Email Testing** — same booking refs / evidence as **SMT**. **Package booking emails NOT TESTED** (still V1 / in development — Prerna; retest when V2 ready — discussed with Shailesh Gaikwad) |
+| **Benepik note** | Flight only on Dev · Host `dev-benepik.travelvip.ai` |
 
 **How to read this doc:** Each partner section lists every test case (category × status), channels checked, booking ID / URL, and result. Soft notes are non-blocking. Soft ≠ fail.
 
@@ -41,6 +42,7 @@
 | TravelVIP baseline / BFL / SMT / **JSP** / Thomas Cook | `https://lambda-shop.travelvip.ai` |
 | TravelVerse | `https://lambda-tvs.travelvip.ai` |
 | Entertainer | `https://lambda-ent.travelvip.ai` (**email-only** — no UI session) |
+| Benepik | `https://dev-benepik.travelvip.ai` (Flight only) |
 
 ---
 
@@ -54,9 +56,11 @@
 | 4 | **TravelVerse** | Partner TravelVerse testing | 3–4 Nov | 18 | 1 (Concierge Confirmed — page still Pending) | 0 |
 | 5 | **Thomas Cook** | Partner Thomas Cook testing | 3–4 Nov | 9 | 0 | 0 |
 | 6 | **Entertainer** | Partner Entertainer email testing | 4 Nov | 10 | 0 | 0 |
+| 7 | **Benepik** | (evidence pack — Flight Dev) | 8–11 Dec | 16 | 0 | 0 |
 
 **Local CSVs:** `sheet-partner-{bfl|smt|jsp|tvs|thomas-cook|entertainer}-email-testing.csv`  
-**JSP ↔ SMT:** Same booking IDs and `notif-evidence/` folders (results copied as SMT for JSP partner sign-off).
+**JSP ↔ SMT:** Same booking IDs and `notif-evidence/` folders (results copied as SMT for JSP partner sign-off).  
+**Benepik:** Evidence under `notif-evidence/BR17967*` / `BR17968*` / `BR17969*`.
 
 ---
 
@@ -246,7 +250,35 @@
 
 ---
 
-## 10. Fixed issues (no longer open)
+## 10. Partner Benepik — test cases (8–11 Dec 2026)
+
+**Host:** `https://dev-benepik.travelvip.ai` · API `https://dev-benepik-api.travelvip.ai` · Chrome: **Benepik** / **CSV2 Benepik**  
+**Scope:** Flight only · User + Admin + CS
+
+| TC | Category | Action | Booking | User | Admin | CS | Result |
+|----|----------|--------|---------|------|-------|-----|--------|
+| BNP-01 | Flight | Booking Confirmed (RT) | [BR1796725272623701](https://dev-benepik.travelvip.ai/flight-booking/v2/booking-details/BR1796725272623701) | Yes | Yes | Yes | **PASS** |
+| BNP-02 | Flight | Booking Confirmed (RT) | [BR1796725480335456](https://dev-benepik.travelvip.ai/flight-booking/v2/booking-details/BR1796725480335456) | Yes | Yes | Yes | **PASS** |
+| BNP-03 | Flight | Cancellation Requested | BR1796725480335456 | Yes | Yes | Yes | **PASS** |
+| BNP-04 | Flight | Booking Confirmed (RT) | [BR1796889044840324](https://dev-benepik.travelvip.ai/flight-booking/v2/booking-details/BR1796889044840324) | Yes | Yes | Yes | **PASS** |
+| BNP-05 | Flight | Cancellation Requested | BR1796889044840324 | Yes | Yes | Yes | **PASS** |
+| BNP-06 | Flight | Partially Cancelled | BR1796889044840324 | Yes | Yes | Yes | **PASS** |
+| BNP-07 | Flight | Booking Confirmed (RT) | [BR1796970043363188](https://dev-benepik.travelvip.ai/flight-booking/v2/booking-details/BR1796970043363188) | Yes | Yes | Yes | **PASS** |
+| BNP-08 | Flight | Cancellation Requested | BR1796970043363188 | Yes | Yes | Yes | **PASS** |
+| BNP-09 | Flight | Partially Cancelled | BR1796970043363188 | Yes | Yes | Yes | **PASS** |
+| BNP-10 | Flight | Cancelled | BR1796970043363188 | Yes | Yes | Yes | **PASS** |
+| BNP-11 | Flight | Booking Confirmed (RT) | [BR1796973801150037](https://dev-benepik.travelvip.ai/flight-booking/v2/booking-details/BR1796973801150037) | Yes | Yes | Yes | **PASS** |
+| BNP-12 | Flight | Partially Cancelled | BR1796973801150037 | Yes | Yes | Yes | **PASS** |
+| BNP-13 | Flight | Cancelled | BR1796973801150037 | Yes | Yes | Yes | **PASS** |
+| BNP-14 | Flight | Booking Confirmed (OW) | [BR1796981711174435](https://dev-benepik.travelvip.ai/flight-booking/v2/booking-details/BR1796981711174435) | Yes | Yes | Yes | **PASS** |
+| BNP-15 | Flight | Cancelled (OW) | BR1796981711174435 | Yes | Yes | Yes | **PASS** |
+| BNP-16 | Flight | Cancelled (OW) | [BR1796983312453078](https://dev-benepik.travelvip.ai/flight-booking/v2/booking-details/BR1796983312453078) | Yes | Yes | Yes | **PASS** |
+
+Evidence: `notif-evidence/BR1796725272623701/` · `BR1796725480335456/` · `BR1796889044840324/` · `BR1796970043363188/` · `BR1796973801150037/` · `BR1796981711174435/` · `BR1796983312453078/`
+
+---
+
+## 11. Fixed issues (no longer open)
 
 | Partner | Case | Was | Resolution (04 Nov) |
 |---------|------|-----|---------------------|
@@ -255,7 +287,7 @@
 
 ---
 
-## 11. Documented EXPECT behaviour (not bugs)
+## 12. Documented EXPECT behaviour (not bugs)
 
 | Rule | Applies to |
 |------|------------|
@@ -267,7 +299,7 @@
 
 ---
 
-## 12. How a test case is executed (common steps)
+## 13. How a test case is executed (common steps)
 
 1. Book / open the product booking on the partner host.  
 2. Drive status to the action under test (Request Submitted / Confirmed / Cancelled / Cancellation Requested).  
@@ -278,7 +310,7 @@
 
 ---
 
-## 13. Counts (partner packs only)
+## 14. Counts (partner packs only)
 
 | Partner | PASS / Done | EXPECT (CS absent) | NOT TESTED | N/A |
 |---------|-------------|--------------------|------------|-----|
@@ -288,12 +320,13 @@
 | TravelVerse | 18 | several DF/Concierge rows | 1 | 0 |
 | Thomas Cook | 9 | DF rows | 0 | 0 |
 | Entertainer | 10 | 0 | 0 | 0 |
+| Benepik | 16 | 0 | 0 | 0 |
 
 **Partner matrix open bugs: 0.**
 
 ---
 
-## 14. Original TravelVIP Dev baseline (22 Oct 2026) — short archive
+## 15. Original TravelVIP Dev baseline (22 Oct 2026) — short archive
 
 First full matrix on TravelVIP Dev (`lambda-shop`) was signed off in Mattermost ANS V2 on **2026-10-22** after fixes for Attraction / Fast Track / Flight V2 / Lounge / Hotel Deals `email_json` issues.
 
@@ -307,11 +340,11 @@ Detail of that Oct matrix remains historically on sheet tabs **ANS V2 Testing- 1
 
 ---
 
-## 15. Sign-off statement (current)
+## 16. Sign-off statement (current)
 
-**ANS V2 partner email testing is complete for BFL, SMT, JSP, TravelVerse, Thomas Cook, and Entertainer.**  
+**ANS V2 partner email testing is complete for BFL, SMT, JSP, TravelVerse, Thomas Cook, Entertainer, and Benepik (Flight).**  
 
-All executed sheet rows are **Done / PASS** as of **2026-11-04**. **JSP** uses the same booking refs and results as **SMT** (sheet tab JSP Email Testing). **JSP package booking emails are NOT TESTED** — still V1 / in development (discussed with Shailesh Gaikwad; Prerna working on V2; retest when ready). Prior TravelVerse Attraction and Thomas Cook request-lounge Ref issues are **fixed and deployed** (upcoming emails will show correct details). Soft observations only remain.  
+Prior partner sheet rows are **Done / PASS** as of **2026-11-04**. **Benepik Flight** matrix (**16** cases) added **2026-12-11** — Confirmed / Cancellation Requested / Partially Cancelled / Cancelled covering RT + OW. **JSP** uses the same booking refs and results as **SMT** (sheet tab JSP Email Testing). **JSP package booking emails are NOT TESTED** — still V1 / in development (discussed with Shailesh Gaikwad; Prerna working on V2; retest when ready). Prior TravelVerse Attraction and Thomas Cook request-lounge Ref issues are **fixed and deployed** (upcoming emails will show correct details).  
 
 **Google Sheet:** [ANS V2 Email Testing](https://docs.google.com/spreadsheets/d/1kU96tGaT8zPUS24PjsUWOO37E2SLpB4cBVjdVupq3XY/edit)  
 **Evidence:** `travel-apis/reports/ans-v2-email-signoff/notif-evidence/`

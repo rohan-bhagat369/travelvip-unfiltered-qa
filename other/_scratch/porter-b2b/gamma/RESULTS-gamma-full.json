@@ -1,0 +1,278 @@
+{
+  "at": "2026-12-14T08:02:53.306Z",
+  "base": "https://gamma-api.travelvip.ai",
+  "nexus": "https://gamma-nexus.travelvip.ai",
+  "seeds": [
+    {
+      "br": "BR1797235362843780",
+      "purpose": "flow1-happy"
+    },
+    {
+      "br": "BR1797235363254452",
+      "purpose": "flightTime-only"
+    },
+    {
+      "br": "BR1797235363719547",
+      "purpose": "travelTime-only"
+    },
+    {
+      "br": "BR1797235364893425",
+      "purpose": "both-times"
+    },
+    {
+      "br": "BR1797235365465049",
+      "purpose": "bad-flightNo"
+    },
+    {
+      "br": "BR1797235365494045",
+      "purpose": "X7-idem"
+    },
+    {
+      "br": "BR1797235366851789",
+      "purpose": "flow3-cancel150"
+    },
+    {
+      "br": "BR1797235367229212",
+      "purpose": "neg-finalize"
+    },
+    {
+      "br": "BR1797235367669275",
+      "purpose": "generic-update"
+    },
+    {
+      "br": "BR1797235368762994",
+      "purpose": "web-create-booking",
+      "pi": "pi_3UmUDdEWyGwVPuvk1lRKx5bV"
+    }
+  ],
+  "results": [
+    {
+      "rule": "Auth gamma-api",
+      "how": "partner token + session",
+      "status": "PASS",
+      "actual": "https://gamma-api.travelvip.ai"
+    },
+    {
+      "rule": "Airports type=porter",
+      "how": "GET /v1/airports/search?q=mumbai",
+      "status": "PASS",
+      "actual": "airportId=12"
+    },
+    {
+      "rule": "Airports UI path",
+      "how": "GET /v1/fasttracks/airports/search",
+      "status": "PASS",
+      "actual": "HTTP 200"
+    },
+    {
+      "rule": "Porters list",
+      "how": "Terminal 1/DEPARTURE",
+      "status": "PASS",
+      "actual": "n=1 product=hsjxkz0wujq5ob"
+    },
+    {
+      "rule": "Porter detail",
+      "how": "GET /v1/porters/hsjxkz0wujq5ob",
+      "status": "PASS",
+      "actual": "option=980fdeeb-682f-418b-b658-26b5dfb9ece6"
+    },
+    {
+      "rule": "Flow1.1 submit-request → 150",
+      "how": "POST submit-request wallet",
+      "status": "PASS",
+      "actual": "br=BR1797235362843780"
+    },
+    {
+      "rule": "GET booking details",
+      "how": "GET .../porter/booking/BR1797235362843780",
+      "status": "PASS",
+      "actual": "status=Request Submitted"
+    },
+    {
+      "rule": "GET booking status",
+      "how": "GET .../status",
+      "status": "PARTIAL",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"}"
+    },
+    {
+      "rule": "flightTime-only persists",
+      "how": "submit flightTime=17:15",
+      "status": "PASS",
+      "actual": "stored=17:15"
+    },
+    {
+      "rule": "travelTime-only persists",
+      "how": "submit travelTime=18:45",
+      "status": "PASS",
+      "actual": "stored=18:45"
+    },
+    {
+      "rule": "both times — which wins",
+      "how": "travelTime=19:10 flightTime=11:00",
+      "status": "PASS",
+      "actual": "stored=11:00"
+    },
+    {
+      "rule": "X1 <24h refused",
+      "how": "submit today",
+      "status": "PASS",
+      "actual": "{\"status\":400,\"code\":\"BOOKING_TOO_LATE\",\"message\":\"Porter must be booked at least 24 hours before the flight time.\",\"minHoursBeforeService\":24,\"_meta\":{\"correlation_id\":\"5559f25d-d"
+    },
+    {
+      "rule": "X2 bad flightTime 25:00",
+      "how": "submit",
+      "status": "PASS",
+      "actual": "{\"status\":400,\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid flightTime \\\"25:00\\\". Expected a valid time in HH:mm (24-hour) format.\",\"_meta\":{\"correlation_id\":\"55"
+    },
+    {
+      "rule": "X2 missing time",
+      "how": "submit no time",
+      "status": "PASS",
+      "actual": "{\"status\":400,\"code\":\"VALIDATION_ERROR\",\"message\":\"flightTime is required in HH:mm (24-hour) format: the flight departure time for a departure service, the arri"
+    },
+    {
+      "rule": "X3 two passengers",
+      "how": "submit 2 ADT",
+      "status": "PARTIAL",
+      "actual": "HTTP 200 {\"status\":400,\"code\":\"VALIDATION_ERROR\",\"message\":\"Only one passenger is allowed per porter booking.\",\"_meta\":{\"correlation_id\":\"5559f25d-dc"
+    },
+    {
+      "rule": "X3 no isLead",
+      "how": "submit",
+      "status": "PASS",
+      "actual": "{\"status\":400,\"code\":\"VALIDATION_ERROR\",\"message\":\"A lead passenger is required. Mark exactly one passenger with \\\"isLead\\\": true.\",\"_meta\":"
+    },
+    {
+      "rule": "noOfBags 100",
+      "how": "submit",
+      "status": "PASS",
+      "actual": "{\"status\":400,\"code\":\"VALIDATION_ERROR\",\"message\":\"Invalid noOfBags. Expected a whole number between 0 and 99.\",\"_meta\":{\"correlation_id\":\"5"
+    },
+    {
+      "rule": "Bad flightNo !!!",
+      "how": "submit",
+      "status": "PARTIAL",
+      "actual": "accepted=true {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797235365465049\",\"amountCharged\":500,\"currency\":\"INR\","
+    },
+    {
+      "rule": "X7 same X-Request-Id + body",
+      "how": "repeat submit",
+      "status": "PASS",
+      "actual": "br1=BR1797235365494045 br2=undefined"
+    },
+    {
+      "rule": "X8 same X-Request-Id different body",
+      "how": "mutated body",
+      "status": "BUG",
+      "actual": "brA=BR1797235365279314 brB=BR1797235366306636 {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797235366306636\",\"amountCharged\":500,\"currency\":\"INR\","
+    },
+    {
+      "rule": "penalty-check @150",
+      "how": "GET/POST penalty-check",
+      "status": "BUG",
+      "actual": "GET 404 POST 404"
+    },
+    {
+      "rule": "Flow3.5 cancel @150",
+      "how": "POST /porters/cancel",
+      "status": "PASS",
+      "actual": "cancel HTTP 200 status=Cancelled refund=COMPLETED"
+    },
+    {
+      "rule": "finalize @150 refused",
+      "how": "POST finalize-booking",
+      "status": "PASS",
+      "actual": "HTTP 200 {\"status\":400,\"code\":\"INVALID_REQUEST_STATE\",\"message\":\"Request not approved\",\"currentStatus\":\"Request Submitted\",\"_meta\":{\"correlation_id\":\"5559f25d-dc59-424f-"
+    },
+    {
+      "rule": "2e create-extra on wallet @150",
+      "how": "POST create-extra-payment",
+      "status": "PASS",
+      "actual": "HTTP 200 {\"status\":400,\"code\":\"NO_EXTRA_PAYMENT_DUE\",\"message\":\"No extra payment due\",\"currentStatus\":\"Request Submitted\",\"_meta\":{\"correlation_id\":\"5559f25d-dc59-424f-9"
+    },
+    {
+      "rule": "decline-extra @150",
+      "how": "POST decline-extra-payment",
+      "status": "PARTIAL",
+      "actual": "HTTP 200 {\"status\":400,\"code\":\"INVALID_REQUEST_STATE\",\"message\":\"No extra payment is due on this booking\",\"currentStatus\":\"Request Submitted\",\"_meta\""
+    },
+    {
+      "rule": "Generic updateAirportServiceBooking on porter",
+      "how": "POST updateAirportServiceBooking",
+      "status": "PASS",
+      "actual": "HTTP 200 {\"status\":400,\"errorCode\":\"USE_PORTER_UPDATE_BOOKING\",\"message\":\"Porter bookings are updated through v1/airportServices/porters/update-booking\"}"
+    },
+    {
+      "rule": "Seed nexus-flow1-confirm",
+      "how": "submit-request for Nexus",
+      "status": "BUG",
+      "actual": "br=-"
+    },
+    {
+      "rule": "Seed nexus-flow1b-lower",
+      "how": "submit-request for Nexus",
+      "status": "BUG",
+      "actual": "br=-"
+    },
+    {
+      "rule": "Seed nexus-flow2-higher",
+      "how": "submit-request for Nexus",
+      "status": "BUG",
+      "actual": "br=-"
+    },
+    {
+      "rule": "Seed nexus-flow3-reject",
+      "how": "submit-request for Nexus",
+      "status": "BUG",
+      "actual": "br=-"
+    },
+    {
+      "rule": "Seed nexus-flow4-cancel-desk",
+      "how": "submit-request for Nexus",
+      "status": "BUG",
+      "actual": "br=-"
+    },
+    {
+      "rule": "Seed nexus-flow5-mark-failed",
+      "how": "submit-request for Nexus",
+      "status": "BUG",
+      "actual": "br=-"
+    },
+    {
+      "rule": "Web create-booking",
+      "how": "POST create-booking",
+      "status": "PASS",
+      "actual": "br=BR1797235368762994 pi=pi_3UmUDdEWyGwVPuvk1lRKx5bV"
+    },
+    {
+      "rule": "Web Stripe confirm",
+      "how": "confirm pi_3UmUDdEWyGwVPuvk1lRKx5bV",
+      "status": "PASS",
+      "actual": "status=succeeded"
+    },
+    {
+      "rule": "Web porters/booking after pay",
+      "how": "POST /porters/booking",
+      "status": "PASS",
+      "actual": "{\"statusCode\":200,\"bookingReference\":\"BR1797235368762994\",\"bookingStatus\":\"REQUEST_SUBMITTED\",\"userStatus\":\"Request Submitted\",\"result\":\"SUBMITTED\",\"_meta\":{\"co"
+    },
+    {
+      "rule": "Web sendOtp on gamma-api",
+      "how": "GET /api/sendOtp",
+      "status": "PASS",
+      "actual": "{\"status\":0,\"message\":\"Success\"}"
+    },
+    {
+      "rule": "Web verifyOtp 4343 on gamma-api",
+      "how": "GET /api/verifyOtp",
+      "status": "PASS",
+      "actual": "HTTP 200 token=yes {\"status\":0,\"salt\":\"fd5046a707b38a555e5dc6c274100795\",\"token\":\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9."
+    },
+    {
+      "rule": "Booking history",
+      "how": "GET history",
+      "status": "PASS",
+      "actual": "HTTP 200"
+    }
+  ]
+}

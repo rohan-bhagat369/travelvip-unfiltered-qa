@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-10T07:02:14.273Z",
+  "baseUrl": "https://gamma-api.travelvip.ai",
+  "part": "B",
+  "callback": {
+    "pid": "smt",
+    "keyPreview": "pals…"
+  },
+  "partA": null,
+  "partB": {
+    "results": {
+      "B1": {
+        "status": "PASS",
+        "br": "BR1796886135792510",
+        "paymentIntentId": "pi_3Ul1MqEWyGwVPuvk1zFyxAvy",
+        "stripeStatus": "succeeded",
+        "amountReceived": 880756,
+        "attachHttp": 200,
+        "attachMsg": "Payment verified successfully",
+        "finalStatus": "Failed",
+        "process_by": "NOT TESTED (needs DB)",
+        "expect": "process_by=book_api"
+      },
+      "B2": {
+        "status": "NOT TESTED",
+        "note": "still Pending/no terminal — Stripe webhook may not point to gamma",
+        "br": "BR1796886143336883",
+        "paymentIntentId": "pi_3Ul1MyEWyGwVPuvk1qCVnNue",
+        "stripeStatus": "succeeded",
+        "finalStatus": "Payment in progress",
+        "process_by": "NOT TESTED"
+      },
+      "B4": {
+        "status": "PASS",
+        "note": "app-first then second attach; real Stripe webhook no-op NOT TESTED without webhook control",
+        "br": "BR1796886225648691",
+        "stripeStatus": "succeeded",
+        "attach1": {
+          "http": 200,
+          "msg": "Payment verified successfully"
+        },
+        "attach2": {
+          "http": 200,
+          "msg": "Booking already processed",
+          "alreadyProcessed": true
+        },
+        "finalStatus": "Failed"
+      },
+      "B3": {
+        "status": "NOT TESTED",
+        "note": "cannot force Stripe webhook before app without webhook pointing to gamma + replay control",
+        "relatedBr": "BR1796886225648691"
+      },
+      "B5": {
+        "status": "PASS",
+        "note": "two parallel attach calls; true app+webhook race NOT TESTED",
+        "br": "BR1796886233595905",
+        "a": {
+          "http": 200,
+          "msg": "Payment verified successfully"
+        },
+        "b": {
+          "http": 200,
+          "msg": "Booking already processed"
+        },
+        "finalStatus": "Failed"
+      },
+      "B6": {
+        "status": "PASS",
+        "br": "BR1796886241606090",
+        "paymentIntentId": "pi_3Ul1OYEWyGwVPuvk1POOKjn9",
+        "stripeStatus": null,
+        "stripeError": "Your card was declined.",
+        "bookingStatus": "Payment in progress"
+      },
+      "B7": {
+        "status": "PASS",
+        "note": "Failed after pay — verify Stripe refund in Dashboard/DB",
+        "br": "BR1796886247456011",
+        "createHttp": 200,
+        "stripeStatus": "succeeded",
+        "attachHttp": 200,
+        "finalStatus": "Failed",
+        "cardRefund": "NOT TESTED (Stripe Dashboard)"
+      },
+      "B8": {
+        "status": "NOT TESTED",
+        "note": "requires Stripe webhook endpoint + signing secret to replay same event to gamma"
+      },
+      "B9": {
+        "status": "NOT TESTED",
+        "note": "no known Stripe webhook path on gamma (all 404)",
+        "tried": [
+          {
+            "path": "/api/v1/payments/stripe/webhook",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/api/payments/stripe/webhook",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/webhooks/stripe",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/api/stripe/webhook",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          },
+          {
+            "path": "/v1/payments/webhook/stripe",
+            "http": 404,
+            "body": "{\"status\":404,\"info\":\"Page not found\"}"
+          }
+        ]
+      }
+    }
+  }
+}

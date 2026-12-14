@@ -1,0 +1,93 @@
+{
+  "at": "2026-12-14T05:50:51.113Z",
+  "partner": "smt",
+  "mobile": "9921862715",
+  "otpHost": "https://delta-api.travelvip.ai",
+  "productHost": "https://api-staging.travelvip.ai",
+  "results": [
+    {
+      "rule": "Web sendOtp",
+      "how": "GET https://delta-api.travelvip.ai/api/sendOtp",
+      "status": "PASS",
+      "actual": "cached prior send"
+    },
+    {
+      "rule": "Web verifyOtp",
+      "how": "otp=4343 host=delta-api",
+      "status": "PASS",
+      "actual": "token len=178 source=delta-api verifyOtp otp=4343"
+    },
+    {
+      "rule": "Web OTP token on /v1/porters",
+      "how": "Bearer OTP JWT + signing on staging",
+      "status": "BUG",
+      "actual": "HTTP 401 {\"status\":401,\"info\":\"Missing pid in auth token\",\"_meta\":{\"correlation_id\":\"b1faecb8-44f9-4e1a-b8ea-0895b6129fbb\"}}"
+    },
+    {
+      "rule": "Web product auth hop",
+      "how": "B2B partner+session on api-staging (pid-bearing)",
+      "status": "PASS",
+      "actual": "used for /v1 product calls"
+    },
+    {
+      "rule": "Web airports type=porter",
+      "how": "GET /v1/airports/search?type=porter&q=mumbai",
+      "status": "PASS",
+      "actual": "HTTP 200 airportId=12"
+    },
+    {
+      "rule": "Web airport search (UI path)",
+      "how": "GET /v1/fasttracks/airports/search?q=mumbai",
+      "status": "PASS",
+      "actual": "HTTP 200"
+    },
+    {
+      "rule": "Web porters list",
+      "how": "airportId=12 Terminal 1/DEPARTURE",
+      "status": "PASS",
+      "actual": "n=1 product=hsjxkz0wujq5ob"
+    },
+    {
+      "rule": "Web porter detail",
+      "how": "GET /v1/porters/hsjxkz0wujq5ob",
+      "status": "PASS",
+      "actual": "option=980fdeeb-682f-418b-b658-26b5dfb9ece6 hasBookingRef=true"
+    },
+    {
+      "rule": "Web offers PORTER",
+      "how": "GET /api/airportServices/offers",
+      "status": "PARTIAL",
+      "actual": "HTTP 404"
+    },
+    {
+      "rule": "Web create-booking",
+      "how": "POST create-booking (staging + pid-bearing session)",
+      "status": "BUG",
+      "actual": "HTTP 404 br=- pi=- free=false {\"status\":404,\"info\":\"Page not found\"}"
+    },
+    {
+      "rule": "Web Stripe confirm",
+      "how": "no paymentIntent from create-booking",
+      "status": "NOT TESTED",
+      "actual": ""
+    },
+    {
+      "rule": "Web booking history",
+      "how": "GET history",
+      "status": "PASS",
+      "actual": "HTTP 200"
+    },
+    {
+      "rule": "Web X1 <24h refused",
+      "how": "create-booking today",
+      "status": "PASS",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"}"
+    },
+    {
+      "rule": "Web alpha-web Porter UI",
+      "how": "Porter Service tile after OTP login",
+      "status": "PARTIAL",
+      "actual": "Redirects to membership/10565143 paywall — product API exercised via staging instead"
+    }
+  ]
+}

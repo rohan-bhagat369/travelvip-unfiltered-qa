@@ -235,6 +235,169 @@
         "mcp/reports/release-2026-12-07/REC-12-cross-partner.md"
       ],
       "notes": "QA mark Pass: 403 INVALID_PARTNER_KEY; pid=vgm empty no smt leak"
+    },
+    {
+      "task": "ENG-290",
+      "title": "Alpha-api flight booking sanity (staging vgm creds)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Manual sanity",
+      "result": "Partial",
+      "bugs": [
+        "FLT-ALPHA-RT-01"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/alpha-flight-sanity-2026-12-09.md"
+      ],
+      "notes": "OW BR1796808100963625 Confirmed DEL-BOM INR7188 PNR 8EMP7M; RT search hung/no inventory; cancel with PNR requested"
+    },
+    {
+      "task": "ENG-290",
+      "title": "Alpha sim booking DEL-PNQ",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Manual sanity",
+      "result": "Partial",
+      "bugs": [
+        "FLT-ALPHA-RT-01"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/alpha-sim-del-pnq-2026-12-09.md"
+      ],
+      "notes": "OW DEL-PNQ BR1796811646766773 Confirmed SIM-OOCTD4; OW PNQ-DEL + RT DEL-PNQ Confirmed; RT PNQ-DEL meal mandatory VALIDATION_ERROR"
+    },
+    {
+      "task": "ENG-290",
+      "title": "Alpha sim mandatory meal bookings",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Manual sanity",
+      "result": "Partial",
+      "bugs": [
+        "FLT-ALPHA-SIM-MEAL-01"
+      ],
+      "evidence": [
+        "travel-apis/flight/reports/alpha-sim-meal-books-2026-12-09.md"
+      ],
+      "notes": "OW+meal BR1796812022732712 Confirmed; RT PNQ-DEL blocked sim gap; RT PNQ-DXB BR1796812023354406 Confirmed"
+    },
+    {
+      "task": "QA-20",
+      "title": "Cab booking flow staging sanity all journey types",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Staging health check",
+      "result": "Partial",
+      "bugs": [
+        "CAB-ST5-AIRPORTCODE",
+        "CAB-VAL-RENTAL-DROP"
+      ],
+      "evidence": [
+        "travel-apis/cab/reports/cab-flow-all-types-audit-2026-12-09.json"
+      ],
+      "notes": "All 4 modes search→fare→book Confirmed→cancel UP. Airport Dep BR1796814907908150, Arrival BR1796814960896547, Outstation BR1796814992703104, Rental BR1796815022939893. 269 PASS / 3 BUG / 1 NOTE."
+    },
+    {
+      "task": "ENG-1220",
+      "title": "Alpha API flight booking sanity",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Manual sanity",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/alpha-sim-del-pnq-2026-12-09.md",
+        "travel-apis/flight/reports/alpha-sim-meal-books-2026-12-09.md"
+      ],
+      "notes": "Tracker task created, assigned Rohan, results commented with @Saurabh; 7 Confirmed BRs on alpha-api"
+    },
+    {
+      "task": "ENG-1221",
+      "title": "Cab booking flow staging sanity all journey types",
+      "product": "Cab",
+      "agent": "Cab",
+      "source": "Staging health check",
+      "result": "Partial",
+      "bugs": [
+        "CAB-ST5-AIRPORTCODE",
+        "CAB-VAL-RENTAL-DROP"
+      ],
+      "evidence": [
+        "travel-apis/cab/reports/cab-flow-all-types-audit-2026-12-09.json"
+      ],
+      "notes": "Tracker ENG-1221 created. All 4 modes UP. Same evidence as prior QA-20 log row."
+    },
+    {
+      "task": "ENG-1114",
+      "title": "DEV Mattermost alert channel cutover (alpha)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [],
+      "evidence": [],
+      "notes": "Read-only MM check 2026-12-09: some alerts hit new DEV channels (OPS flight booking, WARN general/vendor) but old channels still receive traffic (flight-alerts-dev, backend-alerts-dev, developer-alerts-dev, vendor-alerts-dev, critical-vendor-alerts-dev, stage-critical-webhook-alerts, travelvip-customer-success---dev). Instance footer present on 1 sampled vendor warn (gtx-dev:8585) missing on most. No alpha traffic on sampled PROD/PREPROD new channels today."
+    },
+    {
+      "task": "ENG-1114",
+      "title": "DEV Mattermost alert channel cutover recheck (alpha)",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [],
+      "notes": "Recheck ~14:00-14:15Z: OPS flight booking + CRITICAL vendor + CS channels receiving gtx-dev:8383 alerts with Instance footer; old flight/backend/vendor/critical-vendor/dev-alerts quiet. STILL FAIL: webhook delivery alerts continue on old stage-critical-webhook-alerts (not new DEV CRITICAL Webhook). No PROD/PREPROD leak."
+    },
+    {
+      "task": "ENG-902",
+      "title": "Hotel callback + Stripe race retest on zenith",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/hotel/reports/gamma-hotel-callback-stripe/ENG-902-RETEST-ZENITH-2026-12-09.md"
+      ],
+      "notes": "16 PASS / 0 BUG / 2 CHECK (A4.1 A4.2 cancel stayed Confirmed) / 4 NT (B2 B3 B8 B9 Stripe webhook). Janhavi zenith ask 2026-12-09."
+    },
+    {
+      "task": "ENG-902",
+      "title": "Zenith flight wallet book (no sim)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/flight/reports/zenith-flight-wallet-book-2026-12-09.md"
+      ],
+      "notes": "BR1796825650449894 DEL-BOM OW issue 200 left Pending. No sim on zenith; DEL-PNQ search stopped."
+    },
+    {
+      "task": "ENG-1114",
+      "title": "Alpha-shop lounge/FT/eSIM live alert check",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [],
+      "evidence": [],
+      "notes": "alpha-api.travelvip.ai (from alpha-shop txBaseUrl). FastTrack BR1796826183475464 Confirmed + eSIM BR1796826181970547 Confirmed landed in DEV OPS Flight Booking with Instance gtx-dev:8383; not in old flight-alerts-dev. Lounge BR1796826181309536 stuck Pending — no MM alert observed. Flight BR1796825972362624 InProgress on new OPS. Webhook delivery still on old stage-critical-webhook-alerts."
+    },
+    {
+      "task": "ENG-902",
+      "title": "Zenith hotel cancel enhancements (after check-in + Cancellation Requested)",
+      "product": "Hotel",
+      "agent": "Hotel",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "travel-apis/hotel/reports/zenith-cancel-enhancements/REPORT.md"
+      ],
+      "notes": "E1 PASS BR1796715745628226 BOOKING_NOT_CANCELLABLE; E2 PASS BR1796826262562842 Cancellation Requested PENDING; POST cancel HTTP 200 duplicate cache noted"
     }
   ]
 }

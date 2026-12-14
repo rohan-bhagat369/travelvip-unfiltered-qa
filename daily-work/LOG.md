@@ -5,12 +5,73 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ---
 
-## 2026-12-09
+## 2026-12-14
 
-**Summary:** Release 2026-12-07 wallet — WAL-03 PASS via Mattermost PROD smt `wallet.low_balance` (2026-12-07 18:38 UTC).
+**Summary:** Porter request-flow E2E from Apidog B2B+web collections; Nexus ops deferred. Hotel+room mapping QA task opened (domain blocker).
 
 | Task | Product | What I did | Result | Evidence / notes |
 |------|---------|------------|--------|------------------|
+| NEXUS-2026-12-07 | Other (Nexus) | Ran Akshay Nexus bundle on `dev-nexus` using existing smt booking | Partial | UI 8/8 Pass; PL due UI Fail (known); Claims 404; Users need Account P · `mcp/reports/nexus-bundle-2026-12-14/RESULTS.md` |
+| [ENG-1369](https://tracker.travelvip.ai/tasks/ENG-1369) | Hotel | Tracker: hotel+room mapping QA (smt / 7678252, 5 cities, no book); Pratik CC; domain blocker noted | Blocked | In Progress; waiting preprod API domain from dev; plan `hotel-room-mapping-qa-test-plan.md` |
+| PORTER-E2E | Other | B2B vgm submit + validations + cancel/web probes; Nexus later | Partial | `other/_scratch/porter-b2b/PORTER-E2E-REPORT-2026-12-14.md`; bugs PORTER-01..07 |
+| PORTER-E2E | Other | Web OTP 4343 on delta-api PASS; create-booking 404; Porter UI membership gate | Partial | `web/RESULTS-web.md`; PORTER-08/09; alpha-web login OK |
+| PORTER-E2E | Other | Retest on gamma-api: submit+create-booking+Nexus visible | Pass | `BR1797234337624608` on gamma-nexus; create-booking PI OK; `<24h` BOOKING_TOO_LATE |
+| PORTER-E2E | Other | Full gamma pack + Nexus Approve same-price | Pass | `gamma/RESULTS-gamma-pack.md`; cancel PASS; Stripe book PASS; Flow1 approve `BR1797234337624608` |
+| PORTER-E2E | Other | Full gamma-api cases + Nexus Confirm/Reject/higher | Partial | `gamma/FINAL-GAMMA-REPORT.md`; Confirm@150→300 PASS; stuck@160 after Approve; PORTER-10..13 |
+| PORTER-E2E | Other | Remaining: lower / cancel-desk / mark-fail / MM | Partial | lower blocked; cancel→450 PASS settle BUG PORTER-14; markfail no UI PORTER-16; MM cancel alerts PASS |
+| PORTER-E2E | Other | Optional: one-step Approve+Confirm + refuse cancel | Fail | BR…4221566798 stuck 160 PORTER-17; refuse #501 same PORTER-14; cancel@150 refund API PASS |
+| [ENG-1360](https://tracker.travelvip.ai/tasks/ENG-1360) | Other | Tracker: Porter gamma bugs + AC; Rohan assignee, Chaitanya CC | Done | In Progress; comment with issue table @Chaitanya |
+| Mattermost RO | Other | Atul Ugale PROD alert WhatsApp digest (fixed channel list) | Done | 0 Atul posts today; flights_missing/price_failed still shown as 0 |
+
+---
+
+## 2026-12-11
+
+**Summary:** Preprod-edge VGM hotel callback cases; ENG-943 preprod results posted to Tracker.
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | Tracker comment: preprod PASS matrix (11 areas) + @Shubham | Pass | All 11 PASS; mention Shubham Rajurpalle |
+| [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Preprod-edge Pending `BR1796974470775460` A1.5+A1.1 | Pass | A1.5 empty/IN_PROGRESS PASS; A1.1 → Confirmed `TNHAPI74544976`; `BR1796974470775460-REPORT.md` |
+| [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Preprod-edge VGM `BR1796971554862868` callback+cancel | Pass | A2.1/A3.1/A3.2/A4.2 PASS; Cancelled + refund ₹277.44; `BR1796971554862868-REPORT.md` |
+
+---
+
+## 2026-12-10
+
+**Summary:** ENG-943 preprod SMT booking-page finish (no book); DF Whoops; Lounge+FT OK; Flights shells OK.
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | PP-14 OTP + PP-16 DF marked out of scope | Pass | wontfix; no open ENG-943 bugs for Shubham |
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | JSP marked PASS; PP-17 Whoops left non-major | Pass | tripType+results PASS; review Whoops wontfix; `eng943-preprod-ui-book-2026-12-10.md` |
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | Flights V1/V2/JSP → traveller; PP-13 tripType retest | Partial | V1+V2 traveller PASS; PP-13 closed; JSP review Whoops PP-17; `eng943-preprod-ui-book-2026-12-10.md` |
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | Preprod booking page: Lounge/FT/DF/Flights (no book); Companion left | Partial | Lounge+FT form PASS; DF Whoops PP-16; V1/V2/JSP shell PASS; `eng943-preprod-ui-book-2026-12-10.md` |
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | Preprod SMT UI login + geo + booking page | Partial | PP-01..12 wontfix; login OTP PP-14; M&G+Porter booking PASS; Parking→travelx PP-15; `eng943-preprod-ui-book-2026-12-10.md` |
+| [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | Preprod SMT getAirportList Steps 1–4 (API); UI deferred | Partial | Counts match brief; PP-01..13 later clarified; `eng943-preprod-smt-2026-12-10.md` |
+| [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Gamma A4.1 + B3 focused; A4.2 CHECK | Partial | A4.1 **PASS** `BR1796887821648691`; B3 **PASS** `BR1796887817615245`; A4.2 CHECK free-cancel→Cancellation Requested; `A4-B3-FOCUSED-2026-12-10.md` |
+| [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Gamma Stripe webhook recheck | Pass | B2 **PASS** `BR1796887415575502` webhook booked; B8/B9 PASS; `ENG-902-GAMMA-RECHECK-2026-12-10.md` |
+| [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Gamma retest callback+Stripe+cancel (webhook) | Partial | A* PASS; cancel E1/E2 PASS; B9 PASS `/api/updatePaymentStatus`; B2 stuck Payment in progress; B8 signature mismatch; `ENG-902-RETEST-GAMMA-2026-12-10.md` |
+
+---
+
+## 2026-12-09
+
+**Summary:** Alpha-api flight sanity (staging vgm) — OW book Confirmed; RT path broken. Also Release 2026-12-07 wallet WAL-03 PASS. Zenith ENG-902 hotel callback/Stripe Partial; flight wallet left Pending.
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Zenith cancel enhancements (after check-in + Cancellation Requested) | Pass | E1 `BR1796715745628226` BOOKING_NOT_CANCELLABLE; E2 `BR1796826262562842` Cancellation Requested; `zenith-cancel-enhancements/REPORT.md` |
+| [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel / Flight | Zenith retest callback+Stripe + 1 flight wallet book | Partial | Hotel 16P/0B/2CHECK/4NT; flight **BR1796825650449894** Pending; no sim; `ENG-902-RETEST-ZENITH-2026-12-09.md` |
+| ENG-1114 | Other | HAK lounge book + MM routing | Pass | HAK T1 First Class Lounge **BR1796826848439231** Confirmed → new DEV OPS Request+Confirmed + Instance; not on old channel |
+| ENG-1114 | Other | Alpha-shop API live books: flight + lounge + FT + eSIM | Partial | Host `alpha-api.travelvip.ai`; FT **BR1796826183475464** + eSIM **BR1796826181970547** → new DEV OPS + Instance; lounge **BR1796826181309536** Pending no MM yet; flight **BR1796825972362624** InProgress on new OPS; webhook still old channel |
+| ENG-1114 | Other | Read-only Mattermost recheck after cutover | Partial | ~14:00Z: new DEV OPS/CRITICAL/CS get alerts + Instance `gtx-dev:8383`; old main channels quiet; webhook still on old `stage-critical-webhook-alerts`; no PROD/PREPROD leak |
+| ENG-1114 | Other | Read-only Mattermost check: alpha → new DEV \| … channels, Instance footer, no PROD/PREPROD leak | Fail | Earlier check — partial cutover; superseded by recheck Partial |
+| ENG-1221 | Cab | Staging booking flow all journey types (Airport Dep/Arr, Outstation, Rental) | Partial | All 4 modes Confirmed+cancel UP; bugs CAB-ST5-AIRPORTCODE, CAB-VAL-RENTAL-DROP; `cab-flow-all-types-audit-2026-12-09.json` · https://tracker.travelvip.ai/tasks/ENG-1221 |
+| ENG-1220 | Flight | Tracker task for alpha flight sanity + results @Saurabh | Done | https://tracker.travelvip.ai/tasks/ENG-1220 · assigned Rohan · comment with 7 Confirmed BRs |
+| ENG-290 | Flight | Alpha sim mandatory-meal books | Partial | OW+meal **BR1796812022732712** Confirmed; RT PNQ-DEL **FLT-ALPHA-SIM-MEAL-01**; RT PNQ-DXB **BR1796812023354406**; `alpha-sim-meal-books-2026-12-09.md` |
+| ENG-290 / QA-24 | Flight | Alpha sim booking DEL↔PNQ | Partial | OW **BR1796811646766773** Confirmed SIM-OOCTD4; RT DEL-PNQ **BR1796811656853833**; RT PNQ-DEL meal block; `alpha-sim-del-pnq-2026-12-09.md` |
+| ENG-290 / QA-24 | Flight | Alpha `alpha-api.travelvip.ai` flight booking sanity w/ staging creds | Partial | OW **BR1796808100963625** Confirmed; **FLT-ALPHA-RT-01**; `alpha-flight-sanity-2026-12-09.md` |
 | REL-2026-12-07 | Other (Wallet) | WAL-03 low-balance alert on Mattermost Critical Partner Alerts (smt PROD) | Pass | Post `be813rqegffb5dma6rgz53juar`; `WAL-03-mattermost-smt-low-balance.md` |
 | REL-2026-12-07 | Other (Wallet) | WAL-04 Nexus Wallet alerts section visible with all filters | Pass | Assisted booking → `/wallets/alerts`; wallet pack complete (WAL-01…05 PASS) |
 | REL-2026-12-07 | Other (Tier) | TIER-03 benefits → agent ledger | Not tested | No Benefits UI on flight BR1796652917847659; User ledger Dec filter empty / only old rows |
@@ -23,6 +84,7 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 | REL-2026-12-07 | Other (vip-desktop) | BOB-01…06 checkout prefill from customer | Pass | QA mark Pass — desktop prefill pack |
 | REL-2026-12-07 | Other (Nexus REC) | REC-02/03/08/11 mark Pass (non-DF partials) | Pass | DF-24/27/28 stay Partial; Timeline bug kept open REL1207-TIMELINE-01 |
 | REL-2026-12-07 | Other (Nexus REC) | REC-12 cross-partner / expired session | Pass | 403 INVALID_PARTNER_KEY; pid=vgm empty no smt leak · `REC-12-cross-partner.md` |
+| ENG-1222 | Other | Tracker task: Release 2026-12-07 QA status review | In progress | Assignees Rohan + Atul; full matrix in description; QA status comment |
 
 ---
 

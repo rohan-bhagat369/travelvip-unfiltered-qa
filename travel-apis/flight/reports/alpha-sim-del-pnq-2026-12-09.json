@@ -1,0 +1,147 @@
+{
+  "baseUrl": "https://alpha-api.travelvip.ai",
+  "ranAt": "2026-12-09T10:20:58.650Z",
+  "note": "Alpha simulation check DEL↔PNQ (also PNQ→DEL / RT)",
+  "confirmed": [
+    "BR1796811646766773",
+    "BR1796811653158354",
+    "BR1796811656853833"
+  ],
+  "rows": [
+    {
+      "journey": "ONE_WAY",
+      "origin": "DEL",
+      "destination": "PNQ",
+      "days": 14,
+      "date": "2026-12-23",
+      "search": {
+        "ok": true,
+        "searchId": "srch_454ec45fac824339a6a9e79dadfcb806"
+      },
+      "pricing": {
+        "ok": true,
+        "priceId": "price_c5872f87d9234d57ae2a08a4aa689f43",
+        "total": 5983
+      },
+      "issue": {
+        "ok": true,
+        "http": 200,
+        "br": "BR1796811646766773",
+        "err": null
+      },
+      "status": "Confirmed",
+      "detail": {
+        "status": "Confirmed",
+        "pnr": "SIM-OOCTD4",
+        "flight": "IX 1057",
+        "airline": "IX"
+      }
+    },
+    {
+      "journey": "ONE_WAY",
+      "origin": "PNQ",
+      "destination": "DEL",
+      "days": 14,
+      "date": "2026-12-23",
+      "search": {
+        "ok": true,
+        "searchId": "srch_70b45d8e0d0d4b84a02becc264f63e71"
+      },
+      "pricing": {
+        "ok": true,
+        "priceId": "price_1840f764d00a46a1a4ed16d84cbc5d90",
+        "total": 5184
+      },
+      "issue": {
+        "ok": true,
+        "http": 200,
+        "br": "BR1796811653158354",
+        "err": null
+      },
+      "status": "Confirmed",
+      "detail": {
+        "status": "Confirmed",
+        "pnr": "SIM-D5KYX1",
+        "flight": "SG 106",
+        "airline": "SG"
+      }
+    },
+    {
+      "journey": "ROUND_TRIP",
+      "origin": "PNQ",
+      "destination": "DEL",
+      "days": [
+        14,
+        17
+      ],
+      "search": {
+        "ok": true,
+        "searchIds": [
+          "srch_230114c5f8da498ea1f2e928f73fcc34",
+          "srch_33861acc84874bc6af5353dcc73f189a"
+        ]
+      },
+      "pricing": {
+        "ok": true,
+        "priceId": "price_76b479f17e7f4a008f92c2294eed6ccb",
+        "total": 10305
+      },
+      "issue": {
+        "ok": false,
+        "http": 400,
+        "br": null,
+        "err": {
+          "code": "VALIDATION_ERROR",
+          "message": "Validation failed",
+          "details": [
+            "'data.passengers[0]' (Amit Tester) must have a meal selected for PNQ-DEL (leg 1, ONWARD); this flight makes meal selection mandatory for every passenger"
+          ],
+          "request_id": "req-1796811656416"
+        }
+      },
+      "status": null,
+      "detail": null
+    },
+    {
+      "journey": "ROUND_TRIP",
+      "origin": "DEL",
+      "destination": "PNQ",
+      "days": [
+        14,
+        17
+      ],
+      "search": {
+        "ok": true,
+        "searchIds": [
+          "srch_1d04a597889f4c489c608f7453552328",
+          "srch_00b3443babd04c468778c2cfe7ed4560"
+        ]
+      },
+      "pricing": {
+        "ok": true,
+        "priceId": "price_66130dd52ba342f9bf652a28be96d428",
+        "total": 9591
+      },
+      "issue": {
+        "ok": true,
+        "http": 200,
+        "br": "BR1796811656853833",
+        "err": null
+      },
+      "status": "Confirmed",
+      "detail": {
+        "status": "Confirmed",
+        "pnrs": [
+          {
+            "direction": "ONWARD",
+            "pnr": "SIM-JYKF7S"
+          },
+          {
+            "direction": "RETURN",
+            "pnr": "SIM-V6DLMN"
+          }
+        ]
+      }
+    }
+  ]
+}

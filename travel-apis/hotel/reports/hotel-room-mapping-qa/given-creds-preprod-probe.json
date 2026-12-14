@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-14T13:57:36.736Z",
+  "base": "https://preprod-api.travelvip.ai",
+  "pid": "smt",
+  "tierId": 7678252,
+  "secretLen": 17,
+  "signingLen": 40,
+  "steps": [
+    {
+      "name": "POST /auth/partner/token",
+      "status": 401,
+      "ok": false,
+      "ms": 659,
+      "brief": "{\"status\":\"error\",\"code\":\"AUTH_TOKEN_ERROR\",\"message\":\"Invalid credentials\",\"details\":{}}"
+    },
+    {
+      "name": "POST /auth/partner/token",
+      "status": 401,
+      "ok": false,
+      "ms": 602,
+      "brief": "{\"status\":\"error\",\"code\":\"AUTH_TOKEN_ERROR\",\"message\":\"Invalid credentials\",\"details\":{}}"
+    }
+  ],
+  "verdict": {
+    "auth": "FAIL",
+    "note": "Given SMT partner_secret rejected on preprod-api (401). Cannot open tier session or hotel flow with these B2B creds on this host."
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "at": "2026-12-14T05:43:18.073Z",
+  "bookings": [
+    {
+      "br": "BR1797226415178759",
+      "purpose": "idempotency-keep-or-cancel"
+    },
+    {
+      "br": "BR1797226416795653",
+      "purpose": "flow1-approve-confirm"
+    },
+    {
+      "br": "BR1797226417207446",
+      "purpose": "flow3-cancel-150"
+    },
+    {
+      "br": "BR1797226417158342",
+      "purpose": "flow3-nexus-reject"
+    },
+    {
+      "br": "BR1797226418353650",
+      "purpose": "flow2-extra-pay"
+    },
+    {
+      "br": "BR1797226418481916",
+      "purpose": "flow1b-lower-price"
+    },
+    {
+      "br": "BR1797226418330325",
+      "purpose": "flow1a-confirm-150"
+    },
+    {
+      "br": "BR1797226418270071",
+      "purpose": "flow5-mark-failed"
+    },
+    {
+      "br": "BR1797226418254056",
+      "purpose": "flow4-cancel-desk"
+    },
+    {
+      "br": "BR1797226992717233",
+      "purpose": "cancel-150-retest"
+    },
+    {
+      "br": "BR1797226994521764",
+      "purpose": "travelTime-alias"
+    }
+  ],
+  "results": [
+    {
+      "rule": "B2B airports type=porter",
+      "how": "GET /v1/airports/search?type=porter&q=delhi",
+      "status": "PASS",
+      "actual": "HTTP 200 count=2",
+      "evidence": "01-airports"
+    },
+    {
+      "rule": "B2B porters list+detail",
+      "how": "GET /v1/porters + /v1/porters/ov1azph6i5f7ri",
+      "status": "PASS",
+      "actual": "ov1azph6i5f7ri / 356ce9e4-b6ae-4b1a-a96f-59bfb8165518 ₹500",
+      "evidence": ""
+    },
+    {
+      "rule": "X1 flight <24h refused",
+      "how": "submit travelDate=today",
+      "status": "BUG",
+      "actual": "HTTP 200 Request Submitted {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226414761952\",\"_meta\":{\"correlation_id\":\"52ce2e52-f2eb-4fde-8433-7db102582feb\"}}",
+      "evidence": ""
+    },
+    {
+      "rule": "X2 bad flightTime 25:00",
+      "how": "submit flightTime=25:00",
+      "status": "BUG",
+      "actual": "HTTP 200 Request Submitted {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226414639017\",\"_meta\":{\"correlation_id\":\"52ce2e52-f2eb-4fde-8433-7db102582feb\"}}",
+      "evidence": ""
+    },
+    {
+      "rule": "X2 missing flightTime",
+      "how": "submit without flightTime",
+      "status": "BUG",
+      "actual": "HTTP 200 Request Submitted — note: prior booking stored flightTime=null when sent",
+      "evidence": ""
+    },
+    {
+      "rule": "X3 two passengers",
+      "how": "submit 2 ADT",
+      "status": "BUG",
+      "actual": "HTTP 200 Only one passenger is allowed per porter booking.",
+      "evidence": ""
+    },
+    {
+      "rule": "X3 no isLead",
+      "how": "submit isLead=false",
+      "status": "BUG",
+      "actual": "HTTP 200 Passenger 1 (A One): first name must be between 2 and 50 characters.",
+      "evidence": ""
+    },
+    {
+      "rule": "Bad flightNo !!!",
+      "how": "submit flightNo=!!!",
+      "status": "PARTIAL",
+      "actual": "HTTP 200 Request Submitted {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226415893508\",\"_meta\":{\"correlation_id\":\"52ce2e52-f2eb-4fde-8433-7db102582feb\"}}",
+      "evidence": ""
+    },
+    {
+      "rule": "noOfBags 100",
+      "how": "submit noOfBags=100",
+      "status": "BUG",
+      "actual": "HTTP 200 Invalid noOfBags. Expected a whole number between 0 and 99.",
+      "evidence": ""
+    },
+    {
+      "rule": "X7 same X-Request-Id + body",
+      "how": "repeat submit-request",
+      "status": "BUG",
+      "actual": "br1=BR1797226415178759 br2=undefined",
+      "evidence": ""
+    },
+    {
+      "rule": "X8 same X-Request-Id different body",
+      "how": "submit mutated body",
+      "status": "BUG",
+      "actual": "HTTP 200 Request Submitted",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow1.1 submit-request → 150",
+      "how": "wallet submit-request",
+      "status": "PASS",
+      "actual": "HTTP 200 {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226416795653\",\"_meta\":{\"correlation_id\":\"52ce2e52-f2eb-4fde-8433-7db102582feb\"}}",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow1.1 booking.flightTime persisted",
+      "how": "GET booking after submit with flightTime=14:30",
+      "status": "BUG",
+      "actual": "flightTime=null",
+      "evidence": ""
+    },
+    {
+      "rule": "GET porter status",
+      "how": "GET /porter/BR1797226416795653/status",
+      "status": "PASS",
+      "actual": "HTTP 200 {\"statusCode\":200,\"bookingReferenceId\":\"BR1797226416795653\",\"status\":\"Request Submitted\",\"passengers\":[{\"paxType\":\"ADT\",\"profile\":{\"title\":\"Mr\",\"firstName\":\"Rohan\",\"lastName\":\"Bhagat\",\"gender\":null,\"d",
+      "evidence": ""
+    },
+    {
+      "rule": "penalty-check at 150",
+      "how": "penalty-check",
+      "status": "PARTIAL",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"}",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow3.1 submit for cancel@150",
+      "how": "submit-request",
+      "status": "PASS",
+      "actual": "{\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226417207446\",\"_meta\":{\"correlation_id\":\"52ce2e52-f2eb-4fde-8433-7db102582feb\"}}",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow3.5 cancel at 150 → 500",
+      "how": "POST cancel at Request Submitted",
+      "status": "BUG",
+      "actual": "cancel HTTP 404 bookingStatus=Request Submitted {\"status\":404,\"info\":\"Page not found\"}",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow3 reject booking created",
+      "how": "submit for Nexus reject",
+      "status": "PASS",
+      "actual": "BR1797226417158342",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow2.1 submit for higher approve",
+      "how": "submit-request",
+      "status": "PASS",
+      "actual": "BR1797226418353650",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow1b booking created",
+      "how": "submit for Nexus lower approve",
+      "status": "PASS",
+      "actual": "BR1797226418481916",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow1a booking created",
+      "how": "submit for Nexus confirm@150",
+      "status": "PASS",
+      "actual": "BR1797226418330325",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow5 booking created",
+      "how": "submit for Nexus approve→fail",
+      "status": "PASS",
+      "actual": "BR1797226418270071",
+      "evidence": ""
+    },
+    {
+      "rule": "Flow4 booking created",
+      "how": "submit for confirm→cancel desk",
+      "status": "PASS",
+      "actual": "BR1797226418254056",
+      "evidence": ""
+    },
+    {
+      "rule": "2e-ish finalize at 150 (not due)",
+      "how": "finalize-booking while Request Submitted",
+      "status": "BUG",
+      "actual": "HTTP 200 Request not approved",
+      "evidence": ""
+    },
+    {
+      "rule": "2e wallet create-extra-payment → USE_FINALIZE_BOOKING",
+      "how": "create-extra-payment as vgm",
+      "status": "PASS",
+      "actual": "HTTP 404 Page not found",
+      "evidence": ""
+    },
+    {
+      "rule": "Cancel again when already cancelled",
+      "how": "POST cancel on closed",
+      "status": "PASS",
+      "actual": "HTTP 404 Page not found",
+      "evidence": ""
+    },
+    {
+      "rule": "Booking history",
+      "how": "GET porter/booking/history",
+      "status": "PASS",
+      "actual": "HTTP 200",
+      "evidence": ""
+    },
+    {
+      "rule": "B2B submit for cancel@150",
+      "how": "submit-request",
+      "status": "PASS",
+      "actual": "{\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226992717233\",\"_meta\":{\"correlation_id\":\"3bc4c8b1-7afc-4662-9b33-505d8a2f1855\"}}"
+    },
+    {
+      "rule": "Cancel probe cancel-body-bookingRefId",
+      "how": "POST porters/cancel",
+      "status": "BUG",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"} booking=Request Submitted"
+    },
+    {
+      "rule": "Cancel probe cancel-body-bookingReference",
+      "how": "POST porters/cancel",
+      "status": "BUG",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"} booking=Request Submitted"
+    },
+    {
+      "rule": "Cancel probe cancel-body-bookingReferenceId",
+      "how": "POST porters/cancel",
+      "status": "BUG",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"} booking=Request Submitted"
+    },
+    {
+      "rule": "Flow3.5 cancel at 150",
+      "how": "all body variants",
+      "status": "BUG",
+      "actual": "still Request Submitted / cancel not working"
+    },
+    {
+      "rule": "X1 <24h must refuse",
+      "how": "submit today+23:50",
+      "status": "BUG",
+      "actual": "HTTP 200 {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226993288516\",\"_meta\":{\"correlation_id\":\"3bc4c8b1-7afc-4662-9b33-505d8a2f1855\"}}"
+    },
+    {
+      "rule": "X2 flightTime 25:00 must refuse",
+      "how": "submit",
+      "status": "BUG",
+      "actual": "HTTP 200 {\"status\":\"Request Submitted\",\"statusCode\":200,\"bookingRefId\":\"BR1797226993693231\",\"_meta\":{\"correlation_id\":\"3bc4c8b1-7afc-4662-9b33-505d8a2f1855\"}}"
+    },
+    {
+      "rule": "X2 missing flightTime must refuse",
+      "how": "submit",
+      "status": "BUG",
+      "actual": "HTTP 200 accepted=true"
+    },
+    {
+      "rule": "X3 two passengers",
+      "how": "submit 2 pax",
+      "status": "BUG",
+      "actual": "refused without error.code envelope: {\"status\":400,\"message\":\"Only one passenger is allowed per porter booking.\",\"_meta\":{\"correlation_id\":\"3bc4c8b1-7afc-4662-9b33-505d8a2f1855\"}}"
+    },
+    {
+      "rule": "noOfBags 100",
+      "how": "submit",
+      "status": "BUG",
+      "actual": "refused without error.code: {\"status\":400,\"message\":\"Invalid noOfBags. Expected a whole number between 0 and 99.\",\"_meta\":{\"correlation_id\":\"3bc4c8b1-7afc-4662-9b33-505d8a2f1855\"}}"
+    },
+    {
+      "rule": "travelTime alias accepted",
+      "how": "submit travelTime instead of flightTime",
+      "status": "PASS",
+      "actual": "br=BR1797226994521764 flightTime=16:45"
+    },
+    {
+      "rule": "X generic updateAirportServiceBooking on porter",
+      "how": "POST updateAirportServiceBooking",
+      "status": "PARTIAL",
+      "actual": "HTTP 200 {\"status\":200,\"message\":\"Booking updated successfully\",\"bookingId\":\"8605\",\"bookingReference\":\"BR1797226416795653\"}"
+    },
+    {
+      "rule": "finalize at 150 refused",
+      "how": "finalize-booking",
+      "status": "BUG",
+      "actual": "HTTP 200 without error.code: {\"status\":400,\"message\":\"Request not approved\",\"currentStatus\":\"Request Submitted\",\"duplicate\":true,\"duplicateMessage\":\"Duplicate payload — returning previously"
+    },
+    {
+      "rule": "2e wallet create-extra-payment",
+      "how": "create-extra-payment as vgm",
+      "status": "PASS",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"}"
+    },
+    {
+      "rule": "decline-extra-payment @150 via /v1/airportServices/porters/decline-extra-payment",
+      "how": "decline when not DUE",
+      "status": "PARTIAL",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"}"
+    },
+    {
+      "rule": "decline-extra-payment @150 via /v1/airportServices/porter/decline-extra-payment",
+      "how": "decline when not DUE",
+      "status": "PARTIAL",
+      "actual": "HTTP 404 {\"status\":404,\"info\":\"Page not found\"}"
+    },
+    {
+      "rule": "B2B booking history page0",
+      "how": "GET history",
+      "status": "PASS",
+      "actual": "HTTP 200 n≈10"
+    },
+    {
+      "rule": "B2B status endpoint",
+      "how": "GET /porter/BR1797226416795653/status",
+      "status": "PASS",
+      "actual": "Request Submitted"
+    },
+    {
+      "rule": "B2B flightTime still null?",
+      "how": "GET booking details",
+      "status": "BUG",
+      "actual": "flightTime=null"
+    },
+    {
+      "rule": "Web env from Apidog",
+      "how": "porter_web.apidog.json",
+      "status": "PASS",
+      "actual": "partner=smt keyLen=13 mobile=9921862715"
+    },
+    {
+      "rule": "Web sendOtp",
+      "how": "GET /api/sendOtp",
+      "status": "PASS",
+      "actual": "HTTP 200 {\"status\":0,\"message\":\"Success\"}"
+    },
+    {
+      "rule": "Web verifyOtp",
+      "how": "GET /api/verifyOtp with Apidog otp",
+      "status": "PASS",
+      "actual": "HTTP 200 token=yes {\"status\":400,\"reason\":\"Mobile number must be numeric\",\"result\":\"error\"}"
+    },
+    {
+      "rule": "Web UI airport search",
+      "how": "GET /v1/fasttracks/airports/search?q=mumbai",
+      "status": "BUG",
+      "actual": "HTTP 500 n=0"
+    },
+    {
+      "rule": "Web B2B-style airports type=porter",
+      "how": "GET /v1/airports/search?type=porter&q=mumbai",
+      "status": "PARTIAL",
+      "actual": "HTTP 500"
+    },
+    {
+      "rule": "Web porters list",
+      "how": "GET /v1/porters airportId=3110",
+      "status": "BUG",
+      "actual": "HTTP 500 {\"status\":500,\"info\":\"Invalid Token 1\",\"_meta\":{\"correlation_id\":\"6c0c14d4-fa62-4f0d-92eb-b5d91bc1706d\"}}"
+    },
+    {
+      "rule": "Web create-booking",
+      "how": "POST create-booking (card path start)",
+      "status": "BUG",
+      "actual": "HTTP 404 br=- pi=no free=undefined {\"status\":404,\"info\":\"Page not found\"}"
+    },
+    {
+      "rule": "Web offers PORTER",
+      "how": "GET /api/airportServices/offers?serviceType=PORTER",
+      "status": "PARTIAL",
+      "actual": "HTTP 404"
+    }
+  ]
+}

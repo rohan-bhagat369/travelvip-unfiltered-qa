@@ -1,25 +1,41 @@
 {
-  "at": "2026-11-25T08:08:09.255Z",
+  "at": "2026-12-10T07:23:31.879Z",
+  "baseUrl": "https://gamma-api.travelvip.ai",
   "webhookPath": "/api/updatePaymentStatus",
   "B8": {
-    "status": "PASS",
-    "br": "BR1795594066600485",
-    "paymentIntentId": "pi_3UfbF1EWyGwVPuvk0n1rUgpv",
-    "eventId": "evt_3UfbF1EWyGwVPuvk0Oww3i4M",
-    "naturalStatus": "Failed",
-    "afterRetry1": "Failed",
-    "afterRetry2": "Failed",
-    "retry1Http": 200,
-    "retry2Http": 200,
-    "attachMsg": "Booking already processed",
-    "alreadyProcessed": true,
-    "note": "Used Stripe POST /v1/events/{id}/retry x2 (whsec did not validate for manual forge). Status stable; one booking.",
-    "whsecManualForge": "FAILED Invalid signature — secret may not match gamma endpoint we_1PkiZq..."
+    "status": "BUG",
+    "br": "BR1796887395828349",
+    "paymentIntentId": "pi_3Ul1hAEWyGwVPuvk18Y5VYnu",
+    "eventId": "evt_b8_retry_1796887399177",
+    "stripeStatus": "succeeded",
+    "webhook1": {
+      "http": 400,
+      "body": {
+        "_raw": "Invalid signature"
+      }
+    },
+    "statusAfterWebhook1": "Confirmed",
+    "webhook2": {
+      "http": 400,
+      "body": {
+        "_raw": "Invalid signature"
+      }
+    },
+    "statusAfterWebhook2": "Confirmed",
+    "sameStatus": true,
+    "attachAfter": {
+      "http": 200,
+      "message": "Booking already processed",
+      "alreadyProcessed": true
+    },
+    "note": "inspect webhook responses / status"
   },
   "B9": {
     "status": "PASS",
     "http": 400,
-    "body": "Invalid signature",
-    "note": "POST /api/updatePaymentStatus with invalid Stripe-Signature"
+    "body": {
+      "_raw": "Invalid signature"
+    },
+    "note": "invalid signature rejected HTTP 400"
   }
 }
