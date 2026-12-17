@@ -5,6 +5,38 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ---
 
+## 2026-12-17
+
+**Summary:** Nexus bundle 2026-12-07 — PL-01 blocked; LB lounge pack Partial; ENG-1415 assigned to Saurabh; LB-10/11 blocked.
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| bundle-2026-12-07 | Other (Nexus) | PL-01 look for Balance due booking | Blocked | Search `due` = 0; checked BRs paid in full · `PL-01-no-balance-due.md` |
+| bundle-2026-12-07 | Other (Nexus) | Check given claim/booking IDs + LB lounge pack | Partial | Withdrawn DC261217A97892DA; cash DC26121768B087C0; lounge claim DC26121792BAF667 / BR1797502645805281 settled. LB-03/04/08 Fail · `LB-given-ids-check.md` |
+| ENG-1415 | Other (Nexus) | File Claim Details missing Lounge QR; assign Saurabh Chawda | Fail | DC26121792BAF667 Benefit issued; Lounge Voucher card, no QR/details · `DC26121792BAF667-claim-details-no-qr.md` · https://tracker.travelvip.ai/tasks/ENG-1415 |
+| bundle-2026-12-07 | Other (Nexus) | LB-10 Link lounge + LB-11 permission deny | Blocked | Only awaiting claim CLM-DC-261204-89B66C; lounge BR1797500441377953 still Pending · `LB-10-11-blocked.md` |
+
+---
+
+## 2026-12-16
+
+**Summary:** Atul daily Mattermost → WhatsApp alert report (12–4 PM IST); Nexus U-01 Account P.
+
+| Task | Product | What I did | Result | Evidence / notes |
+|------|---------|------------|--------|------------------|
+| bundle-2026-12-07 | Other (Nexus) | U-01 Users list partner-scoped as Account P | Pass | Travel VIP; 3 users; vouchagram search empty · `U-01-users-partner-scoped.md` |
+| bundle-2026-12-07 | Other (Nexus) | U-02 Add user roles partner-scoped | Pass | Manual QA — Partner A roles only; no superadmin/CS Team/Partner field |
+| bundle-2026-12-07 | Other (Nexus) | U-03…08 Users pack as Account P | Partial | U-03/04/05/08 Pass; U-06/07 N/A; S login fail · `U-users-roles-results.md` |
+| bundle-2026-12-07 | Other (Nexus) | UI-01…08 laptop layout pack | Partial | UI-01/02/03/07/08 Pass; UI-04/05/06 Blocked (need booking F) · `UI-layout-results.md` |
+| bundle-2026-12-07 | Other (Nexus) | U-10 Move X Partner A↔B as S | Pass | Manual QA — both saves OK; X back on Partner B |
+| bundle-2026-12-07 | Other (Nexus) | U-09/11/12 as Superadmin | Partial | U-12 Pass; U-09 Partial (no CS Team); U-11 Blocked · `U-users-roles-results.md` |
+| bundle-2026-12-07 | Other (Nexus) | UI-04/05/06 booking layout | Pass | BR1797414199814344; seat/meal None caveat · `UI-04-06-booking-layout.md` |
+| bundle-2026-12-07 | Other (Nexus) | UI-04/05/06 recheck BR1796812687545856 | Pass | Layout OK; “None bought” SSR · `UI-04-06-BR1796812687545856.md` |
+| bundle-2026-12-07 | Other (Nexus) | UI-04/05/06 BR1797426741371867 | Pass | Meal + 8kg bag; layout OK · `UI-04-06-BR1797426741371867.md` |
+| Mattermost RO | Other | Atul Ugale (@atul_ugale) WhatsApp report from fixed PROD alert channels | Done | 1 post: Critical Developer → Price failed (@mayur); flights missing / other groups 0 |
+
+---
+
 ## 2026-12-14
 
 **Summary:** Porter request-flow E2E from Apidog B2B+web collections; Nexus ops deferred. Hotel+room mapping QA task opened (domain blocker).
@@ -27,19 +59,21 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ## 2026-12-11
 
-**Summary:** Preprod-edge VGM hotel callback cases; ENG-943 preprod results posted to Tracker.
+**Summary:** Preprod-edge VGM hotel callback cases; ENG-943 preprod results posted to Tracker. Also: ENG-1095 three-surface no-book retest + ENG-1097 cancel pnr.
 
 | Task | Product | What I did | Result | Evidence / notes |
 |------|---------|------------|--------|------------------|
 | [ENG-943](https://tracker.travelvip.ai/tasks/ENG-943) | Other / Flight | Tracker comment: preprod PASS matrix (11 areas) + @Shubham | Pass | All 11 PASS; mention Shubham Rajurpalle |
 | [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Preprod-edge Pending `BR1796974470775460` A1.5+A1.1 | Pass | A1.5 empty/IN_PROGRESS PASS; A1.1 → Confirmed `TNHAPI74544976`; `BR1796974470775460-REPORT.md` |
 | [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Preprod-edge VGM `BR1796971554862868` callback+cancel | Pass | A2.1/A3.1/A3.2/A4.2 PASS; Cancelled + refund ₹277.44; `BR1796971554862868-REPORT.md` |
+| [ENG-1095](https://tracker.travelvip.ai/tasks/ENG-1095) | Flight | Logged-in changelog on flights / flexicancel / jsp (no book) | Partial | 1096/1099 Pass all 3; 1098 NT; OTP UI Fail **ENG1095-PREPROD-02**; JSP→flexicancel SRP; `ENG-1095-three-surfaces-nobook-2026-12-11.md` |
+| [ENG-1095](https://tracker.travelvip.ai/tasks/ENG-1095) | Flight | ENG-1097 cancel w/ pnr on existing BR1796305798586925 (no book) | Pass | `pnr:S1EHMR` · 200 duplicate already cancelled · `ENG-1097-cancel-BR1796305798586925.json` |
 
 ---
 
 ## 2026-12-10
 
-**Summary:** ENG-943 preprod SMT booking-page finish (no book); DF Whoops; Lounge+FT OK; Flights shells OK.
+**Summary:** ENG-943 preprod SMT booking-page finish (no book); DF Whoops; Lounge+FT OK; Flights shells OK. Also: ENG-1095 no-book retest on preprod-next-shop (signature headers + past dates).
 
 | Task | Product | What I did | Result | Evidence / notes |
 |------|---------|------------|--------|------------------|
@@ -52,12 +86,13 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 | [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Gamma A4.1 + B3 focused; A4.2 CHECK | Partial | A4.1 **PASS** `BR1796887821648691`; B3 **PASS** `BR1796887817615245`; A4.2 CHECK free-cancel→Cancellation Requested; `A4-B3-FOCUSED-2026-12-10.md` |
 | [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Gamma Stripe webhook recheck | Pass | B2 **PASS** `BR1796887415575502` webhook booked; B8/B9 PASS; `ENG-902-GAMMA-RECHECK-2026-12-10.md` |
 | [ENG-902](https://tracker.travelvip.ai/tasks/ENG-902) | Hotel | Gamma retest callback+Stripe+cancel (webhook) | Partial | A* PASS; cancel E1/E2 PASS; B9 PASS `/api/updatePaymentStatus`; B2 stuck Payment in progress; B8 signature mismatch; `ENG-902-RETEST-GAMMA-2026-12-10.md` |
+| [ENG-1095](https://tracker.travelvip.ai/tasks/ENG-1095) | Flight | Same changelog on https://preprod-next-shop.travelvip.ai — no book | Partial | 1096/1099 Pass (flights+flexicancel); 1097/1098 NOT TESTED; stale guest JWT → MISSING_TOKEN_PID (**ENG1095-PREPROD-01**); `mcp/reports/eng-1095-preprod/ENG-1095-preprod-next-shop-nobook-2026-12-10.md` |
 
 ---
 
 ## 2026-12-09
 
-**Summary:** Alpha-api flight sanity (staging vgm) — OW book Confirmed; RT path broken. Also Release 2026-12-07 wallet WAL-03 PASS. Zenith ENG-902 hotel callback/Stripe Partial; flight wallet left Pending.
+**Summary:** Alpha-api flight sanity (staging vgm) — OW book Confirmed; RT path broken. Also Release 2026-12-07 wallet WAL-03 PASS. Zenith ENG-902 hotel callback/Stripe Partial; flight wallet left Pending. DF session: Release 2026-12-07 — merged main REC/WAL/TIER/CAN/BOB Pass + Atul DF session (WA/customs/i18n).
 
 | Task | Product | What I did | Result | Evidence / notes |
 |------|---------|------------|--------|------------------|
@@ -85,6 +120,12 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 | REL-2026-12-07 | Other (Nexus REC) | REC-02/03/08/11 mark Pass (non-DF partials) | Pass | DF-24/27/28 stay Partial; Timeline bug kept open REL1207-TIMELINE-01 |
 | REL-2026-12-07 | Other (Nexus REC) | REC-12 cross-partner / expired session | Pass | 403 INVALID_PARTNER_KEY; pid=vgm empty no smt leak · `REC-12-cross-partner.md` |
 | ENG-1222 | Other | Tracker task: Release 2026-12-07 QA status review | In progress | Assignees Rohan + Atul; full matrix in description; QA status comment |
+| REL-2026-12-07 | Other (DF) | DF-07 WA race both Confirmed+Cancelled | Pass | Accepted as expected; DF-07-WA-RACE wontfix |
+| REL-2026-12-07 | Other (Delay Care) | DC-01…04 Delay Care claims | Pending | After release; BR1796812687545856 Claim submitted noted only |
+| REL-2026-12-07 | Other (DF) | DF-01 WA Doctrine migrations | Blocked | Migration test — needs PHP + migrate/DB access (ops/eng); not App/Nexus QA |
+| REL-2026-12-07 | Other (DF) | DF-25 auto-proceed after validate | Pass | Validate → ~3s → checkout passenger details |
+| REL-2026-12-07 | Other (DF) | DF-26 checkout fail/resubmit | Not tested | Unable to reproduce — cart always validated; Nexus has no Failed status (DF-27) |
+| REL-2026-12-07 | Other (DF) | DF-02/03/05/06/08/23/24/27 Pass; DF-07 Fail (both WA); DF-29 Fail (AR keys); DF-09/10 Blocked | Partial | Bugs DF-07-WA-RACE + DF-29-I18N; DF-23 closed; `CHANGELOG-QA-REPORT.md` |
 
 ---
 
@@ -259,4 +300,3 @@ Any agent: append under today’s `## YYYY-MM-DD` (create that heading if missin
 
 ---
 -->
-

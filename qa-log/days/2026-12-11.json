@@ -25,7 +25,39 @@
       "evidence": [
         "travel-apis/hotel/reports/preprod-edge-eng902/BR1796974470775460-REPORT.md"
       ],
-      "notes": "BR1796974470775460 Pending Afra; A1.5 empty+IN_PROGRESS PASS; A1.1 CONFIRMED PASS walletΔ0"
+      "notes": "BR1796974470775460 Pending Afra; A1.5 empty+IN_PROGRESS PASS; A1.1 CONFIRMED PASS wallet\u03940"
+    },
+    {
+      "task": "ENG-1095",
+      "title": "ENG-1097 cancel pnr on preprod-next (existing BR, no book)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "ENG1095-PREPROD-01"
+      ],
+      "evidence": [
+        "mcp/reports/eng-1095-preprod/ENG-1097-cancel-BR1796305798586925.json",
+        "mcp/reports/eng-1095-preprod/ENG-1095-preprod-next-shop-nobook-2026-12-10.md"
+      ],
+      "notes": "BR1796305798586925 pnr S1EHMR; HTTP 200 duplicate already cancelled; stale curl TIMESTAMP_OUT_OF_WINDOW"
+    },
+    {
+      "task": "ENG-1095",
+      "title": "ENG-1095 three surfaces logged-in changelog (no book)",
+      "product": "Flight",
+      "agent": "Flight",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "ENG1095-PREPROD-01",
+        "ENG1095-PREPROD-02"
+      ],
+      "evidence": [
+        "mcp/reports/eng-1095-preprod/ENG-1095-three-surfaces-nobook-2026-12-11.md"
+      ],
+      "notes": "1096/1099 Pass flights+flexi+jsp; 1097 Pass earlier; 1098 NT; OTP UI 500; JSP routes to flexicancel SRP"
     }
   ]
 }
