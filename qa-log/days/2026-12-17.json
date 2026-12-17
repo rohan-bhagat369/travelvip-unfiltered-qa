@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "entries": [
+    {
+      "task": "bundle-2026-12-07",
+      "title": "PL-01 Balance due booking missing",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/bundle-2026-12-07/PL-01-no-balance-due.md"
+      ],
+      "notes": "Search due = 0; checked BRs paid in full"
+    },
+    {
+      "task": "bundle-2026-12-07",
+      "title": "LB Delay Care lounge + given claim IDs",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Partial",
+      "bugs": [
+        "NEXUS-LB-03",
+        "NEXUS-LB-04",
+        "NEXUS-LB-08"
+      ],
+      "evidence": [
+        "mcp/reports/bundle-2026-12-07/LB-given-ids-check.md"
+      ],
+      "notes": "LB-01/02/05/06/07/09 Pass; LB-03/04/08 Fail; LB-10/11 not tested. Checked BR1797501690974464, DC261217A97892DA withdrawn, DC26121768B087C0 cash settled, DC26121792BAF667 lounge BR1797502645805281."
+    },
+    {
+      "task": "ENG-1415",
+      "title": "Claim Details Lounge QR missing",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Fail",
+      "bugs": [
+        "NEXUS-LB-CLAIM"
+      ],
+      "evidence": [
+        "mcp/reports/bundle-2026-12-07/DC26121792BAF667-claim-details-no-qr.md",
+        "mcp/reports/bundle-2026-12-07/DC26121792BAF667-claim-details-no-qr.png"
+      ],
+      "notes": "DEV Nexus claim DC26121792BAF667 / lounge BR1797502645805281. Assigned Saurabh Chawda. https://tracker.travelvip.ai/tasks/ENG-1415"
+    },
+    {
+      "task": "bundle-2026-12-07",
+      "title": "LB-10 Link lounge and LB-11 permission deny",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/bundle-2026-12-07/LB-10-11-blocked.md",
+        "mcp/reports/bundle-2026-12-07/LB-10-link-lounge-dialog.png"
+      ],
+      "notes": "Awaiting settlement only CLM-DC-261204-89B66C; lounge BR1797500441377953 still Pending. Link dialog opened and cancelled. No second approved lounge claim for LB-10; no Book lounge claim for LB-11."
+    }
+  ]
+}

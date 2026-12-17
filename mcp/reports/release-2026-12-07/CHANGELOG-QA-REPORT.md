@@ -61,13 +61,13 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 
 | ID | Priority | Status | Notes |
 |----|----------|--------|-------|
-| DF-01 | P1 | **NOT TESTED** | Migrations |
+| DF-01 | P1 | **BLOCKED** | **Migration test** — needs PHP env + `doctrine:migrations:migrate` / DB access (ops/eng). Not runnable from App/Nexus QA. Expect: fresh DB creates `whatsapp_notification_log` (+ attempts, `idx_wa_status_updated`); hand-run DB migrations skip cleanly |
 | DF-02 | P1 | **PASS** | QA manual 2026-12-09 — prepaid DutyFree order → WhatsApp “order placed” with charged amount OK |
 | DF-03 | P2 | **PASS** | QA manual 2026-12-09 — pay-at-store order → WhatsApp quotes final price OK |
 | DF-04 | P1 | **PASS** | 2026-12-08 retest: dashboard status change works (`order_confirmed`, `order_ready`, `order_collected`) — unblocks prior “no usable status” block |
 | DF-05 | P2 | **PASS** | QA manual 2026-12-09 — save with no status change + Received/Partial → no WhatsApp |
 | DF-06 | P1 | **PASS** | QA manual 2026-12-09 — status change save succeeds **immediately** (Nexus not blocked by slow/notify path) |
-| DF-07 | P2 | **FAIL** | QA manual 2026-12-09 — fast Confirmed then Cancelled: customer got **both** Confirmed **and** Cancelled WhatsApp (expected: only Cancelled). Bug **DF-07-WA-RACE** |
+| DF-07 | P2 | **PASS** | 2026-12-09 QA: fast Confirmed then Cancelled → customer got **both** Confirmed **and** Cancelled WhatsApp — **accepted as expected**. Bug **DF-07-WA-RACE** → wontfix |
 | DF-08 | P1 | **PASS** | Agent 2026-12-09: `POST https://api.travelvip.ai/api/dutyfree/notifyOrderStatus` — no key → **401**; wrong key → **401** `Invalid API key` |
 | DF-09 | P2 | **BLOCKED** | 2026-12-09 — needs eng console `app:whatsapp:retry-failed` + failed log row |
 | DF-10 | P2 | **BLOCKED** | 2026-12-09 — no access to `whatsapp_config.yml` kill switches |
@@ -78,7 +78,8 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 | DF-22 | P1 | **PASS** | QA manual 2026-12-07 — replace-bag prompt when adding from another store |
 | DF-23 | P1 | **PASS** | 2026-12-09 retest: Botanist Gin 20cl shows Customs **Liquor 0.2 of 1 L** · `DF-23-customs-liquor-0.2L-ok.jpg`. Prior fail SS kept: `DF-23-customs-fail.png`. Bug **DF-23-CUSTOMS** closed |
 | DF-24 | P1 | **PASS** | QA manual 2026-12-09 — validation chips + force cases (unavailable / sold out / price change) verified; no pay |
-| DF-25 … DF-26 | P1 | **NOT TESTED** | Place order (manual QA only) — no prod book |
+| DF-25 | P1 | **PASS** | 2026-12-09 QA: after **cart validation**, ~**3s** countdown then UI redirects to **checkout → passenger details** (current auto-proceed behaviour; does not auto place order) |
+| DF-26 | P1 | **NOT TESTED** | 2026-12-09 QA: **Unable to reproduce** fail/resubmit path — cart is validated every time before checkout (no realistic submit failure); Nexus dashboard also has **no Failed status** (removed — see DF-27). Happy-path place order not forced under no-prod-book |
 | DF-28 | P2 | **PARTIAL** | 2026-12-08 — verified on **PWA** (back / sheets / safe-area OK). **Native app** recheck **after release** still pending |
 | DF-29 | P3 | **FAIL** | QA manual 2026-12-09 Arabic: raw i18n keys on home (`dutyfree.dutyfree_home.cold.*`); store mixed EN/AR + footer key. Bug **DF-29-I18N** · `DF-29-ar-*.png` |
 
@@ -109,7 +110,7 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 | SSR-02 | P1 | **NOT TESTED** | 2026-12-09 BR1796652917847659: **Add services** section/dialog opens (GAU→IXA), but UI error **“Couldn't get prices from the airline” / “The supplier did not return a catalogue.”** Nothing bought; Review purchase disabled. Cannot complete seat/meal/bag + wallet pay until catalogue returns |
 | SSR-03 … SSR-05 | P1/P2 | **NOT TESTED** | Blocked on SSR-02 catalogue (SSR-03 needs pending purchase; SSR-04/05 need add/change outcomes) |
 | DUE-01 / DUE-02 | P1/P2 | **NOT TESTED** | |
-| DC-01 … DC-04 | P1/P2 | **NOT TESTED** | |
+| DC-01 … DC-04 | P1/P2 | **PENDING** | 2026-12-09 QA: Delay Care pack **pending** (recheck after release). Note kept: BR1796812687545856 Nexus DelayCare **Claim submitted** · alpha-shop confirmation URL · `DC-01-BR1796812687545856-delaycare-claim-submitted.png` |
 | CAN-01 | P1 | **PASS** | 2026-12-09 QA: BR1796652917847659 cancel + refund verified. Request **#82** closed 01:23 pm · status **Cancelled** · Payment **Refunded** · kept fee **₹350** · refund **₹2,869** to partner wallet (**refund #111**) · captured ₹3,219 · unaccounted ₹0 · `CAN-01-cancel-refund-BR1796652917847659.md` · screenshots `CAN-01-*.png` |
 
 **On this BR:** SSR-01 if Confirmed/ticketed; WAL if wallet pay was used.
@@ -189,32 +190,43 @@ Legend: **PASS** / **FAIL** / **PARTIAL** / **NOT TESTED** / **BLOCKED**
 
 | Metric | Count |
 |--------|------:|
-| **PASS** | **most matrix** — REC-01…12 · FLT-01…14 · GL/HIS · TIER-01/02/04/06/07 · WAL-01…05 · SSR-01 · CAN-01 · BOB · DF-02…06/08/11/20–24/27 |
-| **FAIL** | **2** — **DF-07-WA-RACE** · **DF-29-I18N** |
-| **BLOCKED** | **2** — DF-09 · DF-10 (eng access) |
+| **PASS** | **most matrix** — REC-01…12 · FLT-01…14 · GL/HIS · TIER-01/02/04/06/07 · WAL-01…05 · SSR-01 · CAN-01 · BOB · DF-02…08/11/20–25/27 |
+| **FAIL** | **1** — **DF-29-I18N** |
+| **BLOCKED** | **3** — DF-01 (PHP migrate access) · DF-09 · DF-10 |
 | **PARTIAL** | **1** — DF-28 (native app after release) |
 | **N/A** | **1** — GL-06 |
-| **NOT TESTED** | DF-01/25/26 · TIER-03/05 · SSR-02…05 · DUE · DC · ops smoke |
+| **PENDING** | **DC-01…04** — Delay Care after release |
+| **NOT TESTED** | DF-26 (UTR fail path) · TIER-03/05 · SSR-02…05 · DUE · ops smoke |
 | **Release sign-off** | **No** |
 
 | Area | Verdict |
 |------|---------|
 | Nexus rec → flight book | **PASS** — BR1796652917847659 · later **CAN-01 Cancelled + refunded** |
 | Flight offers / guest+history / BOB | **PASS** |
-| DutyFree | **Mostly PASS**; open **DF-07** WA race + **DF-29** AR i18n; DF-09/10 blocked; DF-28 native pending |
-| SSR / Delay Care / dues | **NOT TESTED** (SSR catalogue empty) |
+| DutyFree | **Mostly PASS**; open **DF-29** AR i18n; DF-07 accepted expected; DF-09/10 blocked; DF-28 native pending |
+| SSR / dues | **NOT TESTED** (SSR catalogue empty) |
+| Delay Care | **PENDING** DC-01…04 — after release (BR1796812687545856 Claim submitted noted) |
 
-**Open bugs:** DF-07-WA-RACE (Medium) · DF-29-I18N (Medium) · **REL1207-TIMELINE-01** (Medium) · Closed: DF-11-STATUS, DF-11-COPY, **DF-23-CUSTOMS**
+**Open bugs:** DF-29-I18N (Medium) · **REL1207-TIMELINE-01** (Medium, non-blocking on REC-11) · Closed/wontfix: DF-11-STATUS, DF-11-COPY, **DF-23-CUSTOMS**, **DF-07-WA-RACE**
 
 ---
 
 ## Remaining high-value (if continuing later)
 
-**FAIL:** DF-07-WA-RACE · DF-29-I18N · REL1207-TIMELINE-01  
-**BLOCKED:** DF-09 · DF-10  
+**FAIL:** DF-29-I18N · REL1207-TIMELINE-01 (soft)  
+
+**BLOCKED:** DF-01 (migration — PHP/migrate access) · DF-09 · DF-10  
 **PARTIAL:** DF-28  
-**NOT TESTED (high):** DF-01/25/26 · TIER-03/05 · SSR-02…05 · DUE/DC · ops smoke  
+**PENDING:** DC-01…04 (Delay Care — after release)  
+
+
+**NOT TESTED (high):** DF-26 (UTR) · TIER-03/05 · SSR-02…05 · DUE · ops smoke  
+
+
+
 **N/A:** GL-06 · **Closed:** DF-11-STATUS · DF-11-COPY · DF-23-CUSTOMS  
+
+
 
 
 

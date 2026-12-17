@@ -251,6 +251,139 @@
         "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
       ],
       "notes": "Merged main Pass pack + session DF-02/03/05/06/08/23/24/27 Pass; DF-07/29 Fail; DF-09/10 Blocked"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-26 checkout fail/resubmit unable to reproduce",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Unable to reproduce: cart validated every time before checkout so submit failure not reachable; Nexus dashboard has no Failed status (aligned with DF-27). Left NOT TESTED / UTR in report."
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-25 auto-proceed countdown OOO",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "QA: auto-proceed countdown / place-order flow OOO — not available in current DutyFree V2; cannot run wait/tap/bag-change/leave/Accept&checkout cases"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-25 auto-proceed out of scope",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Corrected: DF-25 auto-proceed countdown / place-order is out of scope (N/A), not OOO"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-25 actual UI is redirect to passenger details",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Clarified: after cart validation, ~3s UI redirects to checkout passenger details; does not auto place order. Original DF-25 place-order auto-proceed remains N/A out of scope."
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-25 auto-proceed validate to passenger details",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "PASS: after cart validation ~3s countdown redirects to checkout passenger details (does not auto place order)"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-01 migration test blocked — needs PHP migrate access",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Migration test: needs different PHP env and doctrine:migrations:migrate / DB access (ops/eng). Not runnable from App/Nexus QA."
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DC-01…04 Delay Care pending — not on prod",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "PENDING: Delay Care not available on prod; will check after release (DC-01 claim+evidence, DC-02 ineligible refuse, DC-03 ops resolve, DC-04 CS Team)"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DC-01 DelayCare claim submitted BR1796812687545856",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/DC-01-BR1796812687545856-delaycare-claim-submitted.png",
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "Nexus Trip protection DelayCare Claim submitted PNQ-DEL SG108; alpha-shop https://alpha-shop.travelvip.ai/flights/booking-confirmation/BR1796812687545856 (agent redirected to home/login). DC-02..04 still PENDING after release"
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DC-01…04 Delay Care marked pending",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Blocked",
+      "bugs": [],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "QA: mark full DC-01…04 PENDING after release (reverted DC-01 Pass). BR1796812687545856 Claim submitted kept as note only."
+    },
+    {
+      "task": "REL-2026-12-07",
+      "title": "DF-07 both WA accepted as expected",
+      "product": "Other",
+      "agent": "Other",
+      "source": "Dev changelog",
+      "result": "Pass",
+      "bugs": [
+        "DF-07-WA-RACE"
+      ],
+      "evidence": [
+        "mcp/reports/release-2026-12-07/CHANGELOG-QA-REPORT.md"
+      ],
+      "notes": "QA: dual Confirmed+Cancelled WhatsApp on fast status flip is expected; DF-07 PASS; bug wontfix"
     }
   ]
 }
